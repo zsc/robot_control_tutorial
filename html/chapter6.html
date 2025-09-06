@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第6章：多接触规划</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">机器人传统控制教程：从接触规划到智能控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：机器人控制导论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：机器人运动学与动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：接触力学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：接触规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：多接触规划</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：运动规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：轨迹优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：模型预测控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：机器人非线性MPC</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：全身控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：任务空间控制与优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：实时实现挑战</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：虚实迁移</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：基础模型在机器人控制中的应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：未来方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="6">第6章：多接触规划</h1>
+<p>多接触规划是机器人控制领域的核心挑战之一，特别是对于人形机器人、四足机器人和攀爬机器人等需要与环境进行复杂物理交互的系统。本章将深入探讨如何规划和协调多个接触点的建立、维持和切换，以实现复杂的运动任务。我们将学习接触图的构建、混合动力学系统的处理，以及如何在存在不确定性的情况下保证规划的鲁棒性。</p>
+<h2 id="61">6.1 多接触运动生成</h2>
+<p>多接触运动生成的核心在于同时考虑运动学、动力学和接触约束，生成物理可行且任务最优的运动轨迹。与单一接触点的简单情况不同，多接触规划必须处理离散的接触模式选择和连续的运动轨迹优化，这种混合特性使得问题极具挑战性。</p>
+<p>多接触运动生成的应用场景广泛：人形机器人在崎岖地形上行走时需要手脚并用以保持平衡；四足机器人攀爬陡坡时需要精确控制每个脚掌的接触力分配；操作机器人在装配任务中需要同时用双手协调操作并保持与工件的稳定接触。这些场景都要求系统能够智能地选择接触点、规划接触序列，并生成满足物理约束的运动轨迹。</p>
+<h3 id="611">6.1.1 接触图与运动原语</h3>
+<p>接触图（Contact Graph）是描述机器人与环境接触模式及其转换关系的有向图结构。它不仅编码了可能的接触配置，还定义了配置间的可行转换路径：</p>
+<div class="codehilite"><pre><span></span><code>     站立(双脚)
+      /     \
+    单脚站立  移动右脚
+      |        |
+    迈步     双脚新位置
+</code></pre></div>
+
+<p><strong>定义 6.1（接触模式）</strong>: 接触模式 $\sigma \in \Sigma$ 定义为活跃接触点的集合，其中 $\Sigma$ 为所有可能接触模式的集合。每个接触模式对应一组特定的运动学和动力学约束。</p>
+<p><strong>接触图的数学表示</strong>：
+接触图可形式化为 $\mathcal{G} = (\mathcal{V}, \mathcal{E}, \mathcal{W})$，其中：</p>
+<ul>
+<li>$\mathcal{V} = \{\sigma_1, \sigma_2, ..., \sigma_n\}$ 为节点集合，每个节点代表一个接触模式</li>
+<li>$\mathcal{E} \subseteq \mathcal{V} \times \mathcal{V}$ 为边集合，表示可行的模式转换</li>
+<li>$\mathcal{W}: \mathcal{E} \rightarrow \mathbb{R}^+$ 为边权重函数，量化转换代价</li>
+</ul>
+<p>转换代价通常考虑多个因素：
+$$w_{ij} = \alpha_1 \cdot T_{switch}(i,j) + \alpha_2 \cdot E_{impact}(i,j) + \alpha_3 \cdot R_{stability}(i,j)$$
+其中 $T_{switch}$ 为切换时间，$E_{impact}$ 为碰撞能量损失，$R_{stability}$ 为稳定性风险。</p>
+<p>对于每个接触模式 $\sigma$，系统动力学可表示为：
+$$\mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) + \mathbf{g}(\mathbf{q}) = \mathbf{S}^T\boldsymbol{\tau} + \sum_{i \in \sigma} \mathbf{J}_i^T(\mathbf{q}) \mathbf{f}_i$$
+其中：</p>
+<ul>
+<li>$\mathbf{M}(\mathbf{q})$ 为质量矩阵</li>
+<li>$\mathbf{C}(\mathbf{q}, \dot{\mathbf{q}})$ 为科氏力和离心力项</li>
+<li>$\mathbf{g}(\mathbf{q})$ 为重力项</li>
+<li>$\mathbf{S}$ 为驱动选择矩阵</li>
+<li>$\mathbf{J}_i$ 为第 $i$ 个接触点的雅可比矩阵</li>
+<li>$\mathbf{f}_i$ 为第 $i$ 个接触点的接触力</li>
+</ul>
+<p><strong>运动原语（Motion Primitives）</strong> 是连接不同接触模式的参数化运动模板。它们作为构建复杂运动的基本单元，能够大幅简化规划问题的复杂度。常见的运动原语包括：</p>
+<ol>
+<li>
+<p><strong>接触建立原语（Contact Making）</strong>：从非接触到接触的过渡
+   - 接近阶段：末端执行器向目标表面运动
+   - 接触检测：通过力传感器或触觉反馈确认接触
+   - 力建立：逐渐增加接触力至期望值
+   - 数学描述：$\mathbf{f}_c(t) = \rho(t) \cdot \mathbf{f}_{desired}$，其中 $\rho(t) \in [0,1]$ 为渐进函数</p>
+</li>
+<li>
+<p><strong>接触释放原语（Contact Breaking）</strong>：从接触到非接触的过渡
+   - 力卸载：逐渐减小接触力
+   - 分离运动：确保干净的分离轨迹
+   - 稳定性维持：调整其他接触点补偿失去的支撑
+   - 约束条件：$\sum_{i \in \sigma \setminus \{k\}} \mathbf{f}_i = \sum_{i \in \sigma} \mathbf{f}_i$（力平衡转移）</p>
+</li>
+<li>
+<p><strong>接触滑动原语（Contact Sliding）</strong>：保持接触的同时改变接触位置
+   - 切向力控制：$|\mathbf{f}_t| &lt; \mu \cdot f_n$（避免滑脱）
+   - 速度约束：$|\mathbf{v}_{slide}| \leq v_{max}$
+   - 表面跟踪：使用法向力控制维持接触
+   - 应用场景：机器人手指在物体表面的探索运动</p>
+</li>
+<li>
+<p><strong>接触转换原语（Contact Switching）</strong>：同时建立新接触和释放旧接触
+   - 重叠阶段：新旧接触共存
+   - 负载转移：平滑的力重分配
+   - 时序协调：确保稳定性不被破坏
+   - 优化目标：$\min \int_0^T |\dot{\mathbf{f}}|^2 dt$（最小化力变化率）</p>
+</li>
+</ol>
+<p><strong>运动原语的参数化表示</strong>：
+每个运动原语 $\pi$ 可以参数化为：
+$$\pi = (\mathbf{p}_{start}, \mathbf{p}_{end}, T_{duration}, \boldsymbol{\theta})$$
+其中：</p>
+<ul>
+<li>$\mathbf{p}_{start}, \mathbf{p}_{end}$ 为起始和目标配置</li>
+<li>$T_{duration}$ 为执行时间</li>
+<li>$\boldsymbol{\theta}$ 为原语特定参数（如接触点位置、力分布等）</li>
+</ul>
+<p><strong>原语组合与序列化</strong>：
+复杂运动通过原语序列构建：
+$$\Pi = \{\pi_1, \pi_2, ..., \pi_n\}$$
+序列的可行性需满足：</p>
+<ul>
+<li>连续性约束：$\mathbf{p}_{end}^{(i)} = \mathbf{p}_{start}^{(i+1)}$</li>
+<li>动力学一致性：状态转换满足系统动力学</li>
+<li>稳定性保证：每个原语执行期间保持平衡</li>
+</ul>
+<h3 id="612">6.1.2 时空优化框架</h3>
+<p>多接触运动生成可以表述为一个混合整数非线性规划（MINLP）问题。这个框架需要同时优化离散决策（接触模式选择）和连续变量（轨迹和时间），是计算上极具挑战性的问题类别：
+$$\begin{align}
+\min_{\mathbf{x}, \mathbf{u}, \sigma, T} \quad &amp; \int_0^T L(\mathbf{x}(t), \mathbf{u}(t)) dt + \Phi(\mathbf{x}(T)) \\
+\text{s.t.} \quad &amp; \dot{\mathbf{x}}(t) = f_{\sigma(t)}(\mathbf{x}(t), \mathbf{u}(t)) \\
+&amp; g_{\sigma(t)}(\mathbf{x}(t), \mathbf{u}(t)) \leq 0 \\
+&amp; h_{trans}(\mathbf{x}(t^-_k), \mathbf{x}(t^+_k), \sigma_k, \sigma_{k+1}) = 0 \\
+&amp; \mathbf{x}(0) = \mathbf{x}_0, \quad \mathbf{x}(T) \in \mathcal{X}_f
+\end{align}$$
+其中：</p>
+<ul>
+<li>$L$ 为阶段成本函数（通常包括能量消耗、运动平滑性、任务进度等）</li>
+<li>$\Phi$ 为终端成本（确保达到目标状态）</li>
+<li>$f_{\sigma}$ 为模式 $\sigma$ 下的动力学（包含接触约束的影响）</li>
+<li>$g_{\sigma}$ 为模式相关的不等式约束（如接触力约束、关节限位、避障等）</li>
+<li>$h_{trans}$ 为模式切换时的转换约束（如碰撞定律、接触一致性）</li>
+<li>$t_k$ 为第 $k$ 次模式切换时刻</li>
+</ul>
+<p><strong>成本函数的设计</strong>：
+实践中，成本函数通常采用多目标加权形式：
+$$L(\mathbf{x}, \mathbf{u}) = w_1 L_{energy}(\mathbf{u}) + w_2 L_{smooth}(\mathbf{x}, \mathbf{u}) + w_3 L_{task}(\mathbf{x}) + w_4 L_{stability}(\mathbf{x})$$
+其中：</p>
+<ul>
+<li>$L_{energy} = \boldsymbol{\tau}^T \mathbf{R} \boldsymbol{\tau}$：能量消耗</li>
+<li>$L_{smooth} = |\ddot{\mathbf{q}}|^2 + |\dot{\boldsymbol{\tau}}|^2$：运动平滑性</li>
+<li>$L_{task} = |\mathbf{x} - \mathbf{x}_{ref}|^2_{\mathbf{Q}}$：任务跟踪误差</li>
+<li>$L_{stability} = \exp(-d_{margin})$：稳定性裕度惩罚</li>
+</ul>
+<p><strong>时间优化</strong>：接触切换时刻 $\{t_k\}$ 的优化是关键挑战。采用时间缩放技术，引入归一化时间 $s \in [0,1]$：
+$$t = \sum_{k=1}^{N_p} \Delta t_k \cdot \mathbb{1}_{s \in [(k-1)/N_p, k/N_p]}$$
+这允许将可变时长问题转换为固定时域优化，其中 $\Delta t_k$ 成为优化变量。</p>
+<p><strong>分层求解策略</strong>：
+由于MINLP问题的复杂性，通常采用分层策略：</p>
+<ol>
+<li>
+<p><strong>高层：接触序列规划</strong>
+   - 使用图搜索或采样方法确定接触模式序列
+   - 简化动力学模型（如质心动力学）
+   - 输出：$\{\sigma_1, \sigma_2, ..., \sigma_n\}$</p>
+</li>
+<li>
+<p><strong>中层：时间分配</strong>
+   - 给定接触序列，优化各阶段时长
+   - 考虑动力学可行性和稳定性约束
+   - 输出：$\{t_1, t_2, ..., t_n\}$</p>
+</li>
+<li>
+<p><strong>底层：轨迹优化</strong>
+   - 固定接触序列和时间，优化连续轨迹
+   - 完整动力学模型
+   - 输出：$\{\mathbf{q}(t), \dot{\mathbf{q}}(t), \boldsymbol{\tau}(t)\}$</p>
+</li>
+</ol>
+<p><strong>凸化技术</strong>：
+为提高求解效率，常用凸化技术包括：</p>
+<ul>
+<li>摩擦锥的多面体近似</li>
+<li>动力学的线性化</li>
+<li>信赖域方法的迭代凸化</li>
+</ul>
+<h3 id="613">6.1.3 接触力分配</h3>
+<p>在给定接触模式下，接触力分配是实现期望运动的关键。这个问题需要在满足物理约束的前提下，找到最优的力分配策略。接触力分配问题可表述为二次规划（QP）：
+$$\begin{align}
+\min_{\mathbf{f}, \boldsymbol{\tau}} \quad &amp; |\mathbf{f}|^2_{\mathbf{W}_f} + |\boldsymbol{\tau}|^2_{\mathbf{W}_\tau} \\
+\text{s.t.} \quad &amp; \mathbf{A}_{eq}\begin{bmatrix}\mathbf{f} \\ \boldsymbol{\tau}\end{bmatrix} = \mathbf{b}_{eq} \quad \text{(动力学约束)} \\
+&amp; \mathbf{f}_i \in \mathcal{FC}_i \quad \forall i \in \sigma \quad \text{(摩擦锥约束)} \\
+&amp; \mathbf{f}_{n,i} \geq 0 \quad \text{(单向约束)} \\
+&amp; \boldsymbol{\tau}_{min} \leq \boldsymbol{\tau} \leq \boldsymbol{\tau}_{max} \quad \text{(力矩限制)}
+\end{align}$$
+<strong>动力学约束的构建</strong>：
+等式约束矩阵 $\mathbf{A}_{eq}$ 和向量 $\mathbf{b}_{eq}$ 来自于质心动力学和角动量方程：
+$$\begin{bmatrix}
+m\mathbf{I}_3 &amp; \mathbf{0} \\
+[\mathbf{r}_1]_\times &amp; [\mathbf{r}_2]_\times &amp; \cdots
+\end{bmatrix} \begin{bmatrix}
+\mathbf{f}_1 \\ \mathbf{f}_2 \\ \vdots
+\end{bmatrix} = \begin{bmatrix}
+m(\ddot{\mathbf{r}}_{CoM} - \mathbf{g}) \\
+\dot{\mathbf{L}}_{desired}
+\end{bmatrix}$$
+其中 $[\mathbf{r}_i]_\times$ 是位置向量 $\mathbf{r}_i = \mathbf{p}_i - \mathbf{r}_{CoM}$ 的反对称矩阵。</p>
+<p><strong>权重矩阵的选择</strong>：
+权重矩阵 $\mathbf{W}_f$ 和 $\mathbf{W}_\tau$ 反映了不同优化目标的相对重要性：</p>
+<ul>
+<li>最小化接触力：$\mathbf{W}_f = \mathbf{I}$（减少接触面磨损）</li>
+<li>均匀力分配：$\mathbf{W}_f = diag(1/f_{max,i}^2)$（避免单点过载）</li>
+<li>最小化关节力矩：$\mathbf{W}_\tau = diag(1/\tau_{max,i}^2)$（降低能耗）</li>
+</ul>
+<p><strong>摩擦锥线性化</strong>：为了保持问题的凸性，通常将摩擦锥约束线性化为多面体：
+$$\mathcal{FC}_i^{lin} = \{\mathbf{f}_i | \mathbf{V}_i \mathbf{f}_i \leq \mathbf{0}\}$$
+其中 $\mathbf{V}_i$ 定义了摩擦锥的线性化facets。对于 $n$ 面体近似：
+$$\mathbf{V}_i = \begin{bmatrix}
+\cos(\theta_1) &amp; \sin(\theta_1) &amp; -\mu \\
+\cos(\theta_2) &amp; \sin(\theta_2) &amp; -\mu \\
+\vdots &amp; \vdots &amp; \vdots \\
+\cos(\theta_n) &amp; \sin(\theta_n) &amp; -\mu
+\end{bmatrix}$$
+其中 $\theta_j = 2\pi j/n$ 为圆周均匀采样角度。</p>
+<p><strong>接触力分配的实时性考虑</strong>：
+为保证实时性能（通常要求 &lt; 1ms 求解时间），采用以下优化策略：</p>
+<ol>
+<li>
+<p><strong>热启动（Warm Start）</strong>：使用前一时刻的解作为初始猜测
+$$\mathbf{f}_{init}^{(k+1)} = \mathbf{f}_{solution}^{(k)}$$</p>
+</li>
+<li>
+<p><strong>主动集方法（Active Set Method）</strong>：跟踪活跃约束集合，减少计算量</p>
+</li>
+<li>
+<p><strong>分解技术</strong>：将大规模问题分解为多个小规模子问题
+   - 按接触点分组
+   - 利用稀疏结构
+   - 并行求解</p>
+</li>
+</ol>
+<p><strong>接触力的可行域分析</strong>：
+给定接触配置，可行接触力集合形成一个凸多面体：
+$$\mathcal{F}_{feasible} = \{\mathbf{f} | \mathbf{A}_{eq}\mathbf{f} = \mathbf{b}_{eq}, \mathbf{A}_{ineq}\mathbf{f} \leq \mathbf{b}_{ineq}\}$$
+可行域的体积反映了系统的操作能力：
+$$V(\mathcal{F}_{feasible}) = \int_{\mathcal{F}} d\mathbf{f}$$
+体积越大，系统抵抗扰动的能力越强。</p>
+<h2 id="62">6.2 接触切换与模式调度</h2>
+<p>接触切换与模式调度是多接触规划的核心难题。系统需要在保证稳定性和连续性的前提下，实现不同接触模式间的平滑过渡。这涉及到混合系统理论、优化调度算法，以及实际执行中的鲁棒控制策略。</p>
+<h3 id="621">6.2.1 混合动力学系统</h3>
+<p>多接触系统本质上是一个混合动力学系统，包含连续状态演化和离散模式切换。理解这种混合特性对于设计有效的控制策略至关重要：</p>
+<p><strong>定义 6.2（混合系统）</strong>: 多接触混合系统 $\mathcal{H}$ 定义为元组：
+$$\mathcal{H} = (\Sigma, \mathcal{X}, \mathcal{U}, f, \mathcal{I}, \mathcal{G}, \mathcal{R})$$
+其中：</p>
+<ul>
+<li>$\Sigma = \{\sigma_1, \sigma_2, ..., \sigma_m\}$：离散模式集合（接触配置）</li>
+<li>$\mathcal{X} \subseteq \mathbb{R}^n$：连续状态空间（位置、速度、力等）</li>
+<li>$\mathcal{U} \subseteq \mathbb{R}^p$：控制输入空间</li>
+<li>$f: \Sigma \times \mathcal{X} \times \mathcal{U} \rightarrow T\mathcal{X}$：向量场（模式相关的动力学）</li>
+<li>$\mathcal{I}: \Sigma \rightarrow 2^{\mathcal{X}}$：不变集（模式的有效状态域）</li>
+<li>$\mathcal{G}: \Sigma \times \Sigma \rightarrow 2^{\mathcal{X}}$：切换保护条件</li>
+<li>$\mathcal{R}: \Sigma \times \Sigma \times \mathcal{X} \rightarrow \mathcal{X}$：重置映射（状态跳变）</li>
+</ul>
+<p><strong>混合执行轨迹</strong>：
+系统的混合执行定义为序列：
+$$\chi = (\tau, \sigma, \mathbf{x})$$
+其中：</p>
+<ul>
+<li>$\tau = \{[t_0, t_1], [t_1, t_2], ...\}$ 为时间区间序列</li>
+<li>$\sigma = \{\sigma_0, \sigma_1, ...\}$ 为模式序列</li>
+<li>$\mathbf{x} = \{\mathbf{x}_0(\cdot), \mathbf{x}_1(\cdot), ...\}$ 为状态轨迹序列</li>
+</ul>
+<p>在每个区间 $[t_i, t_{i+1}]$ 内，系统遵循模式 $\sigma_i$ 的连续动力学：
+$$\dot{\mathbf{x}}(t) = f(\sigma_i, \mathbf{x}(t), \mathbf{u}(t)), \quad t \in [t_i, t_{i+1})$$
+<strong>切换条件</strong>：从模式 $\sigma_i$ 到 $\sigma_j$ 的切换发生当且仅当：</p>
+<ol>
+<li><strong>保护条件满足</strong>：$\mathbf{x}(t_i^-) \in \mathcal{G}(\sigma_i, \sigma_j)$</li>
+<li><strong>重置映射执行</strong>：$\mathbf{x}(t_i^+) = \mathcal{R}(\sigma_i, \sigma_j, \mathbf{x}(t_i^-))$</li>
+<li><strong>不变集满足</strong>：$\mathbf{x}(t_i^+) \in \mathcal{I}(\sigma_j)$</li>
+</ol>
+<p><strong>接触模式的特殊性</strong>：
+对于接触系统，重置映射通常涉及碰撞动力学：
+$$\mathbf{M}(\mathbf{v}^+ - \mathbf{v}^-) = \mathbf{J}_c^T \boldsymbol{\lambda}$$
+其中 $\boldsymbol{\lambda}$ 为碰撞冲量，需满足：</p>
+<ul>
+<li>恢复系数约束：$v_n^+ = -e \cdot v_n^-$，$e \in [0,1]$</li>
+<li>摩擦约束：$|\boldsymbol{\lambda}_t| \leq \mu |\boldsymbol{\lambda}_n|$</li>
+</ul>
+<p><strong>Zeno现象的避免</strong>：
+Zeno现象是指在有限时间内发生无限次切换，这在实际系统中必须避免：
+$$\exists \epsilon &gt; 0: t_{i+1} - t_i \geq \epsilon \quad \forall i$$
+通过引入最小驻留时间约束或设计适当的保护集可以避免Zeno行为。</p>
+<h3 id="622">6.2.2 切换时机优化</h3>
+<p>最优切换时机的确定是一个复杂的决策问题，需要平衡多个相互冲突的目标。切换过早可能导致不必要的能量损失，切换过晚则可能错过最佳时机甚至导致失稳。</p>
+<p><strong>稳定性裕度评估</strong>：
+稳定性是决定切换时机的首要考虑因素。常用的稳定性指标包括：</p>
+<ol>
+<li>
+<p><strong>零矩点（ZMP）稳定性裕度</strong>：
+$$m_{ZMP}(t) = \min_{edge} d(\mathbf{p}_{ZMP}(t), edge)$$
+其中 $\mathbf{p}_{ZMP}$ 为零矩点位置，$edge$ 为支撑多边形边界。</p>
+</li>
+<li>
+<p><strong>捕获点（Capture Point）稳定性</strong>：
+$$m_{CP}(t) = |\mathbf{p}_{CP}(t) - \mathbf{p}_{support}|$$
+捕获点 $\mathbf{p}_{CP} = \mathbf{r}_{CoM} + \dot{\mathbf{r}}_{CoM}/\omega$ 反映了动态平衡能力，其中 $\omega = \sqrt{g/z_{CoM}}$。</p>
+</li>
+<li>
+<p><strong>可行性裕度（Viability Margin）</strong>：
+$$m_{viability}(t) = \max_{\mathbf{u} \in \mathcal{U}} V(\mathbf{x}(t), \mathbf{u})$$
+其中 $V$ 为可行性核函数，表示系统维持稳定的能力。</p>
+</li>
+</ol>
+<p><strong>切换代价函数</strong>：
+综合考虑多个因素的切换代价：
+$$J_{switch}(t_k) = \alpha \cdot E_{impact}(t_k) + \beta \cdot \Delta_{stability}(t_k) + \gamma \cdot T_{exec}(t_k) + \delta \cdot R_{failure}(t_k)$$
+其中：</p>
+<ul>
+<li>$E_{impact} = \frac{1}{2}(\mathbf{v}^+ - \mathbf{v}^-)^T\mathbf{M}(\mathbf{v}^+ - \mathbf{v}^-)$：接触碰撞能量损失</li>
+<li>$\Delta_{stability} = m_{stability}(t_k^-) - m_{stability}(t_k^+)$：稳定性变化</li>
+<li>$T_{exec} = t_k - t_{current}$：执行时间</li>
+<li>$R_{failure} = P(failure|t_k) \cdot C_{failure}$：失败风险成本</li>
+</ul>
+<p><strong>时间窗口优化</strong>：
+切换时间必须在可行窗口内：
+$$t_k \in [t_k^{min}, t_k^{max}]$$
+窗口边界由多个约束决定：</p>
+<ul>
+<li><strong>动力学约束</strong>：$t_k^{min} = t_{current} + T_{preparation}$</li>
+<li><strong>稳定性约束</strong>：$t_k^{max} = \arg\max_t\{t | m_{stability}(t) \geq m_{threshold}\}$</li>
+<li><strong>任务约束</strong>：$t_k \leq t_{deadline}$</li>
+</ul>
+<p><strong>双层优化框架</strong>：
+切换时机优化可以表述为双层优化问题：</p>
+<p>上层：切换时刻优化
+$$\min_{t_1, ..., t_n} J_{total} = \sum_{k=1}^n J_{switch}(t_k) + J_{trajectory}(\mathbf{x}(\cdot))$$
+下层：给定切换时刻的轨迹优化
+$$\min_{\mathbf{u}(\cdot)} \int_0^T L(\mathbf{x}(t), \mathbf{u}(t))dt \quad \text{s.t. 动力学和约束}$$
+<strong>在线决策策略</strong>：
+实时系统采用基于事件的切换策略：</p>
+<div class="codehilite"><pre><span></span><code>if (m_stability &lt; m_critical) then
+    立即切换到安全模式
+else if (J_switch(t_now) &lt; J_switch(t_now + dt)) then
+    执行切换
+else
+    继续当前模式
+end if
+</code></pre></div>
+
+<h3 id="623">6.2.3 平滑过渡策略</h3>
+<p>接触切换时的不连续性是控制实现的主要挑战。常用的平滑策略包括：</p>
+<p><strong>1. 虚拟弹簧阻尼模型</strong>：
+在接触建立阶段，使用虚拟弹簧阻尼器：
+$$\mathbf{f}_c = \mathbf{K}_p \Delta \mathbf{x} + \mathbf{K}_d \Delta \dot{\mathbf{x}}$$</p>
+<p><strong>2. 力控制过渡</strong>：
+采用S型曲线进行力过渡：
+$$\mathbf{f}(t) = \mathbf{f}_{init} + (\mathbf{f}_{final} - \mathbf{f}_{init}) \cdot s(t)$$
+其中 $s(t)$ 为平滑过渡函数：
+$$s(t) = \begin{cases}
+0 &amp; t &lt; t_0 \\
+\frac{1}{2}[1 + \sin(\pi \frac{t-t_0}{\Delta t} - \frac{\pi}{2})] &amp; t_0 \leq t \leq t_0 + \Delta t \\
+1 &amp; t &gt; t_0 + \Delta t
+\end{cases}$$</p>
+<p><strong>3. 阻抗控制框架</strong>：
+$$\mathbf{M}_d(\ddot{\mathbf{x}} - \ddot{\mathbf{x}}_d) + \mathbf{D}_d(\dot{\mathbf{x}} - \dot{\mathbf{x}}_d) + \mathbf{K}_d(\mathbf{x} - \mathbf{x}_d) = \mathbf{f}_{ext}$$</p>
+<h2 id="63">6.3 鲁棒性与不确定性处理</h2>
+<p>实际系统中的多接触规划必须处理各种不确定性来源，包括模型误差、感知噪声、环境变化和执行偏差。</p>
+<h3 id="631">6.3.1 接触不确定性建模</h3>
+<p><strong>不确定性来源分类</strong>：</p>
+<ol>
+<li>
+<p><strong>几何不确定性</strong>：接触表面位置和法向量的误差
+$$\mathbf{p}_{contact} = \mathbf{p}_{nominal} + \Delta \mathbf{p}, \quad |\Delta \mathbf{p}| \leq \epsilon_p$$</p>
+</li>
+<li>
+<p><strong>摩擦系数不确定性</strong>：
+$$\mu \in [\mu_{min}, \mu_{max}]$$</p>
+</li>
+<li>
+<p><strong>动力学参数不确定性</strong>：
+$$\mathbf{M}(\mathbf{q}) = \mathbf{M}_0(\mathbf{q}) + \Delta \mathbf{M}(\mathbf{q})$$
+<strong>随机接触模型</strong>：将接触力建模为随机过程：
+$$\mathbf{f}_c(t) = \overline{\mathbf{f}}_c(t) + \mathbf{w}_f(t)$$
+其中 $\mathbf{w}_f(t) \sim \mathcal{N}(0, \mathbf{\Sigma}_f)$ 为高斯白噪声。</p>
+</li>
+</ol>
+<p><strong>接触检测不确定性</strong>：使用概率模型描述接触状态：
+$$P(\text{contact} | \mathbf{z}) = \frac{1}{1 + e^{-\alpha(d - d_{threshold})}}$$
+其中 $d$ 为测量距离，$\alpha$ 为敏感度参数。</p>
+<h3 id="632">6.3.2 鲁棒优化方法</h3>
+<p><strong>1. 最坏情况优化</strong>：
+$$\begin{align}
+\min_{\mathbf{u}} \max_{\mathbf{w} \in \mathcal{W}} \quad &amp; J(\mathbf{x}, \mathbf{u}, \mathbf{w}) \\
+\text{s.t.} \quad &amp; \mathbf{g}(\mathbf{x}, \mathbf{u}, \mathbf{w}) \leq 0 \quad \forall \mathbf{w} \in \mathcal{W}
+\end{align}$$
+其中 $\mathcal{W}$ 为不确定性集合。</p>
+<p><strong>2. 机会约束规划</strong>：
+$$\begin{align}
+\min_{\mathbf{u}} \quad &amp; \mathbb{E}[J(\mathbf{x}, \mathbf{u}, \mathbf{w})] \\
+\text{s.t.} \quad &amp; P(\mathbf{g}(\mathbf{x}, \mathbf{u}, \mathbf{w}) \leq 0) \geq 1 - \epsilon
+\end{align}$$</p>
+<p><strong>3. 管道优化（Tube-based）方法</strong>：
+构建状态管道确保鲁棒性：
+$$\mathcal{T} = \{\mathbf{x}(t) : |\mathbf{x}(t) - \mathbf{x}_{nominal}(t)| \leq r(t)\}$$
+管道半径 $r(t)$ 通过Lyapunov分析确定：
+$$\dot{V}(\mathbf{e}) \leq -\alpha V(\mathbf{e}) + \beta |\mathbf{w}|^2$$</p>
+<p><strong>4. 鲁棒摩擦锥约束</strong>：
+考虑摩擦系数不确定性的保守摩擦锥：
+$$\mathcal{FC}_{robust} = \{\mathbf{f} : |\mathbf{f}_t| \leq \mu_{min} f_n - \delta_\mu\}$$
+其中 $\delta_\mu$ 为安全裕度。</p>
+<h3 id="633">6.3.3 自适应重规划</h3>
+<p><strong>在线参数估计</strong>：使用扩展卡尔曼滤波器（EKF）估计接触参数：
+$$\begin{align}
+\hat{\mathbf{x}}_{k+1}^- &amp;= f(\hat{\mathbf{x}}_k, \mathbf{u}_k) \\
+\mathbf{P}_{k+1}^- &amp;= \mathbf{F}_k \mathbf{P}_k \mathbf{F}_k^T + \mathbf{Q} \\
+\mathbf{K}_{k+1} &amp;= \mathbf{P}_{k+1}^- \mathbf{H}_{k+1}^T (\mathbf{H}_{k+1} \mathbf{P}_{k+1}^- \mathbf{H}_{k+1}^T + \mathbf{R})^{-1} \\
+\hat{\mathbf{x}}_{k+1} &amp;= \hat{\mathbf{x}}_{k+1}^- + \mathbf{K}_{k+1}(\mathbf{z}_{k+1} - h(\hat{\mathbf{x}}_{k+1}^-)) \\
+\mathbf{P}_{k+1} &amp;= (\mathbf{I} - \mathbf{K}_{k+1}\mathbf{H}_{k+1})\mathbf{P}_{k+1}^-
+\end{align}$$
+<strong>触发式重规划</strong>：定义重规划触发条件：
+$$|\mathbf{x}_{actual} - \mathbf{x}_{planned}| &gt; \theta_{replan} \quad \text{或} \quad V_{Lyapunov}(\mathbf{e}) &gt; V_{threshold}$$
+<strong>分层重规划架构</strong>：</p>
+<div class="codehilite"><pre><span></span><code>高层规划器（1-10 Hz）
+    ↓ 接触序列
+中层规划器（10-100 Hz）
+    ↓ 轨迹参考
+低层控制器（100-1000 Hz）
+    ↓ 关节力矩
+机器人
+</code></pre></div>
+
+<p><strong>滚动时域重规划</strong>：
+在每个控制周期，求解有限时域优化问题：
+$$\begin{align}
+\min_{\mathbf{u}_{k:k+N}} \quad &amp; \sum_{i=k}^{k+N-1} L(\mathbf{x}_i, \mathbf{u}_i) + V_f(\mathbf{x}_{k+N}) \\
+\text{s.t.} \quad &amp; \mathbf{x}_{i+1} = f(\mathbf{x}_i, \mathbf{u}_i) \\
+&amp; \mathbf{g}(\mathbf{x}_i, \mathbf{u}_i) \leq 0 \\
+&amp; \mathbf{x}_k = \mathbf{x}_{current}
+\end{align}$$</p>
+<h2 id="nasa-valkyrie">案例研究：NASA Valkyrie的多接触操作</h2>
+<p>NASA Valkyrie（R5）是为火星探索任务设计的人形机器人，其多接触控制系统展示了本章所述理论的实际应用。</p>
+<h3 id="_1">系统概述</h3>
+<p>Valkyrie具有44个自由度，身高1.8米，重125公斤。其多接触能力包括：</p>
+<ul>
+<li>双足行走与平衡</li>
+<li>手脚并用的爬梯动作</li>
+<li>利用手臂辅助的稳定操作</li>
+<li>在不平整地形上的多点接触移动</li>
+</ul>
+<h3 id="_2">多接触规划实现</h3>
+<p><strong>接触点选择</strong>：
+Valkyrie使用分层方法选择接触点：</p>
+<ol>
+<li><strong>可达性分析</strong>：计算各潜在接触点的可达性得分</li>
+<li><strong>稳定性评估</strong>：评估不同接触配置的稳定裕度</li>
+<li><strong>任务相关性</strong>：考虑任务目标对接触点的要求</li>
+</ol>
+<p><strong>动作生成流程</strong>：</p>
+<div class="codehilite"><pre><span></span><code>任务规范 → 接触序列规划 → 轨迹优化 → 全身控制
+     ↑                               ↓
+     └──────── 执行监控 ←────────────┘
+</code></pre></div>
+
+<p><strong>关键技术特点</strong>：</p>
+<ol>
+<li><strong>混合位置/力控制</strong>：手臂采用阻抗控制，腿部采用位置控制</li>
+<li><strong>接触力优化</strong>：通过QP实时分配接触力</li>
+<li><strong>柔顺控制</strong>：Series Elastic Actuators提供天然柔顺性</li>
+</ol>
+<h3 id="_3">爬梯任务分析</h3>
+<p>爬梯任务展示了复杂的多接触切换序列：</p>
+<p><strong>接触模式序列</strong>：</p>
+<ol>
+<li>初始站立（双脚接触）</li>
+<li>抓握梯子（双脚+双手）</li>
+<li>抬起右脚（左脚+双手）</li>
+<li>右脚踏上梯阶（双脚+双手，新配置）</li>
+<li>重复直至完成</li>
+</ol>
+<p><strong>优化目标</strong>：
+$$J = w_1 \cdot T_{total} + w_2 \cdot \sum E_{joint} + w_3 \cdot \sum |\mathbf{f}_{contact}|^2 + w_4 \cdot risk_{fall}$$
+<strong>鲁棒性措施</strong>：</p>
+<ul>
+<li>视觉反馈用于梯阶位置修正</li>
+<li>力传感器监测接触建立</li>
+<li>平衡控制器处理外部扰动</li>
+</ul>
+<h2 id="_4">本章小结</h2>
+<p>本章深入探讨了多接触规划的核心概念和实现方法。主要知识点包括：</p>
+<h3 id="_5">关键概念</h3>
+<ol>
+<li>
+<p><strong>多接触运动生成</strong>：
+   - 接触图描述了接触模式之间的转换关系
+   - 时空优化同时考虑轨迹和切换时机
+   - 接触力分配通过QP实现实时求解</p>
+</li>
+<li>
+<p><strong>混合动力学系统</strong>：
+   - 系统包含连续动力学和离散模式切换
+   - 切换条件由保护集和不变集定义
+   - 平滑过渡策略减少切换不连续性</p>
+</li>
+<li>
+<p><strong>鲁棒性保证</strong>：
+   - 不确定性建模考虑几何、摩擦和动力学误差
+   - 鲁棒优化方法包括最坏情况、机会约束和管道方法
+   - 自适应重规划提供在线调整能力</p>
+</li>
+</ol>
+<h3 id="_6">核心公式</h3>
+<p><strong>多接触动力学方程</strong>：
+$$\mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) + \mathbf{g}(\mathbf{q}) = \mathbf{S}^T\boldsymbol{\tau} + \sum_{i \in \sigma} \mathbf{J}_i^T(\mathbf{q}) \mathbf{f}_i$$
+<strong>接触力优化问题</strong>：
+$$\min_{\mathbf{f}, \boldsymbol{\tau}} |\mathbf{f}|^2_{\mathbf{W}_f} + |\boldsymbol{\tau}|^2_{\mathbf{W}_\tau} \quad \text{s.t.} \quad \text{动力学、摩擦锥、力矩约束}$$
+<strong>鲁棒性约束</strong>：
+$$P(\mathbf{g}(\mathbf{x}, \mathbf{u}, \mathbf{w}) \leq 0) \geq 1 - \epsilon$$</p>
+<h3 id="_7">实践要点</h3>
+<ul>
+<li>接触序列规划应优先考虑稳定性和可行性</li>
+<li>实时性要求需要高效的优化求解器</li>
+<li>传感器反馈对处理不确定性至关重要</li>
+<li>分层架构平衡了规划质量和计算效率</li>
+</ul>
+<h2 id="_8">练习题</h2>
+<h3 id="_9">基础题</h3>
+<p><strong>练习 6.1</strong>：给定一个四足机器人在平面上的三种接触模式：四脚站立、三脚站立（抬起右前脚）、两脚对角站立，画出接触模式转换图，并分析每种转换的可行性条件。</p>
+<p><em>Hint</em>：考虑质心投影必须在支撑多边形内的静态稳定性条件。</p>
+<details>
+<summary>参考答案</summary>
+<p>接触模式转换图：</p>
+<div class="codehilite"><pre><span></span><code>四脚站立 ←→ 三脚站立(RF抬起)
+    ↓              ↓
+两脚对角(LF-RH) ← 三脚站立(LH抬起)
+</code></pre></div>
+
+<p>可行性条件：</p>
+<ol>
+<li>四脚→三脚：质心投影在剩余三个支撑点形成的三角形内</li>
+<li>三脚→两脚对角：质心在对角线上，需要动态平衡</li>
+<li>直接四脚→两脚对角：需要快速切换或使用角动量</li>
+</ol>
+<p>静态稳定性判据：$\mathbf{p}_{CoM} \in ConvexHull(\{\mathbf{p}_i\}_{i \in \sigma})$</p>
+</details>
+<p><strong>练习 6.2</strong>：推导平面三连杆机器人末端与地面接触时的动力学方程。设关节角为 $\mathbf{q} = [q_1, q_2, q_3]^T$，接触点在末端，接触力为 $\mathbf{f}_c = [f_x, f_y]^T$。</p>
+<p><em>Hint</em>：使用拉格朗日方程，并将接触力通过雅可比矩阵映射到关节空间。</p>
+<details>
+<summary>参考答案</summary>
+<p>动力学方程：
+$$\mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}})\dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) = \boldsymbol{\tau} + \mathbf{J}^T(\mathbf{q})\mathbf{f}_c$$
+其中雅可比矩阵：
+$$\mathbf{J}(\mathbf{q}) = \begin{bmatrix}
+-l_1s_1 - l_2s_{12} - l_3s_{123} &amp; -l_2s_{12} - l_3s_{123} &amp; -l_3s_{123} \\
+l_1c_1 + l_2c_{12} + l_3c_{123} &amp; l_2c_{12} + l_3c_{123} &amp; l_3c_{123}
+\end{bmatrix}$$
+记号：$s_i = \sin(q_i)$, $c_i = \cos(q_i)$, $s_{ij} = \sin(q_i + q_j)$等。</p>
+<p>质量矩阵包含惯性项，科氏矩阵包含离心项，重力向量依赖配置。</p>
+</details>
+<p><strong>练习 6.3</strong>：设计一个QP问题来分配三个接触点的接触力，使得产生期望的质心加速度 $\ddot{\mathbf{r}}_{CoM}^{des} = [0, 0, 1]^T$ m/s²，同时最小化接触力。每个接触点的摩擦系数为 $\mu = 0.5$。</p>
+<p><em>Hint</em>：使用质心动力学方程和线性化摩擦锥约束。</p>
+<details>
+<summary>参考答案</summary>
+<p>QP问题表述：
+$$\begin{align}
+\min_{\mathbf{f}_1, \mathbf{f}_2, \mathbf{f}_3} \quad &amp; \sum_{i=1}^3 |\mathbf{f}_i|^2 \\
+\text{s.t.} \quad &amp; \sum_{i=1}^3 \mathbf{f}_i = m(\ddot{\mathbf{r}}_{CoM}^{des} - \mathbf{g}) \\
+&amp; \sum_{i=1}^3 (\mathbf{p}_i - \mathbf{r}_{CoM}) \times \mathbf{f}_i = \mathbf{0} \\
+&amp; |\mathbf{f}_{i,x}| \leq \mu \mathbf{f}_{i,z}, \quad |\mathbf{f}_{i,y}| \leq \mu \mathbf{f}_{i,z} \\
+&amp; \mathbf{f}_{i,z} \geq 0, \quad i = 1,2,3
+\end{align}$$
+第一个约束为牛顿方程，第二个为力矩平衡（零角动量变化），后两个为摩擦锥约束。</p>
+</details>
+<h3 id="_10">挑战题</h3>
+<p><strong>练习 6.4</strong>：考虑一个人形机器人从站立到爬行的接触模式转换。设计一个优化问题来生成过渡轨迹，考虑：(a) 最小化切换时间，(b) 保持动态平衡，(c) 避免关节极限。</p>
+<p><em>Hint</em>：使用多阶段优化，每个阶段对应一个接触模式。</p>
+<details>
+<summary>参考答案</summary>
+<p>多阶段优化问题：
+$$\begin{align}
+\min \quad &amp; \sum_{k=1}^{N_p} T_k + \alpha \sum_{k,t} |\boldsymbol{\tau}_{k,t}|^2 \\
+\text{s.t.} \quad &amp; \text{阶段 } k \in \{1,...,N_p\}: \\
+&amp; \mathbf{x}_{k,t+1} = f_{\sigma_k}(\mathbf{x}_{k,t}, \mathbf{u}_{k,t}) \cdot \Delta t_k \\
+&amp; \mathbf{L}_{CoM} = \sum_i (\mathbf{p}_i - \mathbf{r}_{CoM}) \times \mathbf{f}_i \in \mathcal{L}_{stable} \\
+&amp; \mathbf{q}_{min} \leq \mathbf{q}_{k,t} \leq \mathbf{q}_{max} \\
+&amp; \text{边界条件}: \\
+&amp; \mathbf{x}_{k,T_k} = \mathbf{x}_{k+1,0} \quad \text{(连续性)} \\
+&amp; h_{impact}(\mathbf{x}_{k,T_k}^-, \mathbf{x}_{k+1,0}^+) = 0
+\end{align}$$
+关键阶段：站立→单膝跪地→双膝跪地→四点支撑</p>
+</details>
+<p><strong>练习 6.5</strong>：推导考虑接触不确定性的鲁棒MPC公式。假设接触位置有高斯噪声 $\mathbf{p}_c = \hat{\mathbf{p}}_c + \mathbf{w}$，其中 $\mathbf{w} \sim \mathcal{N}(0, \Sigma)$。要求以95%的概率保证稳定性。</p>
+<p><em>Hint</em>：将稳定性约束转换为机会约束，使用分布的性质。</p>
+<details>
+<summary>参考答案</summary>
+<p>鲁棒MPC公式：
+$$\begin{align}
+\min_{\mathbf{u}_{0:N-1}} \quad &amp; \mathbb{E}[\sum_{k=0}^{N-1} L(\mathbf{x}_k, \mathbf{u}_k) + V_f(\mathbf{x}_N)] \\
+\text{s.t.} \quad &amp; \mathbf{x}_{k+1} = f(\mathbf{x}_k, \mathbf{u}_k, \mathbf{w}_k) \\
+&amp; P(\mathbf{p}_{ZMP} \in \mathcal{P}_{support}(\mathbf{w})) \geq 0.95 \\
+&amp; \mathbf{u}_k \in \mathcal{U}
+\end{align}$$
+稳定性机会约束转换：
+对于高斯噪声，$\mathbf{p}_{ZMP} \sim \mathcal{N}(\mu_{ZMP}, \Sigma_{ZMP})$</p>
+<p>保守线性化：
+$$\mu_{ZMP} - 1.96\sqrt{diag(\Sigma_{ZMP})} \in \mathcal{P}_{support}^{shrink}$$
+其中 $\mathcal{P}_{support}^{shrink}$ 是收缩后的支撑多边形。</p>
+</details>
+<p><strong>练习 6.6</strong>：分析多接触系统的可控性。给定一个漂浮基座机器人有 $n$ 个潜在接触点，每个接触点可以施加3维力，推导系统可控的必要条件。</p>
+<p><em>Hint</em>：考虑接触力对质心和角动量的作用。</p>
+<details>
+<summary>参考答案</summary>
+<p>可控性必要条件：</p>
+<ol>
+<li>
+<p><strong>质心可控性</strong>：至少需要一个接触点产生3维力
+$$rank\begin{bmatrix}\mathbf{I}_3 &amp; \mathbf{I}_3 &amp; \cdots &amp; \mathbf{I}_3\end{bmatrix} = 3$$</p>
+</li>
+<li>
+<p><strong>角动量可控性</strong>：需要至少两个非共线接触点
+$$rank\begin{bmatrix}[\mathbf{p}_1]_\times &amp; [\mathbf{p}_2]_\times &amp; \cdots &amp; [\mathbf{p}_n]_\times\end{bmatrix} = 3$$
+其中 $[\mathbf{p}]_\times$ 为反对称矩阵。</p>
+</li>
+<li>
+<p><strong>完全可控性条件</strong>：
+$$rank\begin{bmatrix}
+   \mathbf{I}_3 &amp; \mathbf{I}_3 &amp; \cdots \\
+   [\mathbf{p}_1]_\times &amp; [\mathbf{p}_2]_\times &amp; \cdots
+   \end{bmatrix} = 6$$</p>
+</li>
+<li>
+<p><strong>内力调节</strong>：对于 $n &gt; 2$ 个接触点，存在 $3(n-2)$ 维内力空间。</p>
+</li>
+</ol>
+<p>实践意义：双足站立提供完全可控性，单足需要角动量调节。</p>
+</details>
+<p><strong>练习 6.7</strong>：设计一个实时接触序列重规划算法。当检测到预期接触点不可达时（例如地形变化），如何快速生成替代方案？</p>
+<p><em>Hint</em>：使用启发式搜索和预计算的运动原语库。</p>
+<details>
+<summary>参考答案</summary>
+<p>实时重规划算法：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Algorithm</span><span class="p">:</span> <span class="n">实时接触序列重规划</span>
+<span class="n">Input</span><span class="p">:</span> <span class="n">当前状态</span> <span class="n">x_current</span><span class="p">,</span> <span class="n">失败接触点</span> <span class="n">c_failed</span><span class="p">,</span> <span class="n">时间预算</span> <span class="n">t_max</span>
+<span class="n">Output</span><span class="p">:</span> <span class="n">新接触序列</span> <span class="n">σ_new</span>
+
+<span class="mf">1.</span> <span class="n">初始化优先队列</span> <span class="n">Q</span> <span class="err">←</span> <span class="p">{</span><span class="n">x_current</span><span class="p">}</span>
+<span class="mf">2.</span> <span class="n">预计算可达接触集</span> <span class="n">C_reach</span> <span class="err">←</span> <span class="n">ReachableContacts</span><span class="p">(</span><span class="n">x_current</span><span class="p">)</span>
+<span class="mf">3.</span> <span class="n">While</span> <span class="n">time</span> <span class="o">&lt;</span> <span class="n">t_max</span> <span class="ow">and</span> <span class="n">Q</span> <span class="ow">not</span> <span class="n">empty</span><span class="p">:</span>
+   <span class="n">a</span><span class="o">.</span> <span class="n">x</span> <span class="err">←</span> <span class="n">Q</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>  <span class="c1"># 最低代价状态</span>
+   <span class="n">b</span><span class="o">.</span> <span class="n">For</span> <span class="n">each</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C_reach</span> \ <span class="p">{</span><span class="n">c_failed</span><span class="p">}:</span>
+      <span class="n">i</span><span class="o">.</span>   <span class="n">如果</span> <span class="n">IsStable</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+
+           <span class="o">-</span> <span class="n">计算过渡代价</span> <span class="n">J_trans</span>
+           <span class="o">-</span> <span class="n">如果找到目标</span><span class="err">，</span><span class="n">返回路径</span>
+      <span class="n">ii</span><span class="o">.</span>  <span class="n">生成后继状态</span> <span class="n">x_next</span>
+      <span class="n">iii</span><span class="o">.</span> <span class="n">Q</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="n">x_next</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="n">f</span><span class="p">(</span><span class="n">x_next</span><span class="p">))</span>
+
+<span class="mf">4.</span> <span class="n">返回最佳部分解</span>
+
+<span class="n">代价函数</span><span class="err">：</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">=</span> <span class="n">g</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">h</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="o">-</span> <span class="n">g</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="n">已消耗代价</span><span class="err">（</span><span class="n">时间</span><span class="err">、</span><span class="n">能量</span><span class="err">）</span>
+<span class="o">-</span> <span class="n">h</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="n">启发式</span><span class="err">（</span><span class="n">到目标距离</span><span class="err">）</span>
+
+<span class="n">加速技巧</span><span class="err">：</span>
+
+<span class="o">-</span> <span class="n">预计算运动原语转换表</span>
+<span class="o">-</span> <span class="n">使用简化动力学模型</span>
+<span class="o">-</span> <span class="n">并行评估多个候选</span>
+</code></pre></div>
+
+</details>
+<p><strong>练习 6.8（开放性思考）</strong>：讨论如何将深度强化学习应用于多接触规划。设计一个结合模型预测控制和学习的混合架构，分析各自的优势和接口设计。</p>
+<p><em>Hint</em>：考虑分层决策、安全保证和样本效率。</p>
+<details>
+<summary>参考答案</summary>
+<p>混合架构设计：</p>
+<p><strong>分层结构</strong>：</p>
+<div class="codehilite"><pre><span></span><code>高层：RL策略网络（接触序列决策）
+  ↓ 接触目标序列
+中层：MPC（轨迹优化）
+  ↓ 参考轨迹
+低层：WBC（力矩控制）
+</code></pre></div>
+
+<p><strong>优势分析</strong>：</p>
+<ul>
+<li>RL：处理离散决策、长期规划、复杂地形适应</li>
+<li>MPC：短期最优、约束满足、安全保证</li>
+<li>WBC：实时响应、力控制、稳定性</li>
+</ul>
+<p><strong>接口设计</strong>：</p>
+<ol>
+<li>
+<p>RL → MPC：
+   - 目标接触位置和时机
+   - 代价函数权重调整
+   - 约束松弛参数</p>
+</li>
+<li>
+<p>MPC → RL：
+   - 可行性反馈
+   - 实际执行代价
+   - 状态预测误差</p>
+</li>
+</ol>
+<p><strong>训练策略</strong>：</p>
+<ul>
+<li>仿真预训练 + 真实环境微调</li>
+<li>使用MPC作为专家演示</li>
+<li>安全约束作为奖励塑形</li>
+</ul>
+<p><strong>安全保证</strong>：</p>
+<ul>
+<li>MPC层始终验证RL决策</li>
+<li>紧急情况下的后备策略</li>
+<li>渐进式信任度调整</li>
+</ul>
+<p>研究方向：可微分MPC用于端到端训练、元学习快速适应新地形。</p>
+</details>
+<h2 id="_11">常见陷阱与错误</h2>
+<h3 id="1">1. 接触建模错误</h3>
+<p><strong>陷阱</strong>：假设接触是刚性的，忽略柔性和碰撞动力学</p>
+<div class="codehilite"><pre><span></span><code>错误：直接切换接触状态
+正确：使用柔性接触模型或碰撞积分
+</code></pre></div>
+
+<p><strong>调试技巧</strong>：</p>
+<ul>
+<li>监控接触力的连续性</li>
+<li>检查速度跳变是否合理</li>
+<li>使用低速测试验证接触模型</li>
+</ul>
+<h3 id="2">2. 数值优化问题</h3>
+<p><strong>陷阱</strong>：优化问题的病态条件数</p>
+<div class="codehilite"><pre><span></span><code>症状：求解器收敛慢或失败
+原因：不同量级的变量混合（位置 m vs 力 N）
+解决：适当的变量缩放和预调节
+</code></pre></div>
+
+<p><strong>调试技巧</strong>：</p>
+<ul>
+<li>计算Hessian矩阵条件数</li>
+<li>使用warm start技术</li>
+<li>逐步增加问题复杂度</li>
+</ul>
+<h3 id="3">3. 摩擦锥线性化误差</h3>
+<p><strong>陷阱</strong>：过度简化的摩擦锥近似</p>
+<div class="codehilite"><pre><span></span><code>问题：4面体近似可能过于保守
+改进：使用8面体或更多面
+权衡：计算复杂度 vs 保守性
+</code></pre></div>
+
+<p><strong>验证方法</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c">% 检查实际接触力是否在真实摩擦锥内</span>
+<span class="n">f_actual</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">fx</span><span class="p">,</span><span class="w"> </span><span class="n">fy</span><span class="p">,</span><span class="w"> </span><span class="n">fz</span><span class="p">];</span>
+<span class="n">mu_actual</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">norm</span><span class="p">([</span><span class="n">fx</span><span class="p">,</span><span class="w"> </span><span class="n">fy</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">fz</span><span class="p">;</span>
+<span class="nb">assert</span><span class="p">(</span><span class="n">mu_actual</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">mu_max</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">safety_factor</span><span class="p">);</span>
+</code></pre></div>
+
+<h3 id="4">4. 时序规划失误</h3>
+<p><strong>陷阱</strong>：固定时间间隔的接触切换</p>
+<div class="codehilite"><pre><span></span><code>错误：每0.5秒切换一次接触
+正确：基于状态的切换条件
+</code></pre></div>
+
+<p><strong>改进策略</strong>：</p>
+<ul>
+<li>使用事件触发的切换</li>
+<li>优化切换时机作为决策变量</li>
+<li>考虑执行延迟和不确定性</li>
+</ul>
+<h3 id="5">5. 稳定性裕度不足</h3>
+<p><strong>陷阱</strong>：仅检查静态稳定性</p>
+<div class="codehilite"><pre><span></span><code>不足：ZMP在支撑多边形内
+必需：考虑动态效应和扰动
+</code></pre></div>
+
+<p><strong>鲁棒性检查清单</strong>：</p>
+<ul>
+<li>[ ] 静态稳定性裕度 &gt; 阈值</li>
+<li>[ ] 动态稳定性（Capture Point）</li>
+<li>[ ] 扰动恢复能力</li>
+<li>[ ] 传感器噪声鲁棒性</li>
+</ul>
+<h3 id="6_1">6. 计算复杂度爆炸</h3>
+<p><strong>陷阱</strong>：穷举所有可能的接触序列</p>
+<div class="codehilite"><pre><span></span><code>问题：组合爆炸 O(n!)
+解决：启发式剪枝、分层规划
+</code></pre></div>
+
+<p><strong>优化技巧</strong>：</p>
+<ul>
+<li>限制前瞻步数</li>
+<li>使用运动原语库</li>
+<li>采用近似动力学模型</li>
+</ul>
+<h3 id="7">7. 忽略硬件限制</h3>
+<p><strong>陷阱</strong>：理论最优但实际不可执行</p>
+<div class="codehilite"><pre><span></span><code>常见问题：
+
+- 超出关节速度/加速度限制
+- 忽略通信延迟
+- 未考虑传感器采样率
+</code></pre></div>
+
+<p><strong>实践建议</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 始终检查硬件约束</span>
+<span class="k">def</span> <span class="nf">validate_trajectory</span><span class="p">(</span><span class="n">q_traj</span><span class="p">,</span> <span class="n">hardware_specs</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">qdot</span><span class="p">,</span> <span class="n">qddot</span> <span class="ow">in</span> <span class="n">q_traj</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">q</span> <span class="o">&gt;=</span> <span class="n">hardware_specs</span><span class="o">.</span><span class="n">q_min</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">q</span> <span class="o">&lt;=</span> <span class="n">hardware_specs</span><span class="o">.</span><span class="n">q_max</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">qdot</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">hardware_specs</span><span class="o">.</span><span class="n">qdot_max</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">qddot</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">hardware_specs</span><span class="o">.</span><span class="n">qddot_max</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="8">8. 模式切换的震荡</h3>
+<p><strong>陷阱</strong>：在两个接触模式间频繁切换</p>
+<div class="codehilite"><pre><span></span><code>症状：抖动、能量损失、硬件磨损
+原因：切换条件设计不当
+</code></pre></div>
+
+<p><strong>解决方案</strong>：</p>
+<ul>
+<li>引入滞后区间</li>
+<li>最小持续时间约束</li>
+<li>切换代价惩罚项</li>
+</ul>
+<h3 id="_12">调试工具推荐</h3>
+<ol>
+<li>
+<p><strong>可视化工具</strong>：
+   - 接触力矢量显示
+   - 支撑多边形实时绘制
+   - 质心轨迹跟踪</p>
+</li>
+<li>
+<p><strong>日志分析</strong>：
+   - 记录所有模式切换事件
+   - 监控优化求解器状态
+   - 跟踪约束违反情况</p>
+</li>
+<li>
+<p><strong>仿真验证</strong>：
+   - 使用不同摩擦系数测试
+   - 添加随机扰动验证鲁棒性
+   - 慢动作回放分析失败案例</p>
+</li>
+</ol>
+<h3 id="_13">最佳实践总结</h3>
+<ol>
+<li><strong>渐进式开发</strong>：从简单场景开始，逐步增加复杂度</li>
+<li><strong>充分测试</strong>：边界条件、异常情况、硬件故障</li>
+<li><strong>冗余设计</strong>：多传感器融合、备用控制策略</li>
+<li><strong>实时监控</strong>：关键指标实时显示和报警</li>
+<li><strong>经验积累</strong>：建立失败案例库，持续改进</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter5.html" class="nav-link prev">← 第5章：接触规划基础</a><a href="chapter7.html" class="nav-link next">第7章：运动规划基础 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

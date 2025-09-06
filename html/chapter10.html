@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第10章：机器人非线性MPC</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">机器人传统控制教程：从接触规划到智能控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：机器人控制导论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：机器人运动学与动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：接触力学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：接触规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：多接触规划</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：运动规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：轨迹优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：模型预测控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：机器人非线性MPC</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：全身控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：任务空间控制与优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：实时实现挑战</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：虚实迁移</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：基础模型在机器人控制中的应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：未来方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="10mpc">第10章：机器人非线性MPC</h1>
+<h2 id="101">10.1 引言</h2>
+<p>在上一章中，我们探讨了线性模型预测控制（MPC）的基本原理和实现方法。然而，机器人系统本质上是高度非线性的——从旋转运动学的SO(3)流形结构，到接触力学的非光滑特性，再到执行器的饱和约束，这些非线性因素使得线性MPC在许多实际应用中显得力不从心。本章将深入探讨非线性MPC（NMPC）在机器人控制中的理论与实践，特别关注如何在保证控制性能的同时实现实时计算。</p>
+<h3 id="_1">学习目标</h3>
+<p>通过本章学习，读者将能够：</p>
+<ol>
+<li>理解非线性MPC的数学框架和求解算法</li>
+<li>掌握实时迭代方案的设计与实现</li>
+<li>处理机器人系统中的接触约束和混合动力学</li>
+<li>设计和调试适用于实际机器人平台的NMPC控制器</li>
+</ol>
+<h2 id="102-mpc">10.2 非线性MPC算法</h2>
+<h3 id="1021-mpc">10.2.1 非线性MPC问题表述</h3>
+<p>非线性MPC是处理复杂机器人系统的核心技术，它能够直接考虑系统的非线性动力学特性，包括旋转运动的非线性、接触动力学的不连续性以及执行器的饱和约束。与线性MPC相比，NMPC能够在更大的运行范围内保持良好的控制性能，这对于执行动态运动的机器人至关重要。</p>
+<p>考虑一个一般的非线性离散时间系统：</p>
+<p>$$\mathbf{x}_{k+1} = f(\mathbf{x}_k, \mathbf{u}_k)$$
+其中$\mathbf{x}_k \in \mathbb{R}^{n_x}$为状态，$\mathbf{u}_k \in \mathbb{R}^{n_u}$为控制输入。非线性MPC在每个时间步求解以下有限时域优化问题：
+$$
+\begin{align}
+\min_{\mathbf{u}_0, \ldots, \mathbf{u}_{N-1}} \quad &amp; \sum_{k=0}^{N-1} l(\mathbf{x}_k, \mathbf{u}_k) + l_f(\mathbf{x}_N) \\
+\text{s.t.} \quad &amp; \mathbf{x}_{k+1} = f(\mathbf{x}_k, \mathbf{u}_k), \quad k = 0, \ldots, N-1 \\
+&amp; \mathbf{x}_0 = \mathbf{x}(t) \\
+&amp; \mathbf{x}_k \in \mathcal{X}, \quad k = 1, \ldots, N \\
+&amp; \mathbf{u}_k \in \mathcal{U}, \quad k = 0, \ldots, N-1 \\
+&amp; \mathbf{x}_N \in \mathcal{X}_f
+\end{align}
+$$
+其中$l(\cdot, \cdot)$为阶段成本，$l_f(\cdot)$为终端成本，$\mathcal{X}$和$\mathcal{U}$分别为状态和控制约束集，$\mathcal{X}_f$为终端约束集。终端约束集的设计对保证递归可行性和稳定性至关重要。</p>
+<p>对于机器人系统，成本函数的设计需要平衡多个目标：</p>
+<p><strong>跟踪性能</strong>：
+$$l_{\text{track}}(\mathbf{x}_k, \mathbf{x}_k^{\text{ref}}) = (\mathbf{x}_k - \mathbf{x}_k^{\text{ref}})^T\mathbf{Q}(\mathbf{x}_k - \mathbf{x}_k^{\text{ref}})$$
+其中权重矩阵$\mathbf{Q}$的选择反映了不同状态分量的相对重要性。对于四足机器人，通常位置误差的权重高于速度误差，而姿态误差（特别是横滚和俯仰）的权重最高，以保持平衡。</p>
+<p><strong>控制努力与能量消耗</strong>：
+$$l_{\text{control}}(\mathbf{u}_k) = \mathbf{u}_k^T\mathbf{R}\mathbf{u}_k$$
+权重$\mathbf{R}$不仅影响能量消耗，还影响执行器的磨损。实践中，$\mathbf{R}$常根据执行器的额定功率进行归一化。</p>
+<p><strong>控制平滑性</strong>：
+$$l_{\text{smooth}}(\mathbf{u}_k, \mathbf{u}_{k-1}) = (\mathbf{u}_k - \mathbf{u}_{k-1})^T\mathbf{S}(\mathbf{u}_k - \mathbf{u}_{k-1})$$
+这一项对减少机械振动和延长硬件寿命至关重要。过大的控制变化率会激发结构共振，导致不稳定。</p>
+<p><strong>约束处理的细节</strong>：</p>
+<p>状态约束$\mathcal{X}$通常包括：</p>
+<ul>
+<li><strong>关节限位</strong>：$q_{\min} \leq q \leq q_{\max}$</li>
+<li><strong>速度限制</strong>：$|\dot{q}| \leq v_{\max}$  </li>
+<li><strong>工作空间约束</strong>：避免自碰撞和环境碰撞</li>
+<li><strong>稳定性约束</strong>：如零力矩点（ZMP）必须在支撑多边形内</li>
+</ul>
+<p>控制约束$\mathcal{U}$包括：</p>
+<ul>
+<li><strong>力矩限制</strong>：$|\tau_i| \leq \tau_{\max,i}$</li>
+<li><strong>功率限制</strong>：$\mathbf{u}^T\mathbf{M}_{\text{power}}\mathbf{u} \leq P_{\max}$</li>
+<li><strong>摩擦锥约束</strong>：$|\mathbf{f}_t| \leq \mu|\mathbf{f}_n|$（对于接触力控制）</li>
+</ul>
+<p>机器人系统的非线性主要来源于：</p>
+<ol>
+<li><strong>运动学非线性</strong>：旋转矩阵的SO(3)群结构</li>
+<li><strong>动力学非线性</strong>：科里奥利力、离心力项</li>
+<li><strong>接触非线性</strong>：接触/非接触的切换、摩擦的非光滑性</li>
+<li><strong>执行器非线性</strong>：死区、饱和、迟滞效应</li>
+</ol>
+<h3 id="1022-sqp">10.2.2 序列二次规划（SQP）方法</h3>
+<p>序列二次规划（SQP）是求解大规模非线性优化问题的最有效方法之一，在机器人NMPC中得到广泛应用。SQP的核心思想是通过求解一系列二次规划子问题来逼近原始非线性问题的解，每个QP子问题都是原问题在当前迭代点的局部二次近似。</p>
+<h4 id="_2">理论基础</h4>
+<p>SQP方法基于牛顿法的思想，但扩展到了约束优化问题。考虑一般形式的非线性规划问题，其KKT条件为：
+$$
+\begin{align}
+\nabla_x \mathcal{L}(x, \lambda, \mu) &amp;= 0 \\
+g(x) &amp;= 0 \\
+h(x) &amp;\leq 0 \\
+\mu &amp;\geq 0 \\
+\mu^T h(x) &amp;= 0
+\end{align}
+$$
+其中$\mathcal{L}$为拉格朗日函数。SQP通过牛顿迭代求解这个非线性方程组。</p>
+<h4 id="_3">具体实现</h4>
+<p>给定当前轨迹$(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)$，首先对系统动力学进行线性化：
+$$
+\mathbf{A}_k = \frac{\partial f}{\partial \mathbf{x}}\Big|_{(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)}, \quad
+\mathbf{B}_k = \frac{\partial f}{\partial \mathbf{u}}\Big|_{(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)}
+$$
+线性化后的动力学约束变为：
+$$\delta\mathbf{x}_{k+1} = \mathbf{A}_k\delta\mathbf{x}_k + \mathbf{B}_k\delta\mathbf{u}_k + \mathbf{c}_k$$
+其中$\mathbf{c}_k = f(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k) - \mathbf{A}_k\bar{\mathbf{x}}_k - \mathbf{B}_k\bar{\mathbf{u}}_k$为线性化误差补偿项。</p>
+<p>对成本函数进行二阶泰勒展开：
+$$
+l(\mathbf{x}_k, \mathbf{u}_k) \approx l(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k) + \mathbf{g}_x^T\delta\mathbf{x}_k + \mathbf{g}_u^T\delta\mathbf{u}_k + \frac{1}{2}\delta\mathbf{x}_k^T\mathbf{Q}_k\delta\mathbf{x}_k + \frac{1}{2}\delta\mathbf{u}_k^T\mathbf{R}_k\delta\mathbf{u}_k + \delta\mathbf{x}_k^T\mathbf{P}_k\delta\mathbf{u}_k
+$$
+其中：</p>
+<ul>
+<li>梯度：$\mathbf{g}_x = \nabla_x l|_{(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)}$，$\mathbf{g}_u = \nabla_u l|_{(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)}$</li>
+<li>Hessian：$\mathbf{Q}_k = \nabla_{xx}^2 l|_{(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)}$，$\mathbf{R}_k = \nabla_{uu}^2 l|_{(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)}$</li>
+<li>交叉项：$\mathbf{P}_k = \nabla_{xu}^2 l|_{(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)}$</li>
+</ul>
+<p>这样得到的QP子问题具有稀疏块结构，可以利用专门的求解器高效求解。</p>
+<p><strong>算法10.1：实用SQP算法（带全局化策略）</strong></p>
+<div class="codehilite"><pre><span></span><code>输入：初始轨迹(x̄₀,...,x̄ₙ, ū₀,...,ūₙ₋₁)，容差ε
+输出：最优轨迹(x*₀,...,x*ₙ, u*₀,...,u*ₙ₋₁)
+
+1. 初始化：iter ← 0, μ ← μ₀（罚参数）
+2. while ‖∇L‖ &gt; ε and iter &lt; max_iter do
+3.     // 准备阶段
+4.     计算雅可比矩阵 Aₖ, Bₖ, k=0,...,N-1
+5.     计算Hessian矩阵 Qₖ, Rₖ, Pₖ
+6.     构建QP子问题矩阵
+7.     
+8.     // QP求解阶段
+9.     求解QP得到搜索方向(δx, δu)
+10.    
+11.    // 线搜索阶段
+12.    α ← 1
+13.    while not满足Armijo条件 do
+14.        α ← βα  (β ∈ (0,1), 典型值0.5)
+15.        if α &lt; α_min then
+16.            增大罚参数μ，重新求解QP
+17.            break
+18.        end if
+19.    end while
+20.    
+21.    // 更新阶段
+22.    (x̄, ū) ← (x̄, ū) + α(δx, δu)
+23.    更新拉格朗日乘子
+24.    iter ← iter + 1
+25. end while
+</code></pre></div>
+
+<h4 id="hessian">Hessian近似策略</h4>
+<p>精确计算Hessian矩阵计算量大且可能导致数值问题。实践中常用的近似策略包括：</p>
+<p><strong>Gauss-Newton近似</strong>：
+忽略拉格朗日函数的二阶项，仅保留目标函数的二阶信息：
+$$\mathbf{H}_{\text{GN}} = \mathbf{J}^T\mathbf{J}$$
+其中$\mathbf{J}$为残差的雅可比矩阵。这种近似保证了Hessian的正定性。</p>
+<p><strong>BFGS更新</strong>：
+通过递推公式更新Hessian近似：
+$$\mathbf{H}_{k+1} = \mathbf{H}_k + \frac{\mathbf{y}_k\mathbf{y}_k^T}{\mathbf{y}_k^T\mathbf{s}_k} - \frac{\mathbf{H}_k\mathbf{s}_k\mathbf{s}_k^T\mathbf{H}_k}{\mathbf{s}_k^T\mathbf{H}_k\mathbf{s}_k}$$
+其中$\mathbf{s}_k = \mathbf{x}_{k+1} - \mathbf{x}_k$，$\mathbf{y}_k = \nabla f_{k+1} - \nabla f_k$。</p>
+<p><strong>有限内存L-BFGS</strong>：
+仅存储最近m次更新的向量对$\{(\mathbf{s}_i, \mathbf{y}_i)\}$，适合大规模问题。</p>
+<h3 id="1023">10.2.3 内点法与障碍函数</h3>
+<p>内点法是处理不等式约束的强大工具，在机器人NMPC中特别适合处理复杂的状态和控制约束。与活动集方法不同，内点法始终保持在可行域的内部，通过障碍函数逐步逼近约束边界。</p>
+<h4 id="_4">对数障碍函数方法</h4>
+<p>对于不等式约束$g(\mathbf{x}, \mathbf{u}) \leq 0$，内点法将原问题转化为一系列无约束问题：
+$$
+\min_{\mathbf{x}, \mathbf{u}} f(\mathbf{x}, \mathbf{u}) - \mu \sum_{i=1}^{m} \log(-g_i(\mathbf{x}, \mathbf{u}))
+$$
+其中$\mu &gt; 0$为障碍参数。对数障碍函数具有以下性质：</p>
+<ul>
+<li>当$g_i \to 0^-$时，$-\log(-g_i) \to +\infty$，阻止解接触约束边界</li>
+<li>障碍函数在可行域内部是光滑的，便于使用梯度方法</li>
+<li>随着$\mu \to 0$，障碍问题的解收敛到原问题的解</li>
+</ul>
+<h4 id="_5">中心路径与路径跟随</h4>
+<p>内点法的理论基础是中心路径的概念。对于每个$\mu &gt; 0$，存在唯一的最优解$(\mathbf{x}^*(\mu), \mathbf{u}^*(\mu))$，这些解构成的轨迹称为中心路径。路径跟随策略通过逐步减小$\mu$沿着中心路径逼近最优解：</p>
+<p><strong>算法10.2：原始-对偶内点法</strong></p>
+<div class="codehilite"><pre><span></span><code>输入：初始点(x₀, u₀, λ₀, s₀)，初始障碍参数μ₀
+输出：最优解(x*, u*)
+
+1. k ← 0, μ ← μ₀
+2. while μ &gt; μ_tol do
+3.     // 求解障碍子问题的KKT系统
+4.     repeat
+5.         计算原始-对偶残差：
+6.         r_dual = ∇f + J_g^T λ
+7.         r_primal = g + s
+8.         r_comp = Λs - μe  // 互补性条件
+9.         
+10.        // 求解牛顿方向
+11.        [Δx]   [H    J_g^T  0 ] [-r_dual ]
+12.        [Δλ] = [J_g   0     I ]·[-r_primal]
+13.        [Δs]   [0    S     Λ ] [-r_comp  ]
+14.        
+15.        // 步长选择（保持严格可行性）
+16.        α_primal = min(1, 0.995·min{-s_i/Δs_i : Δs_i &lt; 0})
+17.        α_dual = min(1, 0.995·min{-λ_i/Δλ_i : Δλ_i &lt; 0})
+18.        
+19.        // 更新变量
+20.        (x, u) ← (x, u) + α_primal·(Δx, Δu)
+21.        λ ← λ + α_dual·Δλ
+22.        s ← s + α_primal·Δs
+23.    until 收敛
+24.    
+25.    // 更新障碍参数
+26.    σ = (s^T λ)/(m·μ)  // 中心性度量
+27.    μ ← max(μ_min, min(σ·μ, 0.2·μ))
+28.    k ← k + 1
+29. end while
+</code></pre></div>
+
+<p>其中$\mathbf{H}$为拉格朗日函数的Hessian，$\mathbf{J}_g$为约束的雅可比，$\mathbf{S} = \text{diag}(s)$，$\boldsymbol{\Lambda} = \text{diag}(\lambda)$。</p>
+<h4 id="_6">实现细节与数值稳定性</h4>
+<p><strong>预条件子设计</strong>：
+KKT系统通常病态，需要精心设计的预条件子。对于机器人系统，利用动力学方程的块结构：
+$$
+\mathbf{P} = \begin{bmatrix}
+\mathbf{H}_{11}^{-1} &amp; 0 &amp; 0 \\
+0 &amp; \mathbf{H}_{22}^{-1} &amp; 0 \\
+0 &amp; 0 &amp; (\boldsymbol{\Lambda}^{-1}\mathbf{S})^{-1}
+\end{bmatrix}
+$$
+<strong>Mehrotra预测-校正策略</strong>：</p>
+<ol>
+<li>预测步：求解仿射方向（$\mu = 0$）</li>
+<li>计算最大步长和中心性参数</li>
+<li>校正步：加入中心性和高阶校正项</li>
+<li>组合方向：预测方向 + 校正方向</li>
+</ol>
+<p>这种策略可以显著减少迭代次数。</p>
+<p>内点法的优势在机器人控制中尤为明显：</p>
+<ol>
+<li><strong>光滑收敛</strong>：避免了活动集切换导致的抖动</li>
+<li><strong>温启动友好</strong>：前一时刻的解通常是很好的初始点</li>
+<li><strong>并行潜力</strong>：KKT系统的块结构便于并行分解</li>
+<li><strong>数值稳定</strong>：避免了退化情况下的数值困难</li>
+</ol>
+<h3 id="1024">10.2.4 多重打靶法</h3>
+<p>多重打靶法是一种并行化的轨迹优化方法，特别适合长时域的机器人运动规划问题。其核心思想是将长轨迹分解为多个短段，每段可以独立优化，然后通过协调机制确保段间连续性。</p>
+<h4 id="_7">问题分解</h4>
+<p>考虑时域$[0, T]$，将其划分为$M$个子区间：$[t_0, t_1], [t_1, t_2], \ldots, [t_{M-1}, t_M]$。每个子区间内的优化问题：
+$$
+\min_{x_i, u_i} \int_{t_{i-1}}^{t_i} l(x_i(\tau), u_i(\tau))d\tau
+$$
+受动力学约束：
+$$\dot{x}_i = f(x_i, u_i), \quad t \in [t_{i-1}, t_i]$$
+段间连续性约束：
+$$x_i(t_i) = x_{i+1}(t_i), \quad i = 1, \ldots, M-1$$</p>
+<h4 id="_8">协调机制</h4>
+<p><strong>增广拉格朗日方法</strong>：
+$$
+\mathcal{L}_\rho = \sum_{i=1}^{M} J_i(x_i, u_i) + \sum_{i=1}^{M-1} \left[ \lambda_i^T(x_i(t_i) - x_{i+1}(t_i)) + \frac{\rho}{2}|x_i(t_i) - x_{i+1}(t_i)|^2 \right]
+$$
+<strong>ADMM迭代框架</strong>：</p>
+<div class="codehilite"><pre><span></span><code>多重打靶ADMM算法：
+
+1. 并行阶段：每个处理器i求解
+   min J_i(x_i, u_i) + λ_i^T x_i(t_i) - λ_{i-1}^T x_i(t_{i-1})
+
+       + (ρ/2)‖x_i(t_i) - z_i‖² + (ρ/2)‖x_i(t_{i-1}) - z_{i-1}‖²
+
+2. 协调阶段：更新接口变量
+   z_i = (x_i(t_i) + x_{i+1}(t_i))/2
+
+3. 对偶更新：
+   λ_i ← λ_i + ρ(x_i(t_i) - z_i)
+</code></pre></div>
+
+<h4 id="_9">并行效率分析</h4>
+<p>多重打靶法的加速比取决于：</p>
+<ul>
+<li><strong>段数M</strong>：理论上加速比接近M，但通信开销会降低效率</li>
+<li><strong>子问题复杂度</strong>：每段的状态维数和时间步数</li>
+<li><strong>收敛速度</strong>：ADMM的收敛率为$O(1/k)$，可通过加速技术改进</li>
+</ul>
+<p>实践中的分段策略：</p>
+<div class="codehilite"><pre><span></span><code>腿式机器人步态周期分解：
+|--站立相--|--摆动相--|--站立相--|--摆动相--|
+     GPU1       GPU2       GPU3       GPU4
+       ↓         ↓          ↓          ↓
+    局部MPC   局部MPC    局部MPC    局部MPC
+       ↓         ↓          ↓          ↓
+    [通信与协调：确保相位转换的连续性]
+</code></pre></div>
+
+<p>这种方法特别适合于：</p>
+<ul>
+<li><strong>周期性运动</strong>：利用步态的重复结构</li>
+<li><strong>长时域规划</strong>：如10秒以上的复杂动作序列</li>
+<li><strong>GPU加速</strong>：每段可以在独立GPU上求解</li>
+</ul>
+<h2 id="103">10.3 实时迭代方案</h2>
+<h3 id="1031-rti">10.3.1 实时迭代（RTI）框架</h3>
+<p>实时迭代是一种专门为在线优化设计的方法，其核心思想是：<strong>不等待完全收敛，而是在每个控制周期执行固定数量的优化迭代</strong>。</p>
+<p>RTI框架包含两个阶段：</p>
+<p><strong>准备阶段</strong>（在获得新测量之前）：</p>
+<ol>
+<li>基于预测状态进行线性化</li>
+<li>构建和因子化KKT矩阵</li>
+<li>预计算所有可以离线完成的操作</li>
+</ol>
+<p><strong>反馈阶段</strong>（获得新测量后）：</p>
+<ol>
+<li>更新初始条件约束</li>
+<li>求解线性系统得到控制增量</li>
+<li>应用第一个控制输入</li>
+</ol>
+<p>这种分离使得反馈延迟最小化，通常可以达到亚毫秒级。</p>
+<h3 id="1032">10.3.2 热启动策略</h3>
+<p>有效的热启动对NMPC的实时性能至关重要。常用策略包括：</p>
+<p><strong>移位初始化</strong>：</p>
+<div class="codehilite"><pre><span></span><code>新预测时域：
+[u₁, u₂, ..., uₙ₋₁, uₙ₋₁]  # 复制最后一个控制
+[x₁, x₂, ..., xₙ, f(xₙ, uₙ₋₁)]  # 前向积分
+</code></pre></div>
+
+<p><strong>轨迹库方法</strong>：
+维护一个典型运动模式的轨迹库，根据当前状态选择最接近的轨迹作为初始猜测。</p>
+<p><strong>学习基热启动</strong>：
+使用神经网络学习从状态到最优轨迹的映射：
+$$(\mathbf{x}_0^*, \ldots, \mathbf{x}_N^*, \mathbf{u}_0^*, \ldots, \mathbf{u}_{N-1}^*) = \pi_\theta(\mathbf{x}(t))$$</p>
+<h3 id="1033">10.3.3 部分收敛与次优性分析</h3>
+<p>RTI产生的次优解需要理论保证。关键结果是：</p>
+<p><strong>定理10.1（收缩性）</strong>：
+在适当的假设下，RTI方案产生的闭环系统是渐近稳定的，且跟踪误差满足：
+$$|\mathbf{e}_{k+1}| \leq \rho |\mathbf{e}_k| + \epsilon$$
+其中$\rho &lt; 1$为收缩率，$\epsilon$为次优性导致的稳态误差界。</p>
+<p>实践中，我们通过以下指标监控RTI性能：</p>
+<ul>
+<li>KKT残差范数</li>
+<li>约束违反度</li>
+<li>预测与实际轨迹的偏差</li>
+</ul>
+<h3 id="1034">10.3.4 延迟补偿技术</h3>
+<p>计算延迟是实时控制的主要挑战。假设计算延迟为$\tau$，简单的延迟补偿策略是：</p>
+<p><strong>预测补偿</strong>：
+在时刻$t$，我们预测$t+\tau$时刻的状态：
+$$\hat{\mathbf{x}}(t+\tau) = f_{\text{pred}}(\mathbf{x}(t), \mathbf{u}(t-\delta t), \tau)$$
+然后基于预测状态求解MPC问题。</p>
+<p><strong>多率方案</strong>：</p>
+<div class="codehilite"><pre><span></span><code>高频率（1kHz）：简单反馈控制器
+    ↑
+    补偿信号
+    ↑
+低频率（100Hz）：NMPC优化器
+</code></pre></div>
+
+<h2 id="104-mpc">10.4 接触隐式MPC</h2>
+<h3 id="1041">10.4.1 接触动力学的隐式表述</h3>
+<p>传统的接触处理方法需要预先指定接触模式序列，这限制了控制器的适应性。接触隐式方法将接触力作为优化变量，自动确定接触模式。</p>
+<p>考虑带接触的机器人动力学：
+$$\mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{h}(\mathbf{q}, \dot{\mathbf{q}}) = \mathbf{S}^T\mathbf{u} + \mathbf{J}_c^T(\mathbf{q})\mathbf{f}_c$$
+其中$\mathbf{J}_c$为接触雅可比，$\mathbf{f}_c$为接触力。接触约束通过互补性条件表达：
+$$
+\begin{align}
+0 \leq \phi(\mathbf{q}) \perp \mathbf{f}_n \geq 0 \quad &amp;\text{（法向）} \\
+|\mathbf{f}_t| \leq \mu \mathbf{f}_n \quad &amp;\text{（摩擦锥）}
+\end{align}
+$$
+其中$\phi(\mathbf{q})$为接触距离函数。</p>
+<h3 id="1042">10.4.2 互补性约束处理</h3>
+<p>互补性约束$0 \leq a \perp b \geq 0$（即$a \geq 0, b \geq 0, ab = 0$）是非光滑的，直接优化困难。常用处理方法：</p>
+<p><strong>松弛方法</strong>：
+$$ab \leq \epsilon$$
+<strong>Fischer-Burmeister函数</strong>：
+$$\Phi(a, b) = \sqrt{a^2 + b^2} - a - b = 0$$
+<strong>光滑化NCP函数</strong>：
+$$\Phi_\mu(a, b) = a + b - \sqrt{a^2 + b^2 + 2\mu^2} = 0$$
+随着$\mu \to 0$，光滑化函数收敛到原互补性条件。</p>
+<h3 id="1043">10.4.3 光滑化方法与松弛技术</h3>
+<p>在实际实现中，我们通常采用延拓法（continuation method）逐步减小光滑化参数：</p>
+<p><strong>算法10.2：光滑化互补性MPC</strong></p>
+<div class="codehilite"><pre><span></span><code>输入：初始光滑化参数μ₀，收缩因子ρ ∈ (0,1)
+输出：最优轨迹
+
+1. μ ← μ₀
+2. while μ &gt; μ_min do
+3.     求解光滑化NMPC问题
+4.     使用解作为下一次迭代的热启动
+5.     μ ← ρ × μ
+6. end while
+</code></pre></div>
+
+<p>摩擦锥约束的处理更加复杂。常用的方法是多面体近似：</p>
+<div class="codehilite"><pre><span></span><code>摩擦锥近似（俯视图）：
+     |
+   / | \
+  /  |  \     真实圆锥
+ /___|___\
+     |
+  正方形     六边形      八边形
+  (4面)      (6面)       (8面)
+</code></pre></div>
+
+<p>每增加一个面，优化变量增加但近似精度提高。实践中，4-6个面通常足够。</p>
+<h3 id="1044-mpc">10.4.4 混合系统MPC</h3>
+<p>接触模式切换使系统成为混合系统。我们可以用有限状态机描述：</p>
+<div class="codehilite"><pre><span></span><code>状态机示例（单腿）：
+    ┌─────────┐
+    │  飞行   │←─────┐
+    └────┬────┘      │
+         │离地       │
+         ↓           │
+    ┌─────────┐      │
+    │  接触   │──────┘
+    └─────────┘   抬腿
+</code></pre></div>
+
+<p>混合MPC的关键挑战是模式序列的组合爆炸。实用方法包括：</p>
+<p><strong>固定模式序列</strong>：
+预定义可行的接触序列，如四足机器人的标准步态。</p>
+<p><strong>分支MPC</strong>：
+考虑有限的模式分支：</p>
+<div class="codehilite"><pre><span></span><code><span class="err">时刻</span><span class="n">k</span><span class="o">:</span><span class="w">  </span><span class="err">当前模式</span>
+<span class="w">         </span><span class="o">/</span><span class="w">    </span><span class="o">\</span>
+<span class="err">时刻</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="o">:</span><span class="w"> </span><span class="err">模式</span><span class="n">A</span><span class="w">  </span><span class="err">模式</span><span class="n">B</span>
+<span class="w">        </span><span class="sr">/ \    /</span><span class="w"> </span><span class="o">\</span>
+<span class="err">时刻</span><span class="n">k</span><span class="o">+</span><span class="mi">2</span><span class="o">:</span><span class="w"> </span><span class="o">...</span><span class="w">  </span><span class="o">...</span>
+</code></pre></div>
+
+<p><strong>隐式整数规划</strong>：
+引入二进制变量$\gamma \in \{0,1\}$表示接触状态：
+$$
+\begin{align}
+\mathbf{f}_n &amp;\leq \gamma \cdot f_{\max} \\
+\phi(\mathbf{q}) &amp;\leq (1-\gamma) \cdot \phi_{\max}
+\end{align}
+$$
+这导致混合整数非线性规划（MINLP），可用分支定界法求解。</p>
+<h2 id="105-spot">10.5 案例研究：Spot四足机器人的运动控制</h2>
+<h3 id="1051-spot">10.5.1 Spot的动力学模型</h3>
+<p>Boston Dynamics的Spot是一个具有12个自由度的四足机器人（每条腿3个关节）。其浮动基座动力学可表示为：
+$$
+\begin{bmatrix}
+\mathbf{M}_b &amp; \mathbf{M}_{bj} \\
+\mathbf{M}_{bj}^T &amp; \mathbf{M}_j
+\end{bmatrix}
+\begin{bmatrix}
+\ddot{\mathbf{x}}_b \\
+\ddot{\mathbf{q}}
+\end{bmatrix}
++
+\begin{bmatrix}
+\mathbf{h}_b \\
+\mathbf{h}_j
+\end{bmatrix}
+=
+\begin{bmatrix}
+\mathbf{0} \\
+\boldsymbol{\tau}
+\end{bmatrix}
++
+\sum_{i=1}^{4} \mathbf{J}_i^T \mathbf{f}_i
+$$
+其中下标$b$表示基座（6自由度），$\mathbf{q} \in \mathbb{R}^{12}$为关节角度。</p>
+<p>简化的单刚体模型用于MPC：
+$$
+m\ddot{\mathbf{p}} = m\mathbf{g} + \sum_{i=1}^{4} \mathbf{f}_i
+$$
+$$
+\mathbf{I}\dot{\boldsymbol{\omega}} + \boldsymbol{\omega} \times \mathbf{I}\boldsymbol{\omega} = \sum_{i=1}^{4} (\mathbf{r}_i - \mathbf{p}) \times \mathbf{f}_i
+$$</p>
+<h3 id="1052-mpc">10.5.2 MPC控制器设计</h3>
+<p>Spot的MPC控制器采用分层架构：</p>
+<div class="codehilite"><pre><span></span><code>控制架构：
+┌──────────────────────┐
+│   高层规划器(1-10Hz) │ ← 用户命令
+│   (步态、足端轨迹)   │
+└──────────┬───────────┘
+           ↓
+┌──────────────────────┐
+│    MPC控制器(100Hz)  │ ← 状态估计
+│  (质心动力学、接触力) │
+└──────────┬───────────┘
+           ↓
+┌──────────────────────┐
+│   WBC控制器(1000Hz)  │ ← 关节反馈
+│   (关节力矩指令)     │
+└──────────────────────┘
+</code></pre></div>
+
+<p>MPC层的优化问题：</p>
+<p>$$
+\begin{align}
+\min \quad &amp; \sum_{k=0}^{N-1} \left[ |\mathbf{x}_k - \mathbf{x}_k^{\text{ref}}|_Q^2 + \sum_{i=1}^{4} |\mathbf{f}_{i,k}|_R^2 \right] \\
+\text{s.t.} \quad &amp; \text{单刚体动力学} \\
+&amp; \mathbf{f}_{i,k} = \mathbf{0} \quad \text{if } \gamma_{i,k} = 0 \text{ (摆动相)} \\
+&amp; \mathbf{f}_{i,n} \geq f_{\min} \quad \text{if } \gamma_{i,k} = 1 \text{ (支撑相)} \\
+&amp; |\mathbf{f}_{i,t}| \leq \mu \mathbf{f}_{i,n} \quad \text{(摩擦锥)}
+\end{align}
+$$</p>
+<h3 id="1053">10.5.3 实时性能优化</h3>
+<p>为达到100Hz的控制频率，采用以下优化技术：</p>
+<ol>
+<li><strong>问题重构为QP</strong></li>
+</ol>
+<p>通过固定接触序列和线性化动力学，将NMPC转化为QP：</p>
+<p>$$
+\min_{\mathbf{z}} \quad \frac{1}{2}\mathbf{z}^T\mathbf{H}\mathbf{z} + \mathbf{g}^T\mathbf{z}
+$$
+$$
+\text{s.t.} \quad \mathbf{A}\mathbf{z} = \mathbf{b}, \quad \mathbf{C}\mathbf{z} \leq \mathbf{d}
+$$</p>
+<p>其中$\mathbf{z} = [\mathbf{x}_0^T, \mathbf{f}_0^T, \ldots, \mathbf{x}_N^T]^T$。</p>
+<ol start="2">
+<li><strong>稀疏性利用</strong></li>
+</ol>
+<p>KKT系统具有带状结构：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">KKT矩阵结构</span><span class="err">：</span>
+<span class="p">[</span><span class="n">H₀</span><span class="w">  </span><span class="n">A₀ᵀ</span><span class="w">              </span><span class="p">]</span>
+<span class="p">[</span><span class="n">A₀</span><span class="w">  </span><span class="n">H₁</span><span class="w">  </span><span class="n">A₁ᵀ</span><span class="w">          </span><span class="p">]</span>
+<span class="p">[</span><span class="w">    </span><span class="n">A₁</span><span class="w">  </span><span class="n">H₂</span><span class="w">  </span><span class="n">A₂ᵀ</span><span class="w">      </span><span class="p">]</span>
+<span class="p">[</span><span class="w">        </span><span class="err">⋱</span><span class="w">   </span><span class="err">⋱</span><span class="w">   </span><span class="err">⋱</span><span class="w">    </span><span class="p">]</span>
+<span class="p">[</span><span class="w">            </span><span class="n">Aₙ</span><span class="err">₋</span><span class="n">₁</span><span class="w"> </span><span class="n">Hₙ</span><span class="w">  </span><span class="p">]</span>
+</code></pre></div>
+
+<p>使用带状矩阵求解器可将复杂度从$O(N^3n^3)$降至$O(Nn^3)$。</p>
+<ol start="3">
+<li><strong>代码优化</strong></li>
+</ol>
+<ul>
+<li><strong>SIMD向量化</strong>：利用AVX指令集加速矩阵运算</li>
+<li><strong>内存对齐</strong>：确保数据结构对齐到缓存行</li>
+<li><strong>零分配</strong>：预分配所有内存，避免运行时分配</li>
+</ul>
+<h3 id="1054">10.5.4 实验结果分析</h3>
+<p>典型的性能指标：</p>
+<p><strong>计算性能</strong>：</p>
+<ul>
+<li>平均求解时间：3-5ms</li>
+<li>最坏情况：8ms</li>
+<li>QP迭代次数：10-20</li>
+</ul>
+<p><strong>控制性能</strong>：</p>
+<ul>
+<li>位置跟踪误差：&lt; 5cm（平地）</li>
+<li>姿态跟踪误差：&lt; 5°</li>
+<li>地形适应高度：±20cm</li>
+</ul>
+<p><strong>鲁棒性测试</strong>：</p>
+<div class="codehilite"><pre><span></span><code>扰动响应（20kg负载突加）：
+位置偏差(cm)
+  10│     ╱╲
+   8│    ╱  ╲
+   6│   ╱    ╲
+   4│  ╱      ╲___
+   2│ ╱           ───
+   0└─┴─┴─┴─┴─┴─┴─┴─┴─
+     0 0.5 1 1.5 2 时间(s)
+</code></pre></div>
+
+<h2 id="106">10.6 本章小结</h2>
+<p>本章深入探讨了非线性MPC在机器人控制中的理论与实践。关键要点包括：</p>
+<p><strong>核心概念</strong>：</p>
+<ol>
+<li><strong>非线性MPC框架</strong>：通过迭代求解非凸优化问题处理系统非线性</li>
+<li><strong>SQP算法</strong>：将非线性问题序列化为QP子问题</li>
+<li><strong>实时迭代</strong>：通过部分收敛实现实时控制</li>
+<li><strong>接触隐式方法</strong>：统一处理接触模式切换</li>
+</ol>
+<p><strong>关键公式</strong>：</p>
+<ul>
+<li>非线性系统动力学：$\mathbf{x}_{k+1} = f(\mathbf{x}_k, \mathbf{u}_k)$</li>
+<li>SQP线性化：$\mathbf{A}_k = \frac{\partial f}{\partial \mathbf{x}}|_{(\bar{\mathbf{x}}_k, \bar{\mathbf{u}}_k)}$</li>
+<li>互补性条件：$0 \leq \phi(\mathbf{q}) \perp \mathbf{f}_n \geq 0$</li>
+<li>Fischer-Burmeister函数：$\Phi(a,b) = \sqrt{a^2 + b^2} - a - b$</li>
+</ul>
+<p><strong>实践要点</strong>：</p>
+<ul>
+<li>热启动对实时性能至关重要</li>
+<li>问题结构（稀疏性、分块）的利用可大幅提升效率</li>
+<li>延迟补偿是实际部署的必要技术</li>
+<li>分层控制架构有效平衡了计算复杂度和控制性能</li>
+</ul>
+<h2 id="107">10.7 练习题</h2>
+<h3 id="_10">基础题</h3>
+<p><strong>题目10.1</strong>：推导SQP算法的KKT条件
+考虑约束优化问题：
+$$\min f(\mathbf{x}) \quad \text{s.t.} \quad g(\mathbf{x}) = 0, \quad h(\mathbf{x}) \leq 0$$
+推导SQP迭代的KKT系统。</p>
+<p><em>提示</em>：使用拉格朗日函数并考虑二阶近似。</p>
+<details>
+<summary>参考答案</summary>
+<p>KKT系统为：
+$$
+\begin{bmatrix}
+\nabla^2 L &amp; \nabla g^T &amp; \nabla h^T \\
+\nabla g &amp; 0 &amp; 0 \\
+\text{diag}(\lambda) \nabla h &amp; 0 &amp; \text{diag}(h)
+\end{bmatrix}
+\begin{bmatrix}
+\Delta x \\
+\Delta \nu \\
+\Delta \lambda
+\end{bmatrix}
+= -
+\begin{bmatrix}
+\nabla f + \nabla g^T \nu + \nabla h^T \lambda \\
+g \\
+\text{diag}(\lambda) h
+\end{bmatrix}
+$$
+其中$L = f + \nu^T g + \lambda^T h$为拉格朗日函数。</p>
+</details>
+<p><strong>题目10.2</strong>：分析RTI的收敛性
+证明在线性系统下，RTI方案与标准MPC的性能差距有界。</p>
+<p><em>提示</em>：考虑Riccati递归的收敛性。</p>
+<details>
+<summary>参考答案</summary>
+<p>对于LQR问题，Riccati迭代收敛率为：
+$$|P_{k+1} - P^*| \leq \rho |P_k - P^*|$$
+其中$\rho = |\mathbf{A} - \mathbf{B}\mathbf{K}^*|^2 &lt; 1$。
+因此RTI产生的次优成本满足：
+$$J_{\text{RTI}} - J^* \leq \text{tr}((P_0 - P^*)\Sigma)$$
+其中$\Sigma$为初始状态协方差。</p>
+</details>
+<p><strong>题目10.3</strong>：设计四足机器人的简化MPC
+给定质量$m=30$kg，惯量$\mathbf{I}=\text{diag}(0.5, 1.0, 0.8)$kg·m²，设计一个10步预测时域的MPC控制器。</p>
+<p><em>提示</em>：使用单刚体模型，固定接触序列。</p>
+<details>
+<summary>参考答案</summary>
+<p>状态向量：$\mathbf{x} = [\mathbf{p}^T, \boldsymbol{\theta}^T, \dot{\mathbf{p}}^T, \boldsymbol{\omega}^T]^T \in \mathbb{R}^{12}$
+控制输入：$\mathbf{u} = [\mathbf{f}_1^T, \mathbf{f}_2^T, \mathbf{f}_3^T, \mathbf{f}_4^T]^T \in \mathbb{R}^{12}$
+离散化周期：$\Delta t = 0.01$s
+权重矩阵：$\mathbf{Q} = \text{diag}(100, 100, 100, 50, 50, 50, 1, 1, 1, 0.1, 0.1, 0.1)$
+$\mathbf{R} = 10^{-4} \mathbf{I}_{12}$</p>
+</details>
+<h3 id="_11">挑战题</h3>
+<p><strong>题目10.4</strong>：接触隐式MPC的凸松弛
+设计一种凸松弛方法，使接触隐式问题可用凸优化求解。分析松弛的保守性。</p>
+<p><em>提示</em>：考虑McCormick松弛或SDP松弛。</p>
+<details>
+<summary>参考答案</summary>
+<p>McCormick松弛将双线性项$\gamma \mathbf{f}$替换为新变量$\mathbf{w}$：
+$$
+\begin{align}
+\mathbf{w} &amp;\geq \mathbf{f} - (1-\gamma)f_{\max} \\
+\mathbf{w} &amp;\leq \mathbf{f} \\
+\mathbf{w} &amp;\leq \gamma f_{\max} \\
+\mathbf{w} &amp;\geq 0
+\end{align}
+$$
+当$\gamma \in \{0,1\}$时，松弛是紧的。连续松弛$\gamma \in [0,1]$引入的误差界为$O(f_{\max}(1-\gamma)\gamma)$。</p>
+</details>
+<p><strong>题目10.5</strong>：多机器人协调MPC
+设计一个分布式MPC方案，协调3个机器人搬运一个共同物体。如何处理耦合约束？</p>
+<p><em>提示</em>：使用ADMM或双重分解。</p>
+<details>
+<summary>参考答案</summary>
+<p>使用ADMM框架：</p>
+<ol>
+<li>
+<p>局部问题（机器人$i$）：
+$$\min_{x_i, u_i} J_i(x_i, u_i) + \rho/2 |A_i x_i - z + y_i|^2$$</p>
+</li>
+<li>
+<p>协调问题：
+$$z = \arg\min_z \sum_i |A_i x_i - z + y_i|^2$$</p>
+</li>
+<li>
+<p>对偶更新：
+$$y_i \leftarrow y_i + A_i x_i - z$$
+其中$z$表示共享的物体状态，$A_i$为机器人$i$对物体的作用映射。</p>
+</li>
+</ol>
+</details>
+<p><strong>题目10.6</strong>：学习增强的NMPC
+设计一个结合深度学习的NMPC框架，用神经网络学习模型误差并在线补偿。讨论稳定性保证。</p>
+<p><em>提示</em>：考虑鲁棒MPC或管道MPC方法。</p>
+<details>
+<summary>参考答案</summary>
+<p>框架设计：</p>
+<ol>
+<li>离线学习残差模型：$\Delta f = f_{\text{real}} - f_{\text{nominal}}$</li>
+<li>使用GP或深度集成量化不确定性：$\Delta f \sim \mathcal{N}(\mu_\theta(x,u), \Sigma_\theta(x,u))$</li>
+<li>
+<p>鲁棒MPC表述：
+$$\min \max_{|\Delta f| \leq \epsilon} J(x,u,\Delta f)$$</p>
+</li>
+<li>
+<p>管道约束保证安全：
+$$\mathcal{X}_{\text{safe}} = \{x : \exists u, \forall \Delta f, x' = f(x,u) + \Delta f \in \mathcal{X}_{\text{safe}}\}$$</p>
+</li>
+</ol>
+</details>
+<p><strong>题目10.7</strong>：开放问题——实时性与最优性的权衡
+讨论在机器人NMPC中，如何量化和优化实时性与最优性之间的权衡。考虑不同的应用场景（如无人机vs人形机器人），提出自适应策略。</p>
+<p><em>提示</em>：这是一个开放性问题，考虑计算资源分配、任意时算法、性能界等。</p>
+<details>
+<summary>参考答案</summary>
+<p>权衡策略：</p>
+<ol>
+<li><strong>任意时MPC</strong>：维护多个不同精度的解，根据可用时间返回最佳解</li>
+<li><strong>自适应时域</strong>：高动态时缩短预测时域，稳态时延长</li>
+<li><strong>精度调度</strong>：根据状态危急程度分配计算资源</li>
+<li><strong>性能监控</strong>：在线估计次优性gap：$\hat{\epsilon} = |\nabla J|/|\mathbf{H}^{-1}|$</li>
+</ol>
+<p>应用特定考虑：</p>
+<ul>
+<li><strong>无人机</strong>：优先保证高频响应，可容忍较大稳态误差</li>
+<li><strong>人形机器人</strong>：平衡任务需要高精度，可接受较大延迟</li>
+<li><strong>协作机器人</strong>：安全约束必须严格满足，性能可适当牺牲</li>
+</ul>
+</details>
+<h2 id="108">10.8 常见陷阱与错误</h2>
+<h3 id="_12">数值问题</h3>
+<p><strong>问题1：Hessian矩阵病态</strong></p>
+<ul>
+<li>症状：优化器收敛慢或发散</li>
+<li>原因：时间尺度差异大，权重选择不当</li>
+<li>解决：</li>
+<li>归一化状态和控制变量</li>
+<li>使用Tikhonov正则化：$\mathbf{H} \leftarrow \mathbf{H} + \epsilon\mathbf{I}$</li>
+<li>自适应缩放：$\tilde{\mathbf{x}} = \mathbf{D}_x\mathbf{x}$，选择$\mathbf{D}_x$使变量同量级</li>
+</ul>
+<p><strong>问题2：约束不可行</strong></p>
+<ul>
+<li>症状：QP求解器返回infeasible</li>
+<li>原因：线性化误差累积，初始猜测太差</li>
+<li>解决：</li>
+<li>使用松弛变量：$g(x) \leq s$，$\min |s|$</li>
+<li>约束软化：将硬约束改为罚函数</li>
+<li>可行性恢复阶段</li>
+</ul>
+<h3 id="_13">实时性问题</h3>
+<p><strong>问题3：偶发的求解时间尖峰</strong></p>
+<ul>
+<li>症状：平均3ms，偶尔30ms</li>
+<li>原因：活动集变化，缓存未命中</li>
+<li>解决：</li>
+<li>固定最大迭代次数</li>
+<li>预热缓存</li>
+<li>实时调度优先级设置</li>
+</ul>
+<p><strong>问题4：延迟导致的振荡</strong></p>
+<div class="codehilite"><pre><span></span><code>未补偿延迟的影响：
+ 期望 ─────────────
+ 实际 ～～～～～～～～ (振荡)
+</code></pre></div>
+
+<ul>
+<li>解决：</li>
+<li>Smith预测器</li>
+<li>增加阻尼：$\mathbf{R} \leftarrow \mathbf{R} + \alpha\mathbf{R}_d$</li>
+<li>降低增益</li>
+</ul>
+<h3 id="_14">建模错误</h3>
+<p><strong>问题5：接触模型不准确</strong></p>
+<ul>
+<li>症状：实际接触力与预测差异大</li>
+<li>原因：摩擦系数估计错误，接触刚度假设不当</li>
+<li>解决：</li>
+<li>在线参数估计</li>
+<li>鲁棒MPC设计</li>
+<li>力传感器反馈</li>
+</ul>
+<p><strong>调试技巧</strong>：</p>
+<ol>
+<li><strong>可视化预测轨迹</strong>：检查是否物理合理</li>
+<li><strong>监控KKT残差</strong>：判断收敛质量</li>
+<li><strong>记录时间profile</strong>：识别性能瓶颈</li>
+<li><strong>仿真验证</strong>：先在仿真中调试，再部署实机</li>
+<li><strong>降级测试</strong>：从简单场景逐步增加复杂度</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter9.html" class="nav-link prev">← 第9章：模型预测控制基础</a><a href="chapter11.html" class="nav-link next">第11章：全身控制基础 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

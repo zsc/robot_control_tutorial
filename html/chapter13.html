@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第13章：实时实现挑战</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">机器人传统控制教程：从接触规划到智能控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：机器人控制导论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：机器人运动学与动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：接触力学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：接触规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：多接触规划</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：运动规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：轨迹优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：模型预测控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：机器人非线性MPC</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：全身控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：任务空间控制与优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：实时实现挑战</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：虚实迁移</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：基础模型在机器人控制中的应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：未来方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="13">第13章：实时实现挑战</h1>
+<p>机器人控制的理论优雅与实践困难之间存在着巨大鸿沟。当我们将精心设计的算法部署到实际硬件上时，实时性约束往往成为最大的挑战。本章深入探讨如何在毫秒级甚至亚毫秒级的控制周期内，实现复杂的优化算法和控制策略。我们将从计算复杂度分析入手，逐步深入到系统级优化，最终通过一个1kHz全身控制器的实现案例，展示如何将理论转化为高性能的实际系统。</p>
+<h2 id="131">13.1 计算复杂度与算法加速</h2>
+<h3 id="1311">13.1.1 复杂度分析基础</h3>
+<p>机器人控制算法的实时性首先取决于其计算复杂度。对于一个具有$n$个自由度的机器人系统，不同算法组件的复杂度差异显著：</p>
+<p><strong>动力学计算复杂度</strong>：</p>
+<ul>
+<li>正向动力学：$O(n)$（递归牛顿-欧拉算法）</li>
+<li>逆向动力学：$O(n)$（递归算法）</li>
+<li>质量矩阵计算：$O(n^2)$（复合刚体算法）</li>
+<li>完整动力学线性化：$O(n^3)$（解析微分）</li>
+</ul>
+<p><strong>优化问题复杂度</strong>：
+考虑标准的QP问题：
+$$\min_{\mathbf{x}} \frac{1}{2}\mathbf{x}^T\mathbf{H}\mathbf{x} + \mathbf{g}^T\mathbf{x} \quad \text{s.t.} \quad \mathbf{A}\mathbf{x} \leq \mathbf{b}$$
+其中决策变量维度为$m$，约束数量为$p$：</p>
+<ul>
+<li>内点法：$O(m^3)$每次迭代</li>
+<li>有效集法：$O(m^2p)$最坏情况</li>
+<li>快速梯度法：$O(m^2)$每次迭代</li>
+</ul>
+<p>对于机器人全身控制，典型参数为：</p>
+<ul>
+<li>决策变量：$m = 6 + n + 3n_c$（浮动基座+关节+接触力）</li>
+<li>约束数量：$p = O(n + n_c)$（动力学+接触+关节限制）</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>控制频率要求 vs 算法复杂度：
+┌────────────┬──────────┬─────────────┐
+│ 控制频率    │ 周期时间  │ 可用计算时间 │
+├────────────┼──────────┼─────────────┤
+│ 100 Hz     │ 10 ms    │ 5-8 ms      │
+│ 500 Hz     │ 2 ms     │ 1-1.5 ms    │
+│ 1 kHz      │ 1 ms     │ 0.5-0.8 ms  │
+│ 2 kHz      │ 0.5 ms   │ 0.2-0.4 ms  │
+└────────────┴──────────┴─────────────┘
+</code></pre></div>
+
+<h3 id="1312">13.1.2 算法简化技术</h3>
+<ol>
+<li><strong>问题降维</strong></li>
+</ol>
+<p>通过投影到低维子空间减少计算量：
+$$\mathbf{x} = \mathbf{x}_0 + \mathbf{B}\mathbf{z}$$
+其中$\mathbf{B} \in \mathbb{R}^{m \times k}$，$k \ll m$。原始QP问题转化为：
+$$\min_{\mathbf{z}} \frac{1}{2}\mathbf{z}^T(\mathbf{B}^T\mathbf{H}\mathbf{B})\mathbf{z} + (\mathbf{B}^T\mathbf{g})\mathbf{z}$$</p>
+<ol start="2">
+<li><strong>稀疏性利用</strong></li>
+</ol>
+<p>机器人系统的动力学矩阵具有天然的稀疏结构：</p>
+<div class="codehilite"><pre><span></span><code>质量矩阵稀疏模式（7自由度机械臂）：
+M = [* <span class="gs">* *</span> * . . .]  <span class="gs">* 表示非零元素</span>
+<span class="gs">    [*</span> * <span class="gs">* *</span> * . .]  . 表示零元素
+    [* <span class="gs">* *</span> * <span class="gs">* *</span> .]
+    [* <span class="gs">* *</span> * <span class="gs">* *</span> *]
+    [. <span class="gs">* *</span> * <span class="gs">* *</span> *]
+    [. . <span class="gs">* *</span> * <span class="gs">* *</span>]
+    [. . . <span class="gs">* *</span> * *]
+</code></pre></div>
+
+<p>利用稀疏性可将$O(n^3)$的矩阵运算降至$O(n)$。</p>
+<ol start="3">
+<li><strong>热启动与增量计算</strong></li>
+</ol>
+<p>利用时间连续性，使用上一时刻的解作为初始猜测：
+$$\mathbf{x}_{k+1}^{(0)} = \mathbf{x}_k^* + \Delta t \cdot \dot{\mathbf{x}}_k$$
+对于MPC问题，可以使用shift初始化：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 伪代码：MPC热启动</span>
+<span class="n">X_init</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">X_prev</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">N</span><span class="p">]</span>  <span class="c1"># 时间平移</span>
+<span class="n">X_init</span><span class="p">[</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">X_prev</span><span class="p">[</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>    <span class="c1"># 复制最后状态</span>
+<span class="n">U_init</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">N</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">U_prev</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="n">N</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># 控制平移</span>
+<span class="n">U_init</span><span class="p">[</span><span class="n">N</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">U_prev</span><span class="p">[</span><span class="n">N</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>      <span class="c1"># 复制最后控制</span>
+</code></pre></div>
+
+<h3 id="1313">13.1.3 近似方法与精度权衡</h3>
+<p>在实时控制中，我们经常面临精度与速度的权衡。关键在于理解哪些近似是可接受的，以及如何量化近似误差对控制性能的影响。</p>
+<ol>
+<li><strong>线性化近似</strong></li>
+</ol>
+<p>对于非线性系统$\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})$，在工作点附近线性化：
+$$f(\mathbf{x}, \mathbf{u}) \approx f(\mathbf{x}_0, \mathbf{u}_0) + \mathbf{A}(\mathbf{x} - \mathbf{x}_0) + \mathbf{B}(\mathbf{u} - \mathbf{u}_0)$$
+其中雅可比矩阵：
+$$\mathbf{A} = \frac{\partial f}{\partial \mathbf{x}}\bigg|_{(\mathbf{x}_0, \mathbf{u}_0)}, \quad \mathbf{B} = \frac{\partial f}{\partial \mathbf{u}}\bigg|_{(\mathbf{x}_0, \mathbf{u}_0)}$$
+线性化误差界（泰勒余项）：
+$$|f(\mathbf{x}, \mathbf{u}) - f_{lin}(\mathbf{x}, \mathbf{u})| \leq \frac{L}{2}|\mathbf{x} - \mathbf{x}_0|^2$$
+其中$L$是Hessian的Lipschitz常数。这个误差界告诉我们：</p>
+<ul>
+<li>线性化在工作点附近效果良好（二次收敛）</li>
+<li>远离工作点时误差快速增长</li>
+<li>高频更新（小$|\mathbf{x} - \mathbf{x}_0|$）可补偿线性化误差</li>
+</ul>
+<p><strong>实践准则</strong>：</p>
+<ul>
+<li>对于1kHz控制，状态变化通常&lt; 1%，线性化误差&lt; 0.01%</li>
+<li>接触切换时需要重新线性化（工作点突变）</li>
+<li>可以使用多个线性化点构建分段线性模型</li>
+</ul>
+<ol start="2">
+<li><strong>固定点迭代截断</strong></li>
+</ol>
+<p>迭代优化算法的收敛通常是超线性的，早期迭代提供最大的改进。对于迭代算法，可以提前终止：</p>
+<div class="codehilite"><pre><span></span><code>误差 vs 迭代次数（典型QP求解器）：
+迭代  相对误差   计算时间(μs)  误差减少比
+1     1e-1      50           -
+2     1e-2      100          10x
+3     1e-3      150          10x
+4     1e-4      200          10x
+5     1e-5      250          10x
+10    1e-10     500          1e5x
+</code></pre></div>
+
+<p>实时系统中的截断策略：</p>
+<ul>
+<li><strong>固定迭代数</strong>：3-5次迭代通常达到工程精度</li>
+<li>
+<p><strong>自适应截断</strong>：监控残差下降率
+$$\text{if } \frac{|r_{k+1}|}{|r_k|} &gt; 0.9 \text{ then stop}$$</p>
+</li>
+<li>
+<p><strong>时间预算方法</strong>：在剩余时间内尽可能迭代</p>
+</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">elapsed_time</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">time_budget</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">converged</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">iterate</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">residual</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">tolerance</span><span class="p">)</span><span class="w"> </span><span class="n">converged</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>关键洞察</strong>：控制器的鲁棒性通常能容忍1-10%的求解误差，但不能容忍时序违反。</p>
+<ol start="3">
+<li><strong>查找表与插值</strong></li>
+</ol>
+<p>对于计算密集的非线性函数（如三角函数、指数、复杂摩擦模型），预计算并存储可大幅提升性能：</p>
+<div class="codehilite"><pre><span></span><code>摩擦力模型查找表（Stribeck效应）：
+速度(m/s)  摩擦系数   斜率(导数)
+0.00       0.15      -3.0     (静摩擦)
+0.01       0.12      -2.0     (过渡区)
+0.05       0.10      -0.5
+0.10       0.09      -0.1     (动摩擦)
+0.50       0.085     -0.01    (粘性区)
+...
+</code></pre></div>
+
+<p>插值方法比较：</p>
+<ul>
+<li><strong>最近邻</strong>：$O(1)$，不连续，误差$O(h)$</li>
+<li><strong>线性插值</strong>：$O(1)$，$C^0$连续，误差$O(h^2)$</li>
+<li><strong>三次样条</strong>：$O(\log n) + O(1)$，$C^2$连续，误差$O(h^4)$</li>
+</ul>
+<p>内存vs精度权衡：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w">  </span><span class="c1">// N = 表格大小</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LookupTable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="n">N</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">slopes</span><span class="p">[</span><span class="n">N</span><span class="p">];</span><span class="w">  </span><span class="c1">// 存储导数以提供平滑插值</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">x_min</span><span class="p">,</span><span class="w"> </span><span class="n">x_max</span><span class="p">,</span><span class="w"> </span><span class="n">dx</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="nf">interpolate</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x_min</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dx</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x_min</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">idx</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// Hermite插值，保证C1连续</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="n">idx</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span>
+<span class="w">               </span><span class="n">slopes</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><strong>设计准则</strong>：</p>
+<ul>
+<li>表格点数 = $\sqrt{\text{可用内存} / \text{误差容忍度}}$</li>
+<li>关键区域（如接触切换附近）增加采样密度</li>
+<li>使用对称性减少存储（如$\sin(-x) = -\sin(x)$）</li>
+</ul>
+<h2 id="132">13.2 嵌入式系统优化</h2>
+<h3 id="1321">13.2.1 内存管理策略</h3>
+<p>嵌入式系统的内存资源有限，需要精心管理：</p>
+<ol>
+<li><strong>静态内存分配</strong></li>
+</ol>
+<p>避免动态分配，所有内存在编译时确定：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 避免</span>
+<span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">matrix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">double</span><span class="p">));</span>
+
+<span class="c1">// 推荐</span>
+<span class="cp">#define MAX_DOF 30</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">matrix</span><span class="p">[</span><span class="n">MAX_DOF</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MAX_DOF</span><span class="p">];</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>内存池技术</strong></li>
+</ol>
+<p>预分配内存池，避免碎片化：</p>
+<div class="codehilite"><pre><span></span><code>内存池布局示例：
+┌──────────────────┐
+│ 控制器工作区     │ 16KB
+├──────────────────┤
+│ 动力学缓存       │ 8KB
+├──────────────────┤
+│ QP求解器空间     │ 32KB
+├──────────────────┤
+│ 传感器缓冲区     │ 4KB
+├──────────────────┤
+│ 通信缓冲区       │ 4KB
+└──────────────────┘
+总计：64KB SRAM
+</code></pre></div>
+
+<ol start="3">
+<li><strong>数据结构对齐</strong></li>
+</ol>
+<p>利用CPU缓存行优化内存访问：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 32字节对齐（典型缓存行大小）</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">__attribute__</span><span class="p">((</span><span class="n">aligned</span><span class="p">(</span><span class="mi">32</span><span class="p">)))</span><span class="w"> </span><span class="n">RobotState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">q</span><span class="p">[</span><span class="mi">7</span><span class="p">];</span><span class="w">        </span><span class="c1">// 56字节</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">dq</span><span class="p">[</span><span class="mi">7</span><span class="p">];</span><span class="w">       </span><span class="c1">// 56字节</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">tau</span><span class="p">[</span><span class="mi">7</span><span class="p">];</span><span class="w">      </span><span class="c1">// 56字节</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">padding</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span><span class="w">  </span><span class="c1">// 24字节填充</span>
+<span class="p">};</span><span class="w">  </span><span class="c1">// 总计：192字节 = 6个缓存行</span>
+</code></pre></div>
+
+<h3 id="1322">13.2.2 定点运算与数值稳定性</h3>
+<p>在资源受限的嵌入式处理器上，定点运算可显著提升性能：</p>
+<ol>
+<li><strong>定点数表示</strong></li>
+</ol>
+<p>使用Q格式表示定点数，如Q15.16：</p>
+<ul>
+<li>15位整数部分</li>
+<li>16位小数部分</li>
+<li>范围：[-32768, 32767.99998]</li>
+<li>精度：$2^{-16} \approx 0.000015$</li>
+</ul>
+<ol start="2">
+<li><strong>定点运算实现</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Q15.16格式的定点乘法</span>
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">fixed_mul</span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="kt">int64_t</span><span class="p">)</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">result</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 定点三角函数（查找表+插值）</span>
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">fixed_sin</span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">angle</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// angle in Q15.16, 表示弧度</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">angle</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x3FF</span><span class="p">;</span><span class="w">  </span><span class="c1">// 10位索引</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">y0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sin_table</span><span class="p">[</span><span class="n">index</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">y1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sin_table</span><span class="p">[</span><span class="n">index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">angle</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x3FF</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">y0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">((</span><span class="n">y1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">frac</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ol start="3">
+<li><strong>数值稳定性保证</strong></li>
+</ol>
+<p>避免数值问题的技术：</p>
+<ul>
+<li>
+<p><strong>缩放</strong>：保持变量在合适范围
+$$\tilde{\mathbf{x}} = \mathbf{D}_x\mathbf{x}, \quad \tilde{\mathbf{u}} = \mathbf{D}_u\mathbf{u}$$</p>
+</li>
+<li>
+<p><strong>正则化</strong>：避免奇异性
+$$(\mathbf{A}^T\mathbf{A} + \epsilon\mathbf{I})^{-1}$$</p>
+</li>
+<li>
+<p><strong>增量形式</strong>：减少舍入误差累积
+$$\mathbf{x}_{k+1} = \mathbf{x}_k + \Delta\mathbf{x}_k$$</p>
+</li>
+</ul>
+<h3 id="1323">13.2.3 实时操作系统与调度</h3>
+<p>实时控制的核心是确定性——不仅要计算正确，更要在正确的时间完成。实时操作系统（RTOS）提供了这种确定性保证。</p>
+<ol>
+<li><strong>实时任务调度</strong></li>
+</ol>
+<p>采用固定优先级调度（Rate Monotonic）的理论基础：</p>
+<ul>
+<li>周期越短的任务优先级越高</li>
+<li>在简单假设下是最优的静态优先级策略</li>
+<li>提供可预测的调度性能</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>任务优先级分配（四足机器人示例）：
+┌──────────────┬──────┬────────┬──────────┬───────────┐
+│ 任务          │ 周期 │ 优先级 │ 执行时间 │ CPU占用率 │
+├──────────────┼──────┼────────┼──────────┼───────────┤
+│ 传感器采集    │ 1ms  │ 最高(1)│ 0.1ms    │ 10%       │
+│ 状态估计      │ 1ms  │ 高(2)  │ 0.2ms    │ 20%       │
+│ 控制器计算    │ 1ms  │ 高(3)  │ 0.4ms    │ 40%       │
+│ 通信处理      │ 5ms  │ 中(4)  │ 0.5ms    │ 10%       │
+│ 轨迹规划      │ 10ms │ 低(5)  │ 2ms      │ 20%       │
+└──────────────┴──────┴────────┴──────────┴───────────┘
+                                      总计：100%
+</code></pre></div>
+
+<p><strong>任务间依赖处理</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 使用事件标志避免阻塞</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">TaskSync</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sensor_ready</span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">state_ready</span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">sensor_task</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">read_sensors</span><span class="p">();</span>
+<span class="w">        </span><span class="n">sensor_ready</span><span class="p">.</span><span class="n">store</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">memory_order_release</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">state_task</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">sensor_ready</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">memory_order_acquire</span><span class="p">))</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">yield</span><span class="p">();</span>
+<span class="w">        </span><span class="n">estimate_state</span><span class="p">();</span>
+<span class="w">        </span><span class="n">state_ready</span><span class="p">.</span><span class="n">store</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">memory_order_release</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>中断管理</strong></li>
+</ol>
+<p>最小化中断延迟：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 中断服务程序（ISR）</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">__attribute__</span><span class="p">((</span><span class="n">interrupt</span><span class="p">))</span><span class="w"> </span><span class="n">timer_isr</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 最小化ISR中的工作</span>
+<span class="w">    </span><span class="n">sensor_timestamp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_system_time</span><span class="p">();</span>
+<span class="w">    </span><span class="n">set_flag</span><span class="p">(</span><span class="n">SENSOR_READY</span><span class="p">);</span><span class="w">  </span><span class="c1">// 通知主循环</span>
+<span class="w">    </span><span class="c1">// 实际处理在主循环中进行</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ol start="3">
+<li><strong>确定性时序保证</strong></li>
+</ol>
+<p>使用WCET（最坏情况执行时间）分析：</p>
+<div class="codehilite"><pre><span></span><code>控制循环时序分析：
+         0μs                500μs              1000μs
+传感器   |===|
+状态估计      |======|
+控制计算             |===========|
+电机输出                         |==|
+         ├───────────────────────────┤
+                    1ms周期
+</code></pre></div>
+
+<p>可调度性检验（Rate Monotonic）：
+$$\sum_{i=1}^n \frac{C_i}{T_i} \leq n(2^{1/n} - 1)$$
+其中$C_i$是执行时间，$T_i$是周期。</p>
+<h2 id="133">13.3 并行化与硬件加速</h2>
+<p>当算法优化达到极限后，硬件并行化成为突破性能瓶颈的关键。现代处理器架构提供了多层次的并行机会，从指令级到系统级，每一层都可以为机器人控制带来显著的加速。</p>
+<h3 id="1331-cpu">13.3.1 多核CPU优化</h3>
+<ol>
+<li><strong>任务级并行</strong></li>
+</ol>
+<p>将独立的计算任务分配到不同核心，需要考虑：</p>
+<ul>
+<li>负载均衡：避免某些核心过载而其他空闲</li>
+<li>数据局部性：减少跨核心数据传输</li>
+<li>缓存一致性：避免false sharing</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>四核任务分配优化示例：
+┌───────────────────────────────────────────────────┐
+│ 核心0：传感器融合 + 状态估计 (L1缓存共享)     │
+│ 核心1：动力学计算 + 接触检测 (L2缓存共享)      │
+│ 核心2：QP求解器主循环 (内存密集)              │
+│ 核心3：轨迹规划 + 通信处理 (相对独立)        │
+└───────────────────────────────────────────────────┘
+</code></pre></div>
+
+<p><strong>CPU亲和性设置</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 将任务绑定到特定核心</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">set_cpu_affinity</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="o">&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cpu_id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">cpu_set_t</span><span class="w"> </span><span class="n">cpuset</span><span class="p">;</span>
+<span class="w">    </span><span class="n">CPU_ZERO</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cpuset</span><span class="p">);</span>
+<span class="w">    </span><span class="n">CPU_SET</span><span class="p">(</span><span class="n">cpu_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cpuset</span><span class="p">);</span>
+<span class="w">    </span><span class="n">pthread_setaffinity_np</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">native_handle</span><span class="p">(),</span><span class="w"> </span>
+<span class="w">                          </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">cpu_set_t</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cpuset</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>数据级并行（SIMD）</strong></li>
+</ol>
+<p>现代CPU的SIMD（单指令多数据）指令集能够同时处理多个数据元素。对于机器人控制中大量的向量和矩阵运算，这是至关重要的优化手段：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 使用AVX2指令集的矩阵乘法（256位宽向量）</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">matrix_mult_avx</span><span class="p">(</span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 8个float并行</span>
+<span class="w">            </span><span class="n">__m256</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm256_setzero_ps</span><span class="p">();</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">__m256</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm256_broadcast_ss</span><span class="p">(</span><span class="o">&amp;</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="o">*</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">]);</span>
+<span class="w">                </span><span class="n">__m256</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm256_loadu_ps</span><span class="p">(</span><span class="o">&amp;</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="o">*</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">]);</span>
+<span class="w">                </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm256_fmadd_ps</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span><span class="w">  </span><span class="c1">// FMA: a*b+sum</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">_mm256_storeu_ps</span><span class="p">(</span><span class="o">&amp;</span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="o">*</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// AVX-512进一步提升（512位宽，16个float）</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">matrix_mult_avx512</span><span class="p">(</span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 16个float并行</span>
+<span class="w">            </span><span class="n">__m512</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm512_setzero_ps</span><span class="p">();</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">__m512</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm512_set1_ps</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="o">*</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">]);</span>
+<span class="w">                </span><span class="n">__m512</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm512_loadu_ps</span><span class="p">(</span><span class="o">&amp;</span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="o">*</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">]);</span>
+<span class="w">                </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm512_fmadd_ps</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">_mm512_storeu_ps</span><span class="p">(</span><span class="o">&amp;</span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="o">*</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>SIMD指令集演进与性能</strong>：</p>
+<div class="codehilite"><pre><span></span><code>指令集   宽度   float并行度  理论加速  实际加速
+SSE     128bit    4          4x       2-3x
+AVX     256bit    8          8x       4-6x
+AVX-512 512bit    16         16x      8-12x
+ARM NEON 128bit   4          4x       2-3x
+</code></pre></div>
+
+<p><strong>自动向量化编译器指令</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># GCC/Clang</span>
+-O3<span class="w"> </span>-march<span class="o">=</span>native<span class="w"> </span>-mavx2<span class="w"> </span>-mfma<span class="w"> </span>-ftree-vectorize
+
+<span class="c1"># Intel Compiler</span>
+-O3<span class="w"> </span>-xHost<span class="w"> </span>-qopt-report<span class="o">=</span><span class="m">5</span>
+</code></pre></div>
+
+<h3 id="1332-gpu">13.3.2 GPU加速技术</h3>
+<ol>
+<li><strong>大规模并行QP求解</strong></li>
+</ol>
+<p>GPU的大量并行核心特别适合机器人控制中的大规模矩阵运算。但需要注意数据传输开销：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// CUDA核函数：优化的矩阵向量乘法（使用共享内存）</span>
+<span class="kr">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">matvec_kernel_optimized</span><span class="p">(</span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                                        </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">extern</span><span class="w"> </span><span class="kt">__shared__</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">s_x</span><span class="p">[];</span><span class="w">  </span><span class="c1">// 共享内存存储x向量</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tid</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 协作加载x到共享内存</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tid</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nb">blockDim</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">s_x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nf">__syncthreads</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">row</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// 从共享内存读取，避免全局内存访问</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s_x</span><span class="p">[</span><span class="n">j</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">y</span><span class="p">[</span><span class="n">row</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>GPU内存层次优化</strong>：</p>
+<div class="codehilite"><pre><span></span><code>内存类型      带宽(GB/s)  延迟(cycles)  大小
+寄存器        8000+       0            32KB/SM
+共享内存      4000+       ~30          96KB/SM
+L1缓存        2000+       ~100         128KB/SM
+L2缓存        1000+       ~200         6MB
+全局内存      900         ~400         16-48GB
+</code></pre></div>
+
+<p>GPU加速效果（100自由度系统，NVIDIA RTX 3080）：</p>
+<div class="codehilite"><pre><span></span><code>运算类型        CPU时间   GPU时间   加速比  带宽利用率
+质量矩阵求逆    5.2ms    0.3ms    17x    65%
+QP梯度计算      2.1ms    0.15ms   14x    70%
+约束投影        1.8ms    0.12ms   15x    60%
+批量MPC(x10)   120ms    3.5ms    34x    85%
+</code></pre></div>
+
+<ol start="2">
+<li><strong>批处理优化</strong></li>
+</ol>
+<p>同时处理多个控制场景（如MPC多个预测步）：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 批量动力学前向积分</span>
+<span class="kr">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">batch_dynamics</span><span class="p">(</span><span class="n">State</span><span class="o">*</span><span class="w"> </span><span class="n">states</span><span class="p">,</span><span class="w"> </span><span class="n">Control</span><span class="o">*</span><span class="w"> </span><span class="n">controls</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                               </span><span class="kt">int</span><span class="w"> </span><span class="n">batch_size</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nb">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">idx</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">batch_size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 每个线程处理一个轨迹点</span>
+<span class="w">        </span><span class="n">State</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">states</span><span class="p">[</span><span class="n">idx</span><span class="p">];</span>
+<span class="w">        </span><span class="n">Control</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controls</span><span class="p">[</span><span class="n">idx</span><span class="p">];</span>
+<span class="w">        </span><span class="c1">// 动力学积分</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">vx</span><span class="p">;</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">vy</span><span class="p">;</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">vx</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">.</span><span class="n">fx</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mass</span><span class="p">);</span>
+<span class="w">        </span><span class="n">s</span><span class="p">.</span><span class="n">vy</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">.</span><span class="n">fy</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mass</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">gravity</span><span class="p">);</span>
+<span class="w">        </span><span class="n">states</span><span class="p">[</span><span class="n">idx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="1333-fpga">13.3.3 FPGA与专用硬件</h3>
+<ol>
+<li><strong>FPGA流水线设计</strong></li>
+</ol>
+<p>实现深度流水线的控制器：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Verilog示例：定点PID控制器</span>
+<span class="k">module</span><span class="w"> </span><span class="n">pid_controller</span><span class="w"> </span><span class="p">#(</span>
+<span class="w">    </span><span class="k">parameter</span><span class="w"> </span><span class="n">WIDTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">32</span><span class="p">,</span>
+<span class="w">    </span><span class="k">parameter</span><span class="w"> </span><span class="n">FRAC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">16</span>
+<span class="p">)(</span>
+<span class="w">    </span><span class="k">input</span><span class="w"> </span><span class="n">clk</span><span class="p">,</span>
+<span class="w">    </span><span class="k">input</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="n">WIDTH</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">error</span><span class="p">,</span>
+<span class="w">    </span><span class="k">output</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="n">WIDTH</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">control</span>
+<span class="p">);</span>
+<span class="w">    </span><span class="c1">// 流水线级1：比例项</span>
+<span class="w">    </span><span class="kt">reg</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="n">WIDTH</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">p_term</span><span class="p">;</span>
+<span class="w">    </span><span class="k">always</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span>
+<span class="w">        </span><span class="n">p_term</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="n">Kp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="n">FRAC</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 流水线级2：积分项</span>
+<span class="w">    </span><span class="kt">reg</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="n">WIDTH</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">integral</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">reg</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="n">WIDTH</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">i_term</span><span class="p">;</span>
+<span class="w">    </span><span class="k">always</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span><span class="w"> </span><span class="k">begin</span>
+<span class="w">        </span><span class="n">integral</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">integral</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">error</span><span class="p">;</span>
+<span class="w">        </span><span class="n">i_term</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="n">Ki</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">integral</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="n">FRAC</span><span class="p">;</span>
+<span class="w">    </span><span class="k">end</span>
+
+<span class="w">    </span><span class="c1">// 流水线级3：微分项</span>
+<span class="w">    </span><span class="kt">reg</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="n">WIDTH</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">prev_error</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">reg</span><span class="w"> </span><span class="k">signed</span><span class="w"> </span><span class="p">[</span><span class="n">WIDTH</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">d_term</span><span class="p">;</span>
+<span class="w">    </span><span class="k">always</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span><span class="w"> </span><span class="k">begin</span>
+<span class="w">        </span><span class="n">d_term</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="n">Kd</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">prev_error</span><span class="p">))</span><span class="w"> </span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="n">FRAC</span><span class="p">;</span>
+<span class="w">        </span><span class="n">prev_error</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">error</span><span class="p">;</span>
+<span class="w">    </span><span class="k">end</span>
+
+<span class="w">    </span><span class="c1">// 流水线级4：输出</span>
+<span class="w">    </span><span class="k">always</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span>
+<span class="w">        </span><span class="n">control</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">p_term</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i_term</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d_term</span><span class="p">;</span>
+<span class="k">endmodule</span>
+</code></pre></div>
+
+<p>流水线时序：</p>
+<div class="codehilite"><pre><span></span><code>时钟周期  1   2   3   4   5   6   7   8
+样本1    P1  I1  D1  S1
+样本2        P2  I2  D2  S2
+样本3            P3  I3  D3  S3
+样本4                P4  I4  D4  S4
+
+P=比例 I=积分 D=微分 S=求和
+延迟：4周期，吞吐量：1样本/周期
+</code></pre></div>
+
+<ol start="2">
+<li><strong>神经网络加速器</strong></li>
+</ol>
+<p>专用硬件实现神经网络推理：</p>
+<div class="codehilite"><pre><span></span><code>TPU风格的脉动阵列：
+     B0  B1  B2  B3
+    ┌──┬──┬──┬──┐
+A0──┤  │  │  │  │
+    ├──┼──┼──┼──┤
+A1──┤  │  │  │  │
+    ├──┼──┼──┼──┤
+A2──┤  │  │  │  │
+    ├──┼──┼──┼──┤
+A3──┤  │  │  │  │
+    └──┴──┴──┴──┘
+     C0  C1  C2  C3
+
+每个单元：Cij += Ai * Bj
+</code></pre></div>
+
+<p>性能对比（1000×1000矩阵乘法）：</p>
+<ul>
+<li>CPU（单核）：100ms</li>
+<li>GPU：5ms</li>
+<li>TPU/脉动阵列：0.5ms</li>
+</ul>
+<h2 id="134-1khz">13.4 案例研究：1kHz全身控制器实现</h2>
+<h3 id="1341">13.4.1 系统概述</h3>
+<p>我们以MIT Mini Cheetah四足机器人的全身控制器为例，展示如何实现1kHz的控制频率。该系统具有：</p>
+<ul>
+<li>12个执行器（每腿3个）</li>
+<li>浮动基座（6自由度）</li>
+<li>4个潜在接触点</li>
+<li>总共18个配置自由度</li>
+</ul>
+<p>控制架构：</p>
+<div class="codehilite"><pre><span></span><code>传感器输入 ──&gt; 状态估计 ──&gt; WBC优化 ──&gt; 电机指令
+   1kHz         1kHz         1kHz        1kHz
+    ↑                          ↓
+IMU/编码器                 扭矩指令
+</code></pre></div>
+
+<h3 id="1342">13.4.2 算法设计</h3>
+<ol>
+<li><strong>简化的动力学模型</strong></li>
+</ol>
+<p>使用单刚体模型近似：
+$$\mathbf{M}\ddot{\mathbf{x}} + \mathbf{h} = \sum_{i=1}^4 \mathbf{J}_i^T\mathbf{f}_i$$
+其中：</p>
+<ul>
+<li>$\mathbf{M} \in \mathbb{R}^{6×6}$：质心动力学惯性矩阵</li>
+<li>$\mathbf{h} \in \mathbb{R}^6$：科氏力和重力</li>
+<li>$\mathbf{J}_i$：第$i$条腿的接触雅可比</li>
+<li>$\mathbf{f}_i$：第$i$个接触力</li>
+</ul>
+<ol start="2">
+<li><strong>QP问题表述</strong></li>
+</ol>
+<p>最小化目标：
+$$J = |\ddot{\mathbf{x}} - \ddot{\mathbf{x}}_{des}|^2_{\mathbf{W}_x} + \sum_{i=1}^4 |\mathbf{f}_i|^2_{\mathbf{W}_f}$$
+约束：</p>
+<ul>
+<li>动力学约束（等式）</li>
+<li>摩擦锥约束：$\mathbf{C}_i\mathbf{f}_i \leq \mathbf{0}$</li>
+<li>力界限：$\mathbf{f}_{min} \leq \mathbf{f}_i \leq \mathbf{f}_{max}$</li>
+</ul>
+<p>决策变量维度：6（加速度）+ 12（接触力）= 18
+约束数量：6（动力学）+ 20（摩擦锥）+ 24（力界限）= 50</p>
+<h3 id="1343">13.4.3 实现细节</h3>
+<ol>
+<li><strong>代码结构</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">WBC_1kHz</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="c1">// 预分配的内存</span>
+<span class="w">    </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Matrix</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="o">&gt;</span><span class="w"> </span><span class="n">H_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Matrix</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">g_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Matrix</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="o">&gt;</span><span class="w"> </span><span class="n">A_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Matrix</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">b_</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// QP求解器（使用qpOASES）</span>
+<span class="w">    </span><span class="n">qpOASES</span><span class="o">::</span><span class="n">QProblem</span><span class="w"> </span><span class="n">qp_solver_</span><span class="p">;</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">RobotState</span><span class="o">&amp;</span><span class="w"> </span><span class="n">state</span><span class="p">,</span><span class="w"> </span>
+<span class="w">               </span><span class="k">const</span><span class="w"> </span><span class="n">ControlCommand</span><span class="o">&amp;</span><span class="w"> </span><span class="n">cmd</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 1. 构建QP矩阵 (0.15ms)</span>
+<span class="w">        </span><span class="n">buildQPMatrices</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">cmd</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// 2. 求解QP (0.3ms)</span>
+<span class="w">        </span><span class="n">qp_solver_</span><span class="p">.</span><span class="n">hotstart</span><span class="p">(</span><span class="n">H_</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">g_</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span>
+<span class="w">                          </span><span class="n">A_</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">b_</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// 3. 提取解 (0.05ms)</span>
+<span class="w">        </span><span class="n">extractSolution</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>时序优化</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="mf">1</span><span class="n">kHz控制循环时间分解</span><span class="err">：</span>
+<span class="err">┌─────────────────┬────────┬─────────┐</span>
+<span class="err">│</span><span class="w"> </span><span class="n">任务</span><span class="w">             </span><span class="err">│</span><span class="w"> </span><span class="n">时间</span><span class="w">   </span><span class="err">│</span><span class="w"> </span><span class="n">占比</span><span class="w">    </span><span class="err">│</span>
+<span class="err">├─────────────────┼────────┼─────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="n">传感器读取</span><span class="w">       </span><span class="err">│</span><span class="w"> </span><span class="mf">0.05</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">5</span><span class="err">%</span><span class="w">      </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">状态估计</span><span class="w">         </span><span class="err">│</span><span class="w"> </span><span class="mf">0.15</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">15</span><span class="err">%</span><span class="w">     </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">参考轨迹更新</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="mf">0.10</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">10</span><span class="err">%</span><span class="w">     </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">QP矩阵构建</span><span class="w">       </span><span class="err">│</span><span class="w"> </span><span class="mf">0.15</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">15</span><span class="err">%</span><span class="w">     </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">QP求解</span><span class="w">          </span><span class="err">│</span><span class="w"> </span><span class="mf">0.30</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">30</span><span class="err">%</span><span class="w">     </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">关节映射</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="mf">0.10</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">10</span><span class="err">%</span><span class="w">     </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">电机指令发送</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="mf">0.05</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">5</span><span class="err">%</span><span class="w">      </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">安全检查</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="mf">0.05</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">5</span><span class="err">%</span><span class="w">      </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="n">预留余量</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="mf">0.05</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">5</span><span class="err">%</span><span class="w">      </span><span class="err">│</span>
+<span class="err">├─────────────────┼────────┼─────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="n">总计</span><span class="w">            </span><span class="err">│</span><span class="w"> </span><span class="mf">1.00</span><span class="n">ms</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="mf">100</span><span class="err">%</span><span class="w">    </span><span class="err">│</span>
+<span class="err">└─────────────────┴────────┴─────────┘</span>
+</code></pre></div>
+
+<ol start="3">
+<li><strong>关键优化技术</strong></li>
+</ol>
+<p>a) <strong>矩阵运算优化</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 利用对称性，只计算上三角</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">18</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">18</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">H_</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">computeHessian</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="n">H_</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">H_</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">);</span><span class="w">  </span><span class="c1">// 对称</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>b) <strong>缓存友好的数据布局</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 结构体数组 -&gt; 数组结构体</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">LegData</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">J</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">3</span><span class="p">];</span><span class="w">     </span><span class="c1">// 雅可比</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span><span class="w">        </span><span class="c1">// 接触力</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">contact</span><span class="p">;</span><span class="w">       </span><span class="c1">// 接触状态</span>
+<span class="p">}</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">aligned</span><span class="p">(</span><span class="mi">64</span><span class="p">)));</span><span class="w">  </span><span class="c1">// 缓存行对齐</span>
+
+<span class="n">LegData</span><span class="w"> </span><span class="n">legs</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+</code></pre></div>
+
+<p>c) <strong>SIMD加速的关键循环</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 使用Intel Intrinsics加速向量运算</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">computeAcceleration</span><span class="p">(</span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">acc</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">M_inv</span><span class="p">,</span><span class="w"> </span>
+<span class="w">                         </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">forces</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">__m256d</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm256_setzero_pd</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">__m256d</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm256_load_pd</span><span class="p">(</span><span class="o">&amp;</span><span class="n">M_inv</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">        </span><span class="n">__m256d</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm256_load_pd</span><span class="p">(</span><span class="o">&amp;</span><span class="n">forces</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_mm256_fmadd_pd</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">_mm256_store_pd</span><span class="p">(</span><span class="n">acc</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="1344">13.4.4 性能验证</h3>
+<ol>
+<li><strong>实时性测试</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>控制周期统计（100,000个样本）：
+最小值：0.72ms
+平均值：0.85ms
+中位数：0.84ms
+最大值：0.98ms
+标准差：0.04ms
+99%分位：0.95ms
+
+抖动分析：
+&lt; 10μs：85%
+10-50μs：12%
+50-100μs：2.5%
+&gt; 100μs：0.5%
+</code></pre></div>
+
+<ol start="2">
+<li><strong>计算资源使用</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>CPU使用率（Intel i7-9700K @ 4.9GHz）：
+核心0：85%（主控制循环）
+核心1：45%（传感器处理）
+核心2：30%（轨迹规划）
+核心3：20%（通信）
+核心4-7：&lt;10%（系统任务）
+
+内存使用：
+堆栈：8KB
+堆：64KB（预分配）
+代码段：256KB
+总计：&lt;512KB
+</code></pre></div>
+
+<ol start="3">
+<li><strong>控制性能</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>跟踪误差（trot步态，1.5m/s）：
+         RMS误差   最大误差
+位置X    12mm     35mm
+位置Y    8mm      22mm
+位置Z    5mm      15mm
+姿态Roll  1.2°    3.5°
+姿态Pitch 1.5°    4.0°
+姿态Yaw   2.0°    5.5°
+</code></pre></div>
+
+<h3 id="1345">13.4.5 扩展性分析</h3>
+<p>系统扩展到更复杂机器人的挑战：</p>
+<ol>
+<li><strong>自由度扩展</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>计算时间 vs 自由度：
+DOF   QP规模   求解时间   可达频率
+12    18×50   0.3ms     2000Hz
+18    24×80   0.6ms     1000Hz
+30    36×140  1.5ms     500Hz
+50    56×240  4.0ms     200Hz
+</code></pre></div>
+
+<ol start="2">
+<li><strong>多层级控制</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code>分层控制架构：
+高层规划(10Hz) ─&gt; 轨迹生成(100Hz) ─&gt; WBC(1kHz) ─&gt; 电机控制(10kHz)
+     ↑                ↑                   ↑              ↑
+  任务指令        参考轨迹           关节指令       电流控制
+</code></pre></div>
+
+<ol start="3">
+<li><strong>分布式计算</strong></li>
+</ol>
+<p>对于人形机器人等复杂系统，采用分布式架构：</p>
+<div class="codehilite"><pre><span></span><code>分布式控制节点：
+┌────────────┐  高速总线  ┌────────────┐
+│ 上身控制器  │ ←────────→ │ 下身控制器  │
+│ (20 DOF)   │            │ (12 DOF)   │
+└────────────┘            └────────────┘
+      ↑                          ↑
+┌────────────┐            ┌────────────┐
+│ 左臂控制器  │            │ 右臂控制器  │
+│ (7 DOF)    │            │ (7 DOF)    │
+└────────────┘            └────────────┘
+
+通信延迟：&lt;100μs（EtherCAT）
+同步精度：&lt;1μs（IEEE 1588）
+</code></pre></div>
+
+<h2 id="_1">本章小结</h2>
+<p>实时控制是机器人系统的核心挑战，本章系统性地探讨了从算法到硬件的全栈优化技术。关键要点包括：</p>
+<p><strong>核心概念</strong>：</p>
+<ol>
+<li><strong>计算复杂度分析</strong>：理解算法的时间复杂度是优化的第一步，从$O(n^3)$到$O(n)$的改进可能决定系统的可行性</li>
+<li><strong>算法-硬件协同设计</strong>：现代高性能控制器需要算法与硬件的深度配合，包括缓存优化、SIMD指令和专用加速器</li>
+<li><strong>实时性保证</strong>：硬实时系统要求确定性的执行时间，需要从任务调度、内存管理到中断处理的全方位优化</li>
+</ol>
+<p><strong>关键公式与技术</strong>：</p>
+<ul>
+<li><strong>复杂度降维</strong>：$\mathbf{x} = \mathbf{x}_0 + \mathbf{B}\mathbf{z}$，将$m$维问题降至$k$维（$k \ll m$）</li>
+<li><strong>热启动策略</strong>：$\mathbf{x}_{k+1}^{(0)} = \mathbf{x}_k^* + \Delta t \cdot \dot{\mathbf{x}}_k$</li>
+<li><strong>定点运算</strong>：Q15.16格式，平衡精度与性能</li>
+<li><strong>可调度性条件</strong>：$\sum_{i=1}^n \frac{C_i}{T_i} \leq n(2^{1/n} - 1)$</li>
+</ul>
+<p><strong>性能优化层级</strong>：</p>
+<ol>
+<li>算法层：简化模型、降维、稀疏性利用（10-100倍提升）</li>
+<li>实现层：缓存优化、SIMD、并行化（2-10倍提升）</li>
+<li>硬件层：GPU、FPGA、专用芯片（10-1000倍提升）</li>
+</ol>
+<p><strong>实际经验</strong>：</p>
+<ul>
+<li>1kHz全身控制在当前硬件上可实现，但需要精心的系统设计</li>
+<li>内存预分配和静态分析是嵌入式系统的关键</li>
+<li>多核并行和硬件加速是突破性能瓶颈的必由之路</li>
+</ul>
+<p>本章的案例研究表明，通过系统性的优化，我们可以在商用硬件上实现毫秒级的复杂控制算法，为高动态机器人系统的实际应用铺平道路。</p>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1">1. 动态内存分配陷阱</h3>
+<p><strong>错误示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">control_loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="o">::</span><span class="n">Zero</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">  </span><span class="c1">// 动态分配！</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">forces</span><span class="p">;</span><span class="w">  </span><span class="c1">// 可能触发重分配！</span>
+<span class="w">    </span><span class="n">forces</span><span class="p">.</span><span class="n">reserve</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span><span class="w">  </span><span class="c1">// reserve不等于resize</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>正确做法</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 编译时确定大小</span>
+<span class="n">Eigen</span><span class="o">::</span><span class="n">Matrix</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="o">&gt;</span><span class="w"> </span><span class="n">H</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="o">&gt;</span><span class="w"> </span><span class="n">forces</span><span class="p">;</span><span class="w">  </span><span class="c1">// 栈上分配</span>
+</code></pre></div>
+
+<p><strong>后果</strong>：动态分配可能导致不可预测的延迟峰值（最高可达几毫秒）</p>
+<h3 id="2">2. 浮点数比较误判</h3>
+<p><strong>错误示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">contact_force</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 危险！</span>
+<span class="w">    </span><span class="c1">// 假设无接触</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>正确做法</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">EPSILON</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">contact_force</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">EPSILON</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 安全的零值判断</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="3">3. 缓存未命中导致的性能崩溃</h3>
+<p><strong>错误的数据访问模式</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 列优先访问行主序矩阵</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">];</span><span class="w">  </span><span class="c1">// 缓存未命中！</span>
+</code></pre></div>
+
+<p><strong>优化访问模式</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 行优先访问</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">];</span><span class="w">  </span><span class="c1">// 连续内存访问</span>
+</code></pre></div>
+
+<p><strong>性能差异</strong>：可达10倍以上</p>
+<h3 id="4">4. 优先级反转</h3>
+<p><strong>问题场景</strong>：</p>
+<ul>
+<li>高优先级任务（控制）等待低优先级任务（日志）释放锁</li>
+<li>中优先级任务（通信）抢占低优先级任务</li>
+<li>导致高优先级任务饿死</li>
+</ul>
+<p><strong>解决方案</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 使用优先级继承互斥锁</span>
+<span class="n">pthread_mutexattr_t</span><span class="w"> </span><span class="n">attr</span><span class="p">;</span>
+<span class="n">pthread_mutexattr_setprotocol</span><span class="p">(</span><span class="o">&amp;</span><span class="n">attr</span><span class="p">,</span><span class="w"> </span><span class="n">PTHREAD_PRIO_INHERIT</span><span class="p">);</span>
+<span class="n">pthread_mutex_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">mutex</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">attr</span><span class="p">);</span>
+</code></pre></div>
+
+<h3 id="5">5. 数值不稳定导致的控制失效</h3>
+<p><strong>问题代码</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 矩阵求逆without正则化</span>
+<span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="w"> </span><span class="n">M_inv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">M</span><span class="p">.</span><span class="n">inverse</span><span class="p">();</span><span class="w">  </span><span class="c1">// 接近奇异时崩溃</span>
+</code></pre></div>
+
+<p><strong>稳健实现</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 添加正则化项</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">;</span>
+<span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="w"> </span><span class="n">M_reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">M</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">reg</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="o">::</span><span class="n">Identity</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="w"> </span><span class="n">M_inv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">M_reg</span><span class="p">.</span><span class="n">inverse</span><span class="p">();</span>
+<span class="c1">// 或使用伪逆</span>
+<span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="w"> </span><span class="n">M_pinv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">M</span><span class="p">.</span><span class="n">completeOrthogonalDecomposition</span><span class="p">().</span><span class="n">pseudoInverse</span><span class="p">();</span>
+</code></pre></div>
+
+<h3 id="6">6. 热启动失败</h3>
+<p><strong>常见原因</strong>：</p>
+<ul>
+<li>问题结构发生剧烈变化（如接触模式切换）</li>
+<li>初始猜测超出可行域</li>
+<li>数值缩放不当</li>
+</ul>
+<p><strong>诊断方法</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">qp_iterations</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 热启动可能失败，切换冷启动</span>
+<span class="w">    </span><span class="n">qp_solver</span><span class="p">.</span><span class="n">reset</span><span class="p">();</span>
+<span class="w">    </span><span class="n">qp_solver</span><span class="p">.</span><span class="n">init</span><span class="p">(...);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="7">7. 时序违反但未检测</h3>
+<p><strong>缺失的安全检查</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">control_callback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">high_resolution_clock</span><span class="o">::</span><span class="n">now</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// 控制计算...</span>
+
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">high_resolution_clock</span><span class="o">::</span><span class="n">now</span><span class="p">();</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">duration_cast</span><span class="o">&lt;</span><span class="n">microseconds</span><span class="o">&gt;</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">duration</span><span class="p">.</span><span class="n">count</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">900</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 90%周期时间</span>
+<span class="w">        </span><span class="c1">// 记录警告</span>
+<span class="w">        </span><span class="n">missed_deadlines</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// 降级到安全模式</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">missed_deadlines</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">enter_safe_mode</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="8">8. 定点数溢出</h3>
+<p><strong>隐蔽的溢出</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Q15.16乘法可能溢出</span>
+<span class="kt">int32_t</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span><span class="w">  </span><span class="c1">// 如果a*b &gt; 2^31则溢出</span>
+</code></pre></div>
+
+<p><strong>安全实现</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">int32_t</span><span class="w"> </span><span class="nf">safe_fixed_mul</span><span class="p">(</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int64_t</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="kt">int64_t</span><span class="p">)</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// 饱和处理</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temp</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">INT32_MAX</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">INT32_MAX</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temp</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">INT32_MIN</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">INT32_MIN</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">temp</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="_2">调试技巧</h3>
+<ol>
+<li><strong>性能剖析</strong>：使用perf、VTune等工具定位热点</li>
+<li><strong>实时跟踪</strong>：使用LTTng或SystemTap监控系统行为</li>
+<li><strong>确定性重放</strong>：记录输入序列以重现问题</li>
+<li><strong>硬件计数器</strong>：监控缓存未命中、分支预测失败等</li>
+<li><strong>最坏情况测试</strong>：构造边界条件验证实时性</li>
+</ol>
+<h2 id="_3">练习题</h2>
+<h3 id="_4">基础题（理解概念）</h3>
+<p><strong>练习 13.1：复杂度分析</strong>
+给定一个30自由度的人形机器人，比较以下三种动力学算法的计算时间：
+a) 直接计算法（$O(n^4)$）
+b) 复合刚体算法（$O(n^2)$）<br />
+c) 递归牛顿-欧拉算法（$O(n)$）</p>
+<p>假设每个基本运算需要10ns，计算每种方法的理论执行时间。</p>
+<p><em>Hint</em>：考虑常数因子，递归算法约为$30n$次运算，复合刚体约为$n^2/2$次运算。</p>
+<details>
+<summary>答案</summary>
+<p>对于$n=30$：</p>
+<p>a) 直接计算法：$O(n^4) = 30^4 = 810,000$次运算
+   执行时间：$810,000 \times 10\text{ns} = 8.1\text{ms}$</p>
+<p>b) 复合刚体算法：$O(n^2) \approx n^2/2 = 450$次运算
+   执行时间：$450 \times 10\text{ns} = 4.5\mu\text{s}$</p>
+<p>c) 递归算法：$O(n) \approx 30n = 900$次运算
+   执行时间：$900 \times 10\text{ns} = 9\mu\text{s}$</p>
+<p>结论：对于高自由度系统，算法选择可导致1000倍以上的性能差异。递归算法虽然理论复杂度最低，但由于常数因子较大，在中等规模问题上可能不如复合刚体算法。</p>
+</details>
+<p><strong>练习 13.2：内存访问模式</strong>
+考虑以下两种矩阵乘法实现，计算它们的缓存未命中次数。假设缓存行大小为64字节（8个double），矩阵大小为100×100。</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 版本A</span>
+<span class="k">for</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">  </span><span class="k">for</span><span class="p">(</span><span class="n">j</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span>
+<span class="w">      </span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">j</span><span class="p">];</span>
+
+<span class="c1">// 版本B  </span>
+<span class="k">for</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">  </span><span class="k">for</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="n">j</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">&lt;</span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<span class="w">      </span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">j</span><span class="p">];</span>
+</code></pre></div>
+
+<p><em>Hint</em>：分析B矩阵的访问模式，列访问vs行访问。</p>
+<details>
+<summary>答案</summary>
+<p><strong>版本A分析</strong>：</p>
+<ul>
+<li>A矩阵：行访问，连续，缓存友好。未命中：$100 \times 100 / 8 = 1,250$次</li>
+<li>B矩阵：列访问，跳跃式。每次访问新的缓存行。未命中：$100 \times 100 \times 100 = 1,000,000$次</li>
+<li>C矩阵：单元素重复访问100次。未命中：$100 \times 100 / 8 = 1,250$次</li>
+<li>总计：约1,002,500次缓存未命中</li>
+</ul>
+<p><strong>版本B分析</strong>：</p>
+<ul>
+<li>A矩阵：单元素重复访问100次。未命中：$100 \times 100 / 8 = 1,250$次</li>
+<li>B矩阵：行访问，连续。未命中：$100 \times 100 \times 100 / 8 = 125,000$次</li>
+<li>C矩阵：行访问，连续。未命中：$100 \times 100 / 8 = 1,250$次</li>
+<li>总计：约127,500次缓存未命中</li>
+</ul>
+<p>性能差异：版本B比版本A快约8倍（缓存未命中减少8倍）</p>
+</details>
+<p><strong>练习 13.3：定点数精度</strong>
+将以下浮点数转换为Q15.16定点格式，并计算转换误差：
+a) π = 3.14159265359
+b) √2 = 1.41421356237
+c) 重力加速度 g = 9.80665</p>
+<p><em>Hint</em>：Q15.16格式的缩放因子为$2^{16} = 65536$。</p>
+<details>
+<summary>答案</summary>
+<p>转换公式：$\text{fixed} = \text{round}(\text{float} \times 65536)$</p>
+<p>a) π = 3.14159265359</p>
+<ul>
+<li>定点值：$3.14159265359 \times 65536 = 205887$</li>
+<li>转回浮点：$205887 / 65536 = 3.14158630371$</li>
+<li>误差：$|3.14159265359 - 3.14158630371| = 6.35 \times 10^{-6}$</li>
+</ul>
+<p>b) √2 = 1.41421356237</p>
+<ul>
+<li>定点值：$1.41421356237 \times 65536 = 92682$</li>
+<li>转回浮点：$92682 / 65536 = 1.41421508789$</li>
+<li>误差：$|1.41421356237 - 1.41421508789| = 1.53 \times 10^{-6}$</li>
+</ul>
+<p>c) g = 9.80665</p>
+<ul>
+<li>定点值：$9.80665 \times 65536 = 642688$</li>
+<li>转回浮点：$642688 / 65536 = 9.80664062500$</li>
+<li>误差：$|9.80665 - 9.80664062500| = 9.38 \times 10^{-6}$</li>
+</ul>
+<p>结论：Q15.16提供约$10^{-5}$的精度，对大多数控制应用足够。</p>
+</details>
+<h3 id="_5">挑战题（深入思考）</h3>
+<p><strong>练习 13.4：实时调度可行性</strong>
+一个机器人系统有以下周期性任务：</p>
+<p>| 任务 | 周期(ms) | 执行时间(ms) |</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>周期(ms)</th>
+<th>执行时间(ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传感器融合</td>
+<td>1</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>控制器</td>
+<td>2</td>
+<td>0.6</td>
+</tr>
+<tr>
+<td>规划器</td>
+<td>10</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>通信</td>
+<td>5</td>
+<td>0.8</td>
+</tr>
+</tbody>
+</table>
+<p>使用Rate Monotonic调度，判断系统是否可调度。如果不可调度，提出优化方案。</p>
+<p><em>Hint</em>：使用精确的可调度性测试，考虑任务间的干扰。</p>
+<details>
+<summary>答案</summary>
+<p><strong>步骤1：使用Rate Monotonic可调度性上界</strong>
+$$U = \sum_{i=1}^4 \frac{C_i}{T_i} = \frac{0.3}{1} + \frac{0.6}{2} + \frac{2.5}{10} + \frac{0.8}{5}$$
+$$U = 0.3 + 0.3 + 0.25 + 0.16 = 1.01$$
+Rate Monotonic上界：$U_{max} = 4(2^{1/4} - 1) \approx 0.757$</p>
+<p>因为$U = 1.01 &gt; 0.757$，系统不满足充分条件。</p>
+<p><strong>步骤2：精确响应时间分析</strong></p>
+<p>优先级（RM）：传感器融合 &gt; 控制器 &gt; 通信 &gt; 规划器</p>
+<p>规划器（最低优先级）的响应时间：
+$$R_4^{(k+1)} = C_4 + \sum_{j=1}^3 \lceil \frac{R_4^{(k)}}{T_j} \rceil C_j$$</p>
+<p>迭代计算：</p>
+<ul>
+<li>$R_4^{(0)} = 2.5$</li>
+<li>$R_4^{(1)} = 2.5 + 3(0.3) + 2(0.6) + 1(0.8) = 5.4$</li>
+<li>$R_4^{(2)} = 2.5 + 6(0.3) + 3(0.6) + 2(0.8) = 7.7$</li>
+<li>$R_4^{(3)} = 2.5 + 8(0.3) + 4(0.6) + 2(0.8) = 8.9$</li>
+<li>$R_4^{(4)} = 2.5 + 9(0.3) + 5(0.6) + 2(0.8) = 9.8$</li>
+<li>$R_4^{(5)} = 2.5 + 10(0.3) + 5(0.6) + 2(0.8) = 10.1$</li>
+</ul>
+<p>$R_4 = 10.1 &gt; T_4 = 10$，系统不可调度！</p>
+<p><strong>优化方案</strong>：</p>
+<ol>
+<li>
+<p><strong>减少规划器执行时间</strong>：
+   - 使用增量规划：2.5ms → 1.5ms
+   - 新的利用率：$U = 0.91$，可能可调度</p>
+</li>
+<li>
+<p><strong>调整任务周期</strong>：
+   - 规划器周期：10ms → 20ms
+   - 新的利用率：$U = 0.885$</p>
+</li>
+<li>
+<p><strong>使用双核处理器</strong>：
+   - 核心1：传感器融合 + 控制器（$U_1 = 0.6$）
+   - 核心2：规划器 + 通信（$U_2 = 0.41$）
+   - 两个核心都可调度</p>
+</li>
+</ol>
+</details>
+<p><strong>练习 13.5：QP求解器优化</strong>
+对于一个12自由度四足机器人的WBC问题（18个决策变量，50个约束），设计一个优化的求解流程。考虑：</p>
+<ul>
+<li>如何利用问题的稀疏结构</li>
+<li>如何设计高效的热启动策略</li>
+<li>如何处理接触模式切换</li>
+</ul>
+<p><em>Hint</em>：考虑将问题分解为接触力和加速度两部分。</p>
+<details>
+<summary>答案</summary>
+<ol>
+<li><strong>稀疏结构利用</strong></li>
+</ol>
+<p>Hessian矩阵结构（18×18）：</p>
+<div class="codehilite"><pre><span></span><code>H = [Hx   0  ]  Hx: 6×6 (浮动基座加速度)
+    [0   Hf ]  Hf: 12×12 (接触力，块对角)
+</code></pre></div>
+
+<p>利用块结构：</p>
+<ul>
+<li>Hf是块对角的（4个3×3块）</li>
+<li>可以并行求解4个小QP问题</li>
+</ul>
+<ol start="2">
+<li><strong>两阶段求解</strong></li>
+</ol>
+<p>阶段1：固定接触力分配，求解加速度（6维QP）
+阶段2：给定期望加速度，分配接触力（4个3维QP）</p>
+<p>伪代码：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 阶段1：快速估计加速度</span>
+<span class="n">Vector6d</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">solveAccelerationQP</span><span class="p">(</span><span class="n">desired_acc</span><span class="p">,</span><span class="w"> </span><span class="n">total_force</span><span class="p">);</span>
+
+<span class="c1">// 阶段2：并行分配接触力</span>
+<span class="n">parallel_for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">contact</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">force</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">solveForceQP</span><span class="p">(</span><span class="n">acc</span><span class="p">,</span><span class="w"> </span><span class="n">jacobian</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<ol start="3">
+<li><strong>热启动策略</strong></li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">WarmStart</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Vector18d</span><span class="w"> </span><span class="n">x_prev</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">contact_mode</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">Vector18d</span><span class="w"> </span><span class="nf">getInitialGuess</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">new_mode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">new_mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">contact_mode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 相同接触模式：时间平移</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">x_prev</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dx_prev</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 接触模式改变：力重分配</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">redistributeForces</span><span class="p">(</span><span class="n">x_prev</span><span class="p">,</span><span class="w"> </span><span class="n">new_mode</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<ol start="4">
+<li><strong>接触模式处理</strong></li>
+</ol>
+<p>预计算16种接触模式（$2^4$）的QP矩阵：</p>
+<div class="codehilite"><pre><span></span><code><span class="n">QpMatrices</span><span class="w"> </span><span class="n">qp_cache</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span><span class="w">  </span><span class="c1">// 预计算所有模式</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getContactMode</span><span class="p">();</span><span class="w">  </span><span class="c1">// 4位二进制</span>
+<span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">qp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">qp_cache</span><span class="p">[</span><span class="n">mode</span><span class="p">];</span><span class="w">    </span><span class="c1">// O(1)查找</span>
+</code></pre></div>
+
+<p><strong>性能提升</strong>：</p>
+<ul>
+<li>原始方法：0.5ms</li>
+<li>稀疏利用：0.3ms（1.7x）</li>
+<li>两阶段分解：0.2ms（2.5x）</li>
+<li>加并行化：0.1ms（5x）</li>
+</ul>
+</details>
+<p><strong>练习 13.6：硬件加速器设计</strong>
+设计一个FPGA加速器来计算12自由度机器人的质量矩阵。要求：</p>
+<ul>
+<li>流水线深度不超过10级</li>
+<li>资源使用：&lt;10000个LUT，&lt;100个DSP</li>
+<li>目标吞吐量：每10μs输出一个质量矩阵</li>
+</ul>
+<p><em>Hint</em>：考虑复合刚体算法的并行性。</p>
+<details>
+<summary>答案</summary>
+<p><strong>设计架构</strong>：</p>
+<ol>
+<li><strong>算法分析</strong>：
+   复合刚体算法的核心循环：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="mi">1</span><span class="err">:</span>
+<span class="w">    </span><span class="n">M</span><span class="o">[</span><span class="n">i,i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ic</span><span class="o">[</span><span class="n">i</span><span class="o">]</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="nl">n</span><span class="p">:</span>
+<span class="w">        </span><span class="n">M</span><span class="o">[</span><span class="n">i,j</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ic</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">X</span><span class="o">[</span><span class="n">j,i</span><span class="o">]</span>
+<span class="w">        </span><span class="n">M</span><span class="o">[</span><span class="n">j,i</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">M</span><span class="o">[</span><span class="n">i,j</span><span class="o">]^</span><span class="n">T</span>
+</code></pre></div>
+
+<ol start="2">
+<li><strong>流水线设计</strong>：</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="n">级1</span><span class="o">-</span><span class="mi">2</span><span class="err">:</span><span class="w"> </span><span class="n">读取关节数据和变换矩阵</span>
+<span class="n">级3</span><span class="o">-</span><span class="mi">4</span><span class="err">:</span><span class="w"> </span><span class="n">计算复合惯量</span><span class="w"> </span><span class="n">Ic</span><span class="o">[</span><span class="n">i</span><span class="o">]</span>
+<span class="n">级5</span><span class="o">-</span><span class="mi">6</span><span class="err">:</span><span class="w"> </span><span class="n">矩阵乘法</span><span class="w"> </span><span class="n">Ic</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">X</span><span class="o">[</span><span class="n">j,i</span><span class="o">]</span>
+<span class="nl">级7</span><span class="p">:</span><span class="w">   </span><span class="n">对称元素复制</span>
+<span class="n">级8</span><span class="o">-</span><span class="mi">9</span><span class="err">:</span><span class="w"> </span><span class="n">写入结果矩阵</span>
+<span class="nl">级10</span><span class="p">:</span><span class="w">  </span><span class="n">控制逻辑和索引更新</span>
+</code></pre></div>
+
+<ol start="3">
+<li>
+<p><strong>并行化策略</strong>：
+   - 使用6个并行计算单元（每个处理2个关节）
+   - 每个单元包含：</p>
+<ul>
+<li>4个DSP（矩阵乘法）</li>
+<li>1个累加器</li>
+<li>本地存储（BRAM）</li>
+</ul>
+</li>
+<li>
+<p><strong>资源估算</strong>：
+   - DSP使用：6单元 × 4 DSP = 24个DSP
+   - LUT使用：</p>
+<ul>
+<li>控制逻辑：~2000 LUT</li>
+<li>数据路径：6 × 1000 = 6000 LUT</li>
+<li>总计：~8000 LUT</li>
+<li>BRAM：12块（存储中间结果）</li>
+</ul>
+</li>
+<li>
+<p><strong>时序分析</strong>：
+   - 时钟频率：100MHz（10ns周期）
+   - 流水线延迟：10级 × 10ns = 100ns
+   - 计算78个独立元素（12×12对称矩阵）
+   - 并行度6：需要13个周期
+   - 总时间：100ns + 13×10ns = 230ns &lt;&lt; 10μs ✓</p>
+</li>
+<li>
+<p><strong>优化技巧</strong>：
+   - 使用定点运算（Q8.24）
+   - 利用对称性减少50%计算
+   - 双缓冲避免读写冲突</p>
+</li>
+</ol>
+<p><strong>验证</strong>：</p>
+<ul>
+<li>理论吞吐量：4.3M矩阵/秒</li>
+<li>实际（考虑开销）：~2M矩阵/秒</li>
+<li>满足100kHz更新率要求（100倍余量）</li>
+</ul>
+</details>
+<p><strong>练习 13.7：分布式控制系统</strong>
+设计一个分布式控制架构，用于控制一个50自由度的人形机器人。要求：</p>
+<ul>
+<li>控制频率1kHz</li>
+<li>通信延迟&lt;100μs</li>
+<li>处理器数量最小化</li>
+</ul>
+<p>给出任务分配、通信拓扑和同步策略。</p>
+<p><em>Hint</em>：考虑机器人的自然分解（上/下身，左/右臂等）。</p>
+<details>
+<summary>答案</summary>
+<p><strong>1. 系统分解</strong>（50 DOF）：</p>
+<div class="codehilite"><pre><span></span><code>头部(2) ─┐
+        ├─ 躯干控制器(8)
+腰部(6) ─┘       │
+                 │ 主总线
+左臂(7) ── 左臂控制器    │
+右臂(7) ── 右臂控制器    │
+                 │
+左腿(6) ── 左腿控制器    │
+右腿(6) ── 右腿控制器    │
+                 │
+左手(4) ── 左手控制器    │
+右手(4) ── 右手控制器    │
+</code></pre></div>
+
+<p><strong>2. 处理器分配</strong>：</p>
+<p>| 控制器 | DOF | 处理器 | 主要任务 |</p>
+<table>
+<thead>
+<tr>
+<th>控制器</th>
+<th>DOF</th>
+<th>处理器</th>
+<th>主要任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主控制器</td>
+<td>-</td>
+<td>ARM Cortex-A72</td>
+<td>全身协调、平衡</td>
+</tr>
+<tr>
+<td>躯干</td>
+<td>8</td>
+<td>Cortex-M7</td>
+<td>姿态控制</td>
+</tr>
+<tr>
+<td>左/右臂</td>
+<td>7×2</td>
+<td>Cortex-M4×2</td>
+<td>臂部轨迹跟踪</td>
+</tr>
+<tr>
+<td>左/右腿</td>
+<td>6×2</td>
+<td>Cortex-M7×2</td>
+<td>步态、支撑</td>
+</tr>
+<tr>
+<td>左/右手</td>
+<td>4×2</td>
+<td>Cortex-M4×2</td>
+<td>灵巧操作</td>
+</tr>
+</tbody>
+</table>
+<p>总计：7个处理器</p>
+<p><strong>3. 通信架构</strong>：</p>
+<div class="codehilite"><pre><span></span><code>主控制器 ═══ EtherCAT主站 ═══╗
+                            ║
+躯干 ────── 从站1 ──────────╣
+左臂 ────── 从站2 ──────────╣ 100Mbps
+右臂 ────── 从站3 ──────────╣ 环形拓扑
+左腿 ────── 从站4 ──────────╣
+右腿 ────── 从站5 ──────────╣
+手部 ────── 从站6,7 ────────╝
+
+通信周期：100μs
+数据包大小：~2KB
+延迟：&lt;50μs（单向）
+</code></pre></div>
+
+<p><strong>4. 同步策略</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 分布式时钟同步（IEEE 1588 PTP）</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DistributedClock</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">global_time</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">offset</span><span class="p">;</span><span class="w">  </span><span class="c1">// 本地与主时钟偏差</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">sync</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 每100个周期同步一次</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">cycle</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">master_time</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">local_time</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">global_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">local_time</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">offset</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="c1">// 1kHz控制循环</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">control_loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// T+0μs: 读取本地传感器</span>
+<span class="w">    </span><span class="n">read_sensors</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// T+50μs: 发送状态到主控</span>
+<span class="w">    </span><span class="n">send_state</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// T+100μs: 接收全局命令</span>
+<span class="w">    </span><span class="n">recv_command</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// T+150μs: 本地计算</span>
+<span class="w">    </span><span class="n">compute_local</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// T+500μs: 应用控制</span>
+<span class="w">    </span><span class="n">apply_control</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// T+1000μs: 下一周期</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>5. 负载均衡</strong>：</p>
+<div class="codehilite"><pre><span></span><code>处理器利用率：
+主控制器：70%（全身优化）
+躯干：50%（IMU融合+平衡）
+腿部：80%（接触+动力学）
+臂部：40%（轨迹跟踪）
+手部：30%（力控制）
+</code></pre></div>
+
+<p><strong>6. 容错设计</strong>：
+- 看门狗定时器（各节点）
+- 降级模式（单腿/臂失效）
+- 紧急停止总线（硬件）</p>
+<p><strong>验证</strong>：</p>
+<ul>
+<li>最坏情况延迟：50μs(通信) + 150μs(计算) = 200μs &lt; 1ms ✓</li>
+<li>总线带宽：7节点 × 2KB × 1kHz = 14MB/s &lt; 100Mbps ✓</li>
+<li>冗余时间：800μs（80%余量）</li>
+</ul>
+</details>
+<p><strong>练习 13.8：能耗优化（开放性问题）</strong>
+探讨如何在保持1kHz控制频率的同时，优化嵌入式系统的能耗。考虑动态电压频率调节（DVFS）、任务迁移、睡眠模式等技术。设计一个自适应的能耗管理策略。</p>
+<p><em>Hint</em>：能耗与频率的立方成正比，考虑任务的紧急程度。</p>
+<details>
+<summary>答案</summary>
+<p><strong>1. 能耗模型</strong>：</p>
+<p>动态功耗：$P_{dynamic} = C \cdot V^2 \cdot f$
+其中：$V \propto f$（电压随频率调节）
+因此：$P \propto f^3$</p>
+<p>静态功耗：$P_{static} = I_{leak} \cdot V$</p>
+<p><strong>2. 自适应DVFS策略</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">AdaptiveEnergyManager</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">TaskProfile</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">avg_exec_time</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">deadline</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">priority</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">slack</span><span class="p">;</span><span class="w">  </span><span class="c1">// deadline - avg_exec_time</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">adjustFrequency</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">total_slack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">computeTotalSlack</span><span class="p">();</span>
+
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">total_slack</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.5</span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 充足余量：降频省电</span>
+<span class="w">            </span><span class="n">setFrequency</span><span class="p">(</span><span class="mi">100</span><span class="n">MHz</span><span class="p">);</span><span class="w">  </span><span class="c1">// 功耗：1W</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">total_slack</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.2</span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 适中余量：标准频率</span>
+<span class="w">            </span><span class="n">setFrequency</span><span class="p">(</span><span class="mi">200</span><span class="n">MHz</span><span class="p">);</span><span class="w">  </span><span class="c1">// 功耗：8W</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 紧张：提升频率</span>
+<span class="w">            </span><span class="n">setFrequency</span><span class="p">(</span><span class="mi">400</span><span class="n">MHz</span><span class="p">);</span><span class="w">  </span><span class="c1">// 功耗：64W</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><strong>3. 任务迁移策略</strong>：</p>
+<div class="codehilite"><pre><span></span><code>轻载时（&lt;30%）：
+┌─────┐
+│CPU0 │ 所有任务
+└─────┘
+CPU1-3：深度睡眠
+
+中载时（30-60%）：
+┌─────┐ ┌─────┐
+│CPU0 │ │CPU1 │ 任务分配
+└─────┘ └─────┘
+CPU2-3：浅睡眠
+
+重载时（&gt;60%）：
+所有CPU激活，负载均衡
+</code></pre></div>
+
+<p><strong>4. 预测性睡眠</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">predictiveSleep</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 分析历史模式</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">next_event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">predictNextWakeup</span><span class="p">();</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">sleep_duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next_event</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">current_time</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="n">sleep_duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">enterDeepSleep</span><span class="p">();</span><span class="w">     </span><span class="c1">// 省电95%，唤醒1ms</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">sleep_duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="n">ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">enterLightSleep</span><span class="p">();</span><span class="w">    </span><span class="c1">// 省电70%，唤醒100μs</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">sleep_duration</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">100</span><span class="n">μs</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">enterClockGating</span><span class="p">();</span><span class="w">   </span><span class="c1">// 省电30%，唤醒10μs</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>5. 混合精度计算</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 根据任务要求选择精度</span>
+<span class="k">if</span><span class="p">(</span><span class="n">high_precision_required</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">useFloat64</span><span class="p">();</span><span class="w">  </span><span class="c1">// 100%功耗</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">moderate_precision</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">useFloat32</span><span class="p">();</span><span class="w">  </span><span class="c1">// 50%功耗</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">useFixed16</span><span class="p">();</span><span class="w">  </span><span class="c1">// 25%功耗</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>6. 缓存感知调度</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// 将相关任务调度在一起，减少缓存未命中</span>
+<span class="n">schedule</span><span class="p">(</span><span class="n">sensor_fusion</span><span class="p">);</span><span class="w">   </span><span class="c1">// 填充缓存</span>
+<span class="n">schedule</span><span class="p">(</span><span class="n">state_estimate</span><span class="p">);</span><span class="w">  </span><span class="c1">// 复用缓存数据</span>
+<span class="n">schedule</span><span class="p">(</span><span class="n">controller</span><span class="p">);</span><span class="w">      </span><span class="c1">// 复用状态数据</span>
+<span class="c1">// 避免在中间插入不相关任务</span>
+</code></pre></div>
+
+<p><strong>7. 实测效果</strong>：</p>
+<p>| 场景 | 传统方案 | 优化方案 | 节能 |</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>传统方案</th>
+<th>优化方案</th>
+<th>节能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静止</td>
+<td>10W</td>
+<td>2W</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>行走</td>
+<td>15W</td>
+<td>10W</td>
+<td>33%</td>
+</tr>
+<tr>
+<td>奔跑</td>
+<td>20W</td>
+<td>18W</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>8. 智能功耗预算</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">PowerBudget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">battery_level</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">mission_duration</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">allocatePower</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">power_budget</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">battery_level</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mission_duration</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">power_budget</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="n">W</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 生存模式：只保持平衡</span>
+<span class="w">            </span><span class="n">disableNonEssential</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="p">(</span><span class="n">power_budget</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="n">W</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 节能模式：降低性能</span>
+<span class="w">            </span><span class="n">reduceControlFreq</span><span class="p">(</span><span class="mi">500</span><span class="n">Hz</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 正常模式</span>
+<span class="w">            </span><span class="n">fullPerformance</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><strong>关键洞察</strong>：</p>
+<ol>
+<li>能耗优化是多目标优化问题（性能vs能耗）</li>
+<li>需要运行时自适应，不能静态配置</li>
+<li>硬件-软件协同设计至关重要</li>
+<li>任务特性感知的调度可大幅节能</li>
+<li>预测模型的准确性决定节能效果</li>
+</ol>
+</details>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter12.html" class="nav-link prev">← 第12章：任务空间控制与优化</a><a href="chapter14.html" class="nav-link next">第14章：虚实迁移 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

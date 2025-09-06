@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第4章：接触力学基础</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">机器人传统控制教程：从接触规划到智能控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：机器人控制导论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：机器人运动学与动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：接触力学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：接触规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：多接触规划</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：运动规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：轨迹优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：模型预测控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：机器人非线性MPC</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：全身控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：任务空间控制与优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：实时实现挑战</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：虚实迁移</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：基础模型在机器人控制中的应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：未来方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="4">第4章：接触力学基础</h1>
+<p>接触是机器人与外部世界交互的根本方式。无论是人形机器人的行走、机械臂的抓取，还是四足机器人的奔跑，都离不开对接触力的精确建模与控制。本章深入探讨接触力学的核心理论，从库仑摩擦模型到互补性问题求解，再到接触稳定性分析，为后续的接触规划和全身控制奠定坚实的理论基础。我们将特别关注如何在计算效率和物理真实性之间取得平衡，这是实时机器人控制的关键挑战。</p>
+<h2 id="41">4.1 库仑摩擦锥与接触约束</h2>
+<h3 id="411">4.1.1 点接触模型</h3>
+<p>在机器人学中，我们通常将接触简化为点接触模型。这种简化虽然忽略了接触面积和压力分布，但在大多数控制应用中提供了良好的精度-复杂度平衡。考虑机器人某个链接与环境表面的接触点，定义接触坐标系，其中z轴沿接触法向量指向机器人，x-y平面为切平面。</p>
+<p>接触力 $\mathbf{f} = [f_x, f_y, f_z]^T$ 可分解为：</p>
+<ul>
+<li>法向力：$f_n = f_z$（垂直于接触面）</li>
+<li>切向力：$\mathbf{f}_t = [f_x, f_y]^T$（平行于接触面）</li>
+</ul>
+<p><strong>单边接触约束</strong>（Signorini条件）确保接触力只能是压力：
+$$f_n \geq 0$$
+这个简单的不等式约束是接触问题非凸性的根源，也是使接触动力学问题在数学上具有挑战性的核心原因。当 $f_n = 0$ 时，接触断开；当 $f_n &gt; 0$ 时，接触激活。这种离散的开关行为导致了系统的混合动力学特性。</p>
+<p><strong>接触运动学约束</strong>：
+当接触激活时，接触点的法向速度必须为零（假设刚性接触）：
+$$v_n = 0 \quad \text{if} \quad f_n &gt; 0$$
+这与单边约束一起构成了完整的法向接触条件。</p>
+<h3 id="412">4.1.2 库仑摩擦锥</h3>
+<p>库仑摩擦定律是1785年由Charles-Augustin de Coulomb提出的经验定律，尽管其简单性掩盖了摩擦的微观复杂性，但它在工程应用中极其有效。该定律描述了切向力与法向力的关系，将可行接触力限制在一个锥形区域内。</p>
+<p><strong>静摩擦情况</strong>：
+当接触点无相对滑动时，切向力必须满足：
+$$|\mathbf{f}_t| \leq \mu_s f_n$$
+其中 $\mu_s$ 是静摩擦系数，通常在0.3-1.5范围内（取决于材料对）。这定义了一个二阶锥（Second-Order Cone）：
+$$\mathcal{K} = \{\mathbf{f} \in \mathbb{R}^3 : \sqrt{f_x^2 + f_y^2} \leq \mu_s f_z, f_z \geq 0\}$$
+几何上，这是一个顶点在原点、半锥角为 $\theta = \arctan(\mu_s)$ 的圆锥：</p>
+<div class="codehilite"><pre><span></span><code><span class="w">      </span><span class="n">z</span><span class="w"> </span><span class="p">(</span><span class="err">法向</span><span class="p">)</span>
+<span class="w">        </span><span class="o">^</span>
+<span class="w">        </span><span class="o">|</span>
+<span class="w">        </span><span class="o">|</span><span class="w"> </span><span class="n">f_n</span>
+<span class="w">    </span><span class="n">____</span><span class="o">|</span><span class="n">____</span>
+<span class="w">   </span><span class="o">/</span><span class="w">    </span><span class="o">|</span><span class="w">    </span><span class="err">\</span>
+<span class="w">  </span><span class="o">/</span><span class="w">     </span><span class="o">|</span><span class="w">     </span><span class="err">\</span><span class="w">    </span><span class="err">摩擦锥</span>
+<span class="w"> </span><span class="o">/</span><span class="w">      </span><span class="o">|</span><span class="err">θ</span><span class="w">     </span><span class="err">\</span><span class="w">   </span><span class="nf">tan</span><span class="p">(</span><span class="err">θ</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">μ</span><span class="n">_s</span>
+<span class="o">/</span><span class="w">       </span><span class="o">|</span><span class="w">       </span><span class="err">\</span>
+<span class="o">--------|---------&gt;</span><span class="w"> </span><span class="n">y</span>
+<span class="w">        </span><span class="o">|</span><span class="w">       </span><span class="o">/</span>
+<span class="w">        </span><span class="o">|</span><span class="w">      </span><span class="o">/</span>
+<span class="w">        </span><span class="o">|</span><span class="w">     </span><span class="o">/</span>
+<span class="w">        </span><span class="o">|</span><span class="w">    </span><span class="o">/</span>
+<span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="p">(</span><span class="err">切向</span><span class="p">)</span>
+</code></pre></div>
+
+<p><strong>动摩擦情况</strong>：
+当发生滑动时（$|\mathbf{v}_t| &gt; 0$），切向力具有确定的大小和方向：
+$$\mathbf{f}_t = -\mu_d f_n \frac{\mathbf{v}_t}{|\mathbf{v}_t|}$$
+其中 $\mu_d$ 是动摩擦系数（通常 $\mu_d &lt; \mu_s$），$\mathbf{v}_t$ 是接触点的相对切向速度。这个关系表明：</p>
+<ul>
+<li>摩擦力大小：$|\mathbf{f}_t| = \mu_d f_n$（与法向力成正比）</li>
+<li>摩擦力方向：与滑动速度相反（耗散性）</li>
+</ul>
+<p><strong>Stribeck效应</strong>：
+实际摩擦在静-动转换时表现出复杂行为：
+$$\mu(|\mathbf{v}_t|) = \mu_d + (\mu_s - \mu_d) \exp(-|\mathbf{v}_t|/v_{stribeck})$$
+其中 $v_{stribeck}$ 是Stribeck速度，典型值约0.001-0.01 m/s。这种速度依赖性在精密控制中很重要，但在大多数机器人应用中可以忽略。</p>
+<h3 id="413">4.1.3 摩擦锥的线性化</h3>
+<p>二阶锥约束虽然精确，但在优化问题中处理较为复杂，需要专门的锥规划求解器。实践中，特别是在实时控制中，常用多面体锥近似将问题转化为线性规划或二次规划。</p>
+<p><strong>多面体近似原理</strong>：
+将圆形摩擦锥用 $m$ 个半平面的交集近似，每个半平面对应一个摩擦锥的生成方向。将摩擦锥离散化为 $m$ 个均匀分布的方向：
+$$\mathbf{d}_i = \frac{1}{\sqrt{1 + \mu^2}}[\mu\cos(2\pi i/m), \mu\sin(2\pi i/m), 1]^T, \quad i = 1, ..., m$$
+这些向量是摩擦锥边缘的单位方向。接触力可表示为这些方向的非负线性组合：
+$$\mathbf{f} = \sum_{i=1}^m \lambda_i \mathbf{d}_i, \quad \lambda_i \geq 0$$
+<strong>近似精度分析</strong>：</p>
+<ul>
+<li>$m = 4$（矩形锥）：最大相对误差约29%，但计算最快</li>
+<li>$m = 8$（八边形锥）：最大相对误差约8%，良好的精度-速度平衡</li>
+<li>$m = 16$：最大相对误差约2%，接近精确</li>
+</ul>
+<p>近似误差定义为：
+$$\epsilon = \max_{\mathbf{f} \in \mathcal{K}_{poly}} \frac{d(\mathbf{f}, \mathcal{K})}{|\mathbf{f}|}$$
+其中 $\mathcal{K}_{poly}$ 是多面体锥，$d(\cdot, \cdot)$ 是点到集合的距离。</p>
+<p><strong>计算优势</strong>：
+线性化后，接触力优化问题变为：
+$$\min_{\boldsymbol{\lambda}} f(\boldsymbol{\lambda}) \quad \text{s.t.} \quad \boldsymbol{\lambda} \geq \mathbf{0}$$
+这是标准的非负最小二乘问题，可用高效的QP求解器（如qpOASES、OSQP）在微秒级时间内求解。</p>
+<h3 id="414">4.1.4 接触力的可行域</h3>
+<p>当机器人与环境有多个接触点时（如四足机器人的四只脚、人形机器人的双脚、或多指抓取），需要考虑所有接触力的联合可行域。这个高维空间的结构对理解系统的力能力至关重要。</p>
+<p><strong>多接触力的笛卡尔积</strong>：
+考虑 $n$ 个接触点，每个接触点 $i$ 有其摩擦锥 $\mathcal{K}_i$。整体接触力的可行域是各接触锥的笛卡尔积：
+$$\mathcal{F} = \mathcal{K}_1 \times \mathcal{K}_2 \times ... \times \mathcal{K}_n \subset \mathbb{R}^{3n}$$
+这意味着每个接触力独立地受其摩擦锥约束。</p>
+<p><strong>可行域的几何性质</strong>：
+这个可行域具有以下重要性质：</p>
+<ol>
+<li>
+<p><strong>非凸性</strong>：由于单边约束 $f_{ni} \geq 0$，当某个接触断开时（$f_{ni} = 0$），可行域发生不连续变化。这导致优化问题可能有多个局部最优。</p>
+</li>
+<li>
+<p><strong>多面体结构</strong>：在摩擦锥线性化后，$\mathcal{F}$ 成为多面体锥：
+$$\mathcal{F}_{poly} = \{\mathbf{f} : \mathbf{A}\mathbf{f} \leq \mathbf{0}, \mathbf{f} \geq \mathbf{0}\}$$
+其中 $\mathbf{A}$ 编码了所有摩擦锥约束。</p>
+</li>
+<li>
+<p><strong>维度爆炸</strong>：随接触点数量增长，可行域维度呈线性增长（$3n$ 维），但约束数量可能呈超线性增长（每个锥 $m$ 个约束）。</p>
+</li>
+<li>
+<p><strong>稀疏结构</strong>：约束矩阵 $\mathbf{A}$ 具有块对角结构，每个块对应一个接触点，这可被高效求解器利用。</p>
+</li>
+</ol>
+<p><strong>扳手空间的可行域</strong>：
+通过抓取矩阵 $\mathbf{G} \in \mathbb{R}^{6 \times 3n}$ 将接触力映射到机器人质心的扳手（力和力矩）：
+$$\mathbf{w} = \mathbf{G}\mathbf{f} = \sum_{i=1}^n \mathbf{G}_i \mathbf{f}_i$$
+扳手可行域：
+$$\mathcal{W} = \mathbf{G}(\mathcal{F}) = \{\mathbf{w} : \exists \mathbf{f} \in \mathcal{F}, \mathbf{w} = \mathbf{G}\mathbf{f}\}$$
+这是 $\mathcal{F}$ 在 $\mathbf{G}$ 下的像，通常是6维空间中的非凸集。</p>
+<p><strong>计算复杂度考虑</strong>：</p>
+<ul>
+<li>精确表示：需要枚举所有接触模式（$2^n$ 种）</li>
+<li>内近似：使用凸包络，保守但计算简单</li>
+<li>外近似：使用约束松弛，可能不可行但提供界限</li>
+</ul>
+<h2 id="42">4.2 互补性问题与接触求解</h2>
+<h3 id="421">4.2.1 接触的互补性条件</h3>
+<p>接触的本质特征——非贯穿、单边性、和摩擦——可用互补性条件精确而优雅地描述。互补性理论源于数学规划，完美捕捉了接触的"非此即彼"特性：要么有间隙无力，要么有力无间隙。</p>
+<p><strong>法向互补性</strong>（Signorini条件，1933）：
+对于每个潜在接触点，法向力 $f_n$ 和法向间隙 $\delta_n$ 满足：
+$$0 \leq f_n \perp \delta_n \geq 0$$
+其中 $\perp$ 表示互补性，即 $f_n \cdot \delta_n = 0$。这个简洁的数学表达包含三个约束：</p>
+<ol>
+<li>$f_n \geq 0$（单边性）</li>
+<li>$\delta_n \geq 0$（非贯穿）</li>
+<li>$f_n \cdot \delta_n = 0$（互补性）</li>
+</ol>
+<p>物理含义的完整解释：</p>
+<ul>
+<li>若 $\delta_n &gt; 0$（分离），则必有 $f_n = 0$（无接触力）</li>
+<li>若 $f_n &gt; 0$（有接触力），则必有 $\delta_n = 0$（无间隙）</li>
+<li>边界情况：$f_n = 0$ 且 $\delta_n = 0$（刚好接触，临界状态）</li>
+</ul>
+<p><strong>切向互补性</strong>（摩擦条件）：
+摩擦的互补性更为复杂，涉及力-速度关系。定义滑动速度 $\mathbf{v}_t$ 和最大静摩擦力 $f_{max} = \mu f_n$：
+$$
+\begin{cases}
+|\mathbf{v}_t| = 0 \Rightarrow |\mathbf{f}_t| \leq f_{max} &amp; \text{（粘滞/静摩擦）} \\
+|\mathbf{v}_t| &gt; 0 \Rightarrow \mathbf{f}_t = -f_{max} \frac{\mathbf{v}_t}{|\mathbf{v}_t|} &amp; \text{（滑动/动摩擦）}
+\end{cases}
+$$
+这可以用最大耗散原理统一表述：
+$$\mathbf{f}_t \in \arg\min_{|\mathbf{f}'_t| \leq \mu f_n} \mathbf{v}_t^T \mathbf{f}'_t$$
+<strong>速度级互补性</strong>：
+在速度级别（常用于仿真），互补性条件变为：
+$$0 \leq f_n \perp v_n + \epsilon \delta_n \geq 0$$
+其中 $\epsilon &gt; 0$ 是稳定化参数（Baumgarte稳定化），防止约束漂移。</p>
+<p><strong>能量一致性</strong>：
+互补性条件确保接触不产生能量：
+$$\mathbf{f}^T \mathbf{v} = f_n v_n + \mathbf{f}_t^T \mathbf{v}_t \leq 0$$
+等号仅在完全非弹性碰撞时成立。</p>
+<h3 id="422-lcp">4.2.2 线性互补性问题（LCP）</h3>
+<p>线性互补性问题（Linear Complementarity Problem）提供了求解接触动力学的数学框架。通过时间离散化和适当的假设，复杂的接触动力学可以转化为标准的LCP形式。</p>
+<p><strong>时间离散化</strong>：
+考虑离散时间步长 $h$，从时刻 $t$ 到 $t+h$。使用半隐式Euler积分：</p>
+<p><strong>动力学方程</strong>（Newton-Euler方程的离散形式）：
+$$\mathbf{M}\mathbf{v}^{+} = \mathbf{M}\mathbf{v}^{-} + h\mathbf{f}_{ext} + \mathbf{J}^T\boldsymbol{\lambda}$$
+其中：</p>
+<ul>
+<li>$\mathbf{M} \in \mathbb{R}^{n \times n}$：广义质量矩阵（包含惯量）</li>
+<li>$\mathbf{v}^{-}, \mathbf{v}^{+} \in \mathbb{R}^n$：时间步开始和结束时的广义速度</li>
+<li>$\mathbf{f}_{ext} \in \mathbb{R}^n$：外力（重力、关节力矩等）</li>
+<li>$\mathbf{J} \in \mathbb{R}^{3m \times n}$：接触雅可比（$m$ 个接触点）</li>
+<li>$\boldsymbol{\lambda} \in \mathbb{R}^{3m}$：接触冲量（$\boldsymbol{\lambda} = h\mathbf{f}_c$）</li>
+</ul>
+<p><strong>接触速度约束</strong>：
+接触点的速度由广义速度通过雅可比映射得到：
+$$\mathbf{v}_c = \mathbf{J}\mathbf{v}^{+}$$
+<strong>LCP推导</strong>：
+将动力学方程解出 $\mathbf{v}^{+}$：
+$$\mathbf{v}^{+} = \mathbf{v}^{-} + h\mathbf{M}^{-1}\mathbf{f}_{ext} + \mathbf{M}^{-1}\mathbf{J}^T\boldsymbol{\lambda}$$
+代入接触速度约束：
+$$\mathbf{v}_c = \mathbf{J}(\mathbf{v}^{-} + h\mathbf{M}^{-1}\mathbf{f}_{ext}) + \mathbf{J}\mathbf{M}^{-1}\mathbf{J}^T\boldsymbol{\lambda}$$
+这给出标准LCP形式：
+$$\mathbf{v}_c = \mathbf{A}\boldsymbol{\lambda} + \mathbf{b}$$
+$$0 \leq \boldsymbol{\lambda} \perp \mathbf{v}_c \geq 0$$
+其中：</p>
+<ul>
+<li>$\mathbf{A} = \mathbf{J}\mathbf{M}^{-1}\mathbf{J}^T \in \mathbb{R}^{3m \times 3m}$：Delassus矩阵（有效质量矩阵）</li>
+<li>$\mathbf{b} = \mathbf{J}(\mathbf{v}^{-} + h\mathbf{M}^{-1}\mathbf{f}_{ext})$：自由速度（无接触时的速度）</li>
+</ul>
+<p><strong>Delassus矩阵的性质</strong>：</p>
+<ol>
+<li><strong>对称性</strong>：若 $\mathbf{M}$ 对称，则 $\mathbf{A}$ 对称</li>
+<li><strong>半正定性</strong>：$\mathbf{A} \succeq 0$（由于 $\mathbf{M} \succ 0$）</li>
+<li><strong>稀疏性</strong>：继承自 $\mathbf{J}$ 的稀疏结构</li>
+<li><strong>物理意义</strong>：$A_{ij}$ 表示接触点 $j$ 的单位冲量对接触点 $i$ 速度的影响</li>
+</ol>
+<p><strong>存在性与唯一性</strong>：</p>
+<ul>
+<li>存在性：对于半正定 $\mathbf{A}$，LCP总有解</li>
+<li>唯一性：若 $\mathbf{A}$ 正定，解唯一；否则可能有多解（如静不定问题）</li>
+</ul>
+<h3 id="423-lcp">4.2.3 LCP求解算法</h3>
+<p>求解LCP是接触仿真的计算瓶颈。不同算法在精度、速度和鲁棒性之间有不同权衡。</p>
+<p><strong>Lemke算法</strong>（主元法）：
+Lemke算法是求解LCP的经典直接法，基于线性规划的单纯形法思想。</p>
+<p>算法特点：</p>
+<ul>
+<li>理论上能找到精确解（若存在）</li>
+<li>时间复杂度 $O(n^3)$，其中 $n$ 是变量数</li>
+<li>对于协正矩阵（copositive）保证收敛</li>
+<li>对于某些病态矩阵可能循环或失败</li>
+</ul>
+<p>实现要点：</p>
+<ol>
+<li>引入人工变量将LCP转化为线性规划</li>
+<li>通过主元操作维护基本可行解</li>
+<li>当人工变量全部离开基时得到解</li>
+</ol>
+<p><strong>投影Gauss-Seidel（PGS）</strong>：
+PGS是接触仿真中最流行的迭代算法，因其简单性和鲁棒性。</p>
+<p>迭代公式（分块形式）：
+$$\lambda_i^{k+1} = \text{proj}_{[0,\infty)}\left(\lambda_i^k - \omega \frac{1}{A_{ii}}\left(\sum_{j<i} A\_{ij}\lambda\_j^{k+1} + \sum\_{j>i} A_{ij}\lambda_j^k + b_i\right)\right)$$
+其中 $\omega \in (0, 2)$ 是超松弛因子。</p>
+<p>收敛性分析：</p>
+<ul>
+<li>对于对称正定 $\mathbf{A}$：总是收敛</li>
+<li>收敛速度：$|\boldsymbol{\lambda}^{k+1} - \boldsymbol{\lambda}^*| \leq \rho^k |\boldsymbol{\lambda}^0 - \boldsymbol{\lambda}^*|$</li>
+<li>谱半径：$\rho &lt; 1$，取决于 $\mathbf{A}$ 的条件数</li>
+<li>最优松弛因子：$\omega_{opt} = \frac{2}{1 + \sqrt{1 - \rho_{GS}^2}}$</li>
+</ul>
+<p>实践优化：</p>
+<ol>
+<li><strong>预条件</strong>：使用对角缩放改善条件数</li>
+<li><strong>热启动</strong>：用上一时间步的解作为初值</li>
+<li><strong>自适应终止</strong>：监控残差 $|\mathbf{A}\boldsymbol{\lambda} + \mathbf{b} - \mathbf{v}_c|$</li>
+</ol>
+<p><strong>加速方法</strong>：</p>
+<ol>
+<li>
+<p><strong>共轭梯度（CG）变体</strong>：
+   - 将LCP重构为二次规划
+   - 使用修改的CG处理约束
+   - 收敛速度 $O(\sqrt{\kappa})$，其中 $\kappa$ 是条件数</p>
+</li>
+<li>
+<p><strong>多重网格方法</strong>：
+   - 构造问题的层次表示
+   - 粗网格修正加速收敛
+   - 对大规模问题特别有效</p>
+</li>
+<li>
+<p><strong>GPU并行化</strong>：
+   - Jacobi迭代天然并行
+   - 彩色Gauss-Seidel保持部分串行特性
+   - 可达100倍加速（对大规模问题）</p>
+</li>
+</ol>
+<p><strong>算法选择指南</strong>：</p>
+<ul>
+<li>小规模（&lt;100接触）：Lemke算法</li>
+<li>中规模（100-1000）：PGS with预条件</li>
+<li>大规模（&gt;1000）：多重网格或GPU方法</li>
+<li>实时要求：定迭代次数的PGS</li>
+</ul>
+<h3 id="424-ncp">4.2.4 非线性互补性问题（NCP）</h3>
+<p>当考虑库仑摩擦时，问题变为NCP。摩擦锥约束是非线性的：</p>
+<p><strong>最大耗散原理</strong>：
+接触力应最小化功率耗散：
+$$\boldsymbol{\lambda} = \arg\min_{\boldsymbol{\lambda}' \in \mathcal{K}} \mathbf{v}_c^T \boldsymbol{\lambda}'$$
+<strong>锥互补性问题（CCP）</strong>：
+$$\mathcal{K} \ni \boldsymbol{\lambda} \perp \mathbf{v}_c \in \mathcal{K}^*$$
+其中 $\mathcal{K}^*$ 是对偶锥。</p>
+<p><strong>求解策略</strong>：</p>
+<ol>
+<li><strong>固定点迭代</strong>：交替更新法向力和切向力</li>
+<li><strong>锥投影方法</strong>：直接投影到摩擦锥</li>
+<li><strong>内点法</strong>：处理锥约束的障碍函数方法</li>
+</ol>
+<h3 id="425">4.2.5 时间积分方案</h3>
+<p><strong>隐式Euler方法</strong>：
+稳定但数值阻尼大：
+$$\mathbf{q}^{t+h} = \mathbf{q}^t + h\mathbf{v}^{t+h}$$
+$$\mathbf{M}\mathbf{v}^{t+h} = \mathbf{M}\mathbf{v}^t + h(\mathbf{f}_{ext} + \mathbf{f}_c^{t+h})$$
+<strong>半隐式方法</strong>：
+平衡稳定性和精度：
+$$\mathbf{v}^{t+h} = \mathbf{v}^t + h\mathbf{M}^{-1}(\mathbf{f}_{ext} + \mathbf{f}_c^{t+h})$$
+$$\mathbf{q}^{t+h} = \mathbf{q}^t + h\mathbf{v}^{t+h}$$
+<strong>变分积分器</strong>：
+保持能量和动量守恒：
+$$\delta \int_0^T L(\mathbf{q}, \dot{\mathbf{q}}) dt = 0$$</p>
+<h2 id="43">4.3 接触稳定性分析</h2>
+<h3 id="431">4.3.1 力封闭与形封闭</h3>
+<p><strong>力封闭（Force Closure）</strong>：
+接触配置能够抵抗任意外力/力矩：
+$$\exists \boldsymbol{\lambda} \in \mathcal{K} : \mathbf{G}\boldsymbol{\lambda} = -\mathbf{w}_{ext}$$
+其中 $\mathbf{G}$ 是抓取矩阵，$\mathbf{w}_{ext}$ 是外部扳手。</p>
+<p>检验条件：
+$$\text{rank}(\mathbf{G}) = 6 \text{ 且 } \mathbf{0} \in \text{int}(\text{ConvexHull}(\mathbf{G}\mathcal{K}))$$
+<strong>形封闭（Form Closure）</strong>：
+更强的条件，纯几何约束阻止所有运动：
+$$\mathbf{G}\boldsymbol{\lambda} = \mathbf{0}, \boldsymbol{\lambda} \in \mathcal{K} \Rightarrow \boldsymbol{\lambda} = \mathbf{0}$$
+对于点接触，至少需要7个接触点才能实现形封闭。</p>
+<h3 id="432">4.3.2 接触刚度建模</h3>
+<p>实际接触并非刚性，存在局部变形。Hertz接触模型：</p>
+<p><strong>法向刚度</strong>：
+$$f_n = k_n \delta_n^{3/2}$$
+其中 $k_n$ 取决于材料属性和接触几何。</p>
+<p><strong>切向刚度</strong>（预滑动）：
+$$\mathbf{f}_t = \mathbf{K}_t \boldsymbol{\delta}_t$$
+刚度矩阵：
+$$\mathbf{K}_c = \begin{bmatrix}
+k_t &amp; 0 &amp; 0 \\
+0 &amp; k_t &amp; 0 \\
+0 &amp; 0 &amp; k_n
+\end{bmatrix}$$
+典型值：$k_n \sim 10^6$ N/m，$k_t \sim 0.5k_n$</p>
+<h3 id="433">4.3.3 接触阻尼</h3>
+<p>Hunt-Crossley模型包含非线性阻尼：
+$$f_n = k_n \delta_n^{3/2}(1 + \frac{3(1-e^2)}{4}\dot{\delta}_n)$$
+其中 $e$ 是恢复系数。</p>
+<p>线性化阻尼模型：
+$$\mathbf{f}_c = -\mathbf{K}_c\boldsymbol{\delta} - \mathbf{D}_c\dot{\boldsymbol{\delta}}$$
+阻尼比：$\zeta = \frac{d}{2\sqrt{km}}$，典型取 $\zeta \in [0.1, 0.3]$。</p>
+<h3 id="434-lyapunov">4.3.4 Lyapunov稳定性分析</h3>
+<p>考虑接触系统的稳定性，定义Lyapunov函数：</p>
+<p><strong>机械能函数</strong>：
+$$V = \frac{1}{2}\mathbf{v}^T\mathbf{M}\mathbf{v} + U(\mathbf{q})$$
+其中 $U(\mathbf{q})$ 是势能（包括重力势和弹性势）。</p>
+<p><strong>耗散不等式</strong>：
+$$\dot{V} \leq -\alpha V - \beta |\mathbf{v}|^2$$
+其中 $\alpha, \beta &gt; 0$ 由摩擦和阻尼决定。</p>
+<p><strong>接触Lyapunov函数</strong>：
+包含接触惩罚项：
+$$V_c = V + \frac{1}{2}\sum_i k_i \delta_i^2$$
+稳定性条件：</p>
+<ol>
+<li>$V_c$ 正定</li>
+<li>$\dot{V}_c \leq 0$（耗散性）</li>
+<li>不变集仅包含平衡点</li>
+</ol>
+<h3 id="435">4.3.5 鲁棒性分析</h3>
+<p><strong>参数不确定性</strong>：
+摩擦系数、接触位置、表面法向的不确定性：
+$$\mu \in [\mu_{min}, \mu_{max}]$$
+$$\mathbf{p}_c = \mathbf{p}_{nom} + \Delta\mathbf{p}, |\Delta\mathbf{p}| \leq \epsilon$$
+<strong>鲁棒力封闭</strong>：
+在所有不确定性下保持力封闭：
+$$\forall \mu \in [\mu_{min}, \mu_{max}] : \mathbf{0} \in \text{int}(\mathcal{W})$$
+<strong>稳定裕度</strong>：
+定义最小抗扰动能力：
+$$\sigma = \min_{|\mathbf{w}|=1} \max_{\boldsymbol{\lambda} \in \mathcal{K}} \mathbf{w}^T\mathbf{G}\boldsymbol{\lambda}$$
+$\sigma &gt; 0$ 表示鲁棒力封闭。</p>
+<h2 id="44">4.4 案例研究：人形机器人脚掌接触建模</h2>
+<h3 id="441">4.4.1 多点接触模型</h3>
+<p>人形机器人脚掌通常建模为矩形，四个角点接触：</p>
+<div class="codehilite"><pre><span></span><code>    脚掌俯视图
+
+    p1 -------- p2
+    |           |
+    |     C     |  C: 压力中心
+
+    |     C     |  C: 压力中心
+    |           |
+
+    p3 -------- p4
+
+    x: 前进方向
+    y: 侧向
+</code></pre></div>
+
+<p>每个接触点 $i$ 的力：$\mathbf{f}_i = [f_{xi}, f_{yi}, f_{zi}]^T$</p>
+<p>总接触扳手：
+$$\mathbf{w} = \sum_{i=1}^4 \begin{bmatrix} \mathbf{f}_i \\ \mathbf{p}_i \times \mathbf{f}_i \end{bmatrix}$$</p>
+<h3 id="442-copzmp">4.4.2 压力中心（CoP）与零力矩点（ZMP）</h3>
+<p><strong>压力中心</strong>：
+所有接触力的等效作用点：
+$$\mathbf{p}_{CoP} = \frac{\sum_i f_{zi} \mathbf{p}_i}{\sum_i f_{zi}}$$
+CoP必须在支撑多边形内：
+$$\mathbf{p}_{CoP} \in \text{ConvexHull}(\{\mathbf{p}_1, \mathbf{p}_2, \mathbf{p}_3, \mathbf{p}_4\})$$
+<strong>零力矩点</strong>：
+地面反力的等效作用点，水平力矩为零：
+$$\mathbf{p}_{ZMP} = \frac{\mathbf{n} \times (\mathbf{M}_O + \mathbf{p}_O \times \mathbf{F})}{\mathbf{n} \cdot \mathbf{F}}$$
+其中 $\mathbf{n}$ 是地面法向量。</p>
+<p>稳定性条件：$\mathbf{p}_{ZMP} \in$ 支撑多边形</p>
+<h3 id="443">4.4.3 接触力分配</h3>
+<p>给定期望的总扳手 $\mathbf{w}_{des}$，求解各接触点的力：</p>
+<p><strong>优化问题</strong>：
+$$
+\begin{align}
+\min_{\mathbf{f}_1, ..., \mathbf{f}_4} &amp; \quad \sum_{i=1}^4 |\mathbf{f}_i|^2 \\
+\text{s.t.} &amp; \quad \sum_{i=1}^4 \mathbf{G}_i \mathbf{f}_i = \mathbf{w}_{des} \\
+&amp; \quad \mathbf{f}_i \in \mathcal{K}_i, \quad i = 1, ..., 4
+\end{align}
+$$
+其中 $\mathbf{G}_i$ 是第 $i$ 个接触点的抓取矩阵。</p>
+<p><strong>解析解</strong>（无摩擦情况）：
+使用伪逆：
+$$\mathbf{f} = \mathbf{G}^+ \mathbf{w}_{des} + (\mathbf{I} - \mathbf{G}^+\mathbf{G})\mathbf{f}_0$$
+其中 $\mathbf{f}_0$ 是内力（不产生净扳手）。</p>
+<h3 id="444">4.4.4 接触切换策略</h3>
+<p>行走时的接触模式切换：</p>
+<p><strong>双支撑相</strong>：</p>
+<ul>
+<li>两脚都接触地面</li>
+<li>8个接触点（每脚4个）</li>
+<li>冗余约束，需要力分配</li>
+</ul>
+<p><strong>单支撑相</strong>：</p>
+<ul>
+<li>仅一脚接触</li>
+<li>4个接触点</li>
+<li>刚好约束（6自由度vs 12维接触力）</li>
+</ul>
+<p><strong>切换条件</strong>：</p>
+<ol>
+<li>
+<p><strong>起脚条件</strong>：摆动脚法向力降至阈值
+$$\sum_{i \in swing} f_{zi} &lt; \epsilon_{\text{lift}}$$</p>
+</li>
+<li>
+<p><strong>落脚条件</strong>：摆动脚检测到接触
+$$\delta_n &lt; \epsilon_{\text{touch}} \text{ 且 } \dot{\delta}_n &lt; 0$$
+<strong>平滑过渡</strong>：
+使用时变权重：
+$$\mathbf{f} = \alpha(t)\mathbf{f}_{\text{double}} + (1-\alpha(t))\mathbf{f}_{\text{single}}$$
+其中 $\alpha(t)$ 是平滑过渡函数。</p>
+</li>
+</ol>
+<h3 id="445">4.4.5 实时计算考虑</h3>
+<p><strong>简化模型</strong>：</p>
+<ul>
+<li>将每脚简化为单点（脚踝处）</li>
+<li>使用线性化摩擦锥（4或8面体）</li>
+<li>忽略脚内力矩</li>
+</ul>
+<p><strong>快速求解器</strong>：</p>
+<ul>
+<li>利用问题结构的专用QP求解器</li>
+<li>预计算的查找表</li>
+<li>解析近似解</li>
+</ul>
+<p><strong>传感器融合</strong>：</p>
+<ul>
+<li>力传感器：直接测量接触力</li>
+<li>IMU：估计基座方向</li>
+<li>编码器：运动学约束</li>
+</ul>
+<p>典型控制频率：1kHz（全身控制），100Hz（规划层）</p>
+<h2 id="_1">本章小结</h2>
+<p>本章系统地介绍了接触力学的核心概念和计算方法：</p>
+<p><strong>关键概念</strong>：</p>
+<ol>
+<li><strong>库仑摩擦锥</strong>：$|\mathbf{f}_t| \leq \mu f_n$ 定义了接触力的可行域</li>
+<li><strong>互补性条件</strong>：$0 \leq f_n \perp \delta_n \geq 0$ 精确描述了接触的开关特性</li>
+<li><strong>LCP/NCP</strong>：将接触动力学转化为数学规划问题</li>
+<li><strong>力封闭</strong>：评估接触配置的稳定性</li>
+<li><strong>ZMP/CoP</strong>：人形机器人平衡控制的关键指标</li>
+</ol>
+<p><strong>核心公式</strong>：</p>
+<ul>
+<li>Delassus矩阵：$\mathbf{A} = \mathbf{J}\mathbf{M}^{-1}\mathbf{J}^T$</li>
+<li>LCP标准形式：$\mathbf{v}_c = \mathbf{A}\boldsymbol{\lambda} + \mathbf{b}$，$0 \leq \boldsymbol{\lambda} \perp \mathbf{v}_c \geq 0$</li>
+<li>摩擦锥线性化：$\mathbf{f} = \sum_{i=1}^m \lambda_i \mathbf{d}_i$，$\lambda_i \geq 0$</li>
+<li>压力中心：$\mathbf{p}_{CoP} = \frac{\sum_i f_{zi} \mathbf{p}_i}{\sum_i f_{zi}}$</li>
+</ul>
+<p><strong>计算方法</strong>：</p>
+<ul>
+<li>Lemke算法：精确但计算量大</li>
+<li>PGS迭代：简单高效，适合实时控制</li>
+<li>锥投影：处理摩擦约束</li>
+</ul>
+<p>接触力学是机器人控制的基石，本章的理论将在后续的接触规划、MPC和全身控制中反复应用。</p>
+<h2 id="_2">练习题</h2>
+<h3 id="_3">基础题</h3>
+<p><strong>习题4.1</strong> 考虑一个质量为 $m = 10$ kg的箱子放在水平面上，静摩擦系数 $\mu_s = 0.5$。如果施加水平力 $F = 40$ N，箱子是否会滑动？计算接触力。</p>
+<p><em>提示：比较施加力与最大静摩擦力。</em></p>
+<details>
+<summary>答案</summary>
+<p>最大静摩擦力：$f_{max} = \mu_s \cdot mg = 0.5 \times 10 \times 9.8 = 49$ N</p>
+<p>由于 $F = 40$ N $&lt; f_{max} = 49$ N，箱子不会滑动。</p>
+<p>接触力：</p>
+<ul>
+<li>法向力：$f_n = mg = 98$ N</li>
+<li>切向力：$f_t = F = 40$ N（静摩擦力平衡外力）</li>
+</ul>
+</details>
+<p><strong>习题4.2</strong> 给定4个接触点的摩擦锥，摩擦系数 $\mu = 0.7$。使用4面体近似，写出每个基向量 $\mathbf{d}_i$。</p>
+<p><em>提示：考虑东南西北四个方向。</em></p>
+<details>
+<summary>答案</summary>
+<p>归一化因子：$k = 1/\sqrt{1 + \mu^2} = 1/\sqrt{1.49} \approx 0.819$</p>
+<p>四个基向量：</p>
+<ul>
+<li>$\mathbf{d}_1 = k[0.7, 0, 1]^T$ （+x方向）</li>
+<li>$\mathbf{d}_2 = k[0, 0.7, 1]^T$ （+y方向）</li>
+<li>$\mathbf{d}_3 = k[-0.7, 0, 1]^T$ （-x方向）</li>
+<li>$\mathbf{d}_4 = k[0, -0.7, 1]^T$ （-y方向）</li>
+</ul>
+</details>
+<p><strong>习题4.3</strong> 一个机器人手指与物体接触，接触点位于 $\mathbf{p} = [1, 0, 0]^T$ m，接触力 $\mathbf{f} = [0, 0, 10]^T$ N。计算该接触力产生的扳手。</p>
+<p><em>提示：扳手包含力和力矩。</em></p>
+<details>
+<summary>答案</summary>
+<p>扳手 $\mathbf{w} = \begin{bmatrix} \mathbf{f} \\ \mathbf{p} \times \mathbf{f} \end{bmatrix}$</p>
+<p>力矩：$\mathbf{m} = \mathbf{p} \times \mathbf{f} = [1, 0, 0]^T \times [0, 0, 10]^T = [0, -10, 0]^T$ N·m</p>
+<p>扳手：$\mathbf{w} = [0, 0, 10, 0, -10, 0]^T$</p>
+</details>
+<h3 id="_4">挑战题</h3>
+<p><strong>习题4.4</strong> 证明对于平面中的刚体，3个不共线的点接触（无摩擦）可以实现力封闭。需要多少个点才能实现形封闭？</p>
+<p><em>提示：考虑平面刚体的自由度和约束数量。</em></p>
+<details>
+<summary>答案</summary>
+<p>平面刚体有3个自由度（x, y, θ）。</p>
+<p><strong>力封闭</strong>：
+3个不共线点提供3个独立的法向力，其列空间张成整个 $\mathbb{R}^3$（力和力矩空间）。因此可以平衡任意外部扳手，实现力封闭。</p>
+<p><strong>形封闭</strong>：
+形封闭要求纯几何约束完全限制运动。对于无摩擦点接触，每个接触提供1个约束（法向）。需要至少4个点接触才能实现形封闭（过约束系统）。</p>
+<p>证明：3个点最多限制2个平动自由度和1个转动自由度，但存在瞬时运动中心使得物体可以绕该点转动而不违反约束。第4个点可以消除这种可能性。</p>
+</details>
+<p><strong>习题4.5</strong> 推导PGS算法的收敛条件。证明当Delassus矩阵 $\mathbf{A}$ 是对称正定时，算法必然收敛。</p>
+<p><em>提示：将PGS视为不动点迭代，分析谱半径。</em></p>
+<details>
+<summary>答案</summary>
+<p>PGS迭代：$\boldsymbol{\lambda}^{k+1} = \text{proj}_{\mathbb{R}^+}(\boldsymbol{\lambda}^k - \omega \mathbf{D}^{-1}(\mathbf{A}\boldsymbol{\lambda}^k + \mathbf{b}))$</p>
+<p>其中 $\mathbf{D} = \text{diag}(\mathbf{A})$。</p>
+<p>将其写为不动点迭代：$\boldsymbol{\lambda}^{k+1} = T(\boldsymbol{\lambda}^k)$</p>
+<p>对于对称正定 $\mathbf{A}$：</p>
+<ol>
+<li>分解 $\mathbf{A} = \mathbf{L} + \mathbf{D} + \mathbf{L}^T$</li>
+<li>迭代矩阵：$\mathbf{G} = (\mathbf{D} + \omega \mathbf{L})^{-1}((1-\omega)\mathbf{D} - \omega\mathbf{L}^T)$</li>
+<li>谱半径：$\rho(\mathbf{G}) &lt; 1$ 当 $\omega \in (0, 2)$</li>
+</ol>
+<p>因此算法收敛。最优松弛因子 $\omega_{opt} \approx 1.2-1.5$。</p>
+</details>
+<p><strong>习题4.6</strong> 设计一个算法，给定人形机器人质心位置和期望的地面反力，计算每个脚掌四个角点的接触力分配。考虑摩擦锥约束和ZMP稳定性约束。</p>
+<p><em>提示：构造二次规划问题。</em></p>
+<details>
+<summary>答案</summary>
+<p><strong>决策变量</strong>：8个接触力 $\mathbf{f}_i \in \mathbb{R}^3$，$i = 1, ..., 8$</p>
+<p><strong>目标函数</strong>（最小化接触力）：
+$$\min \sum_{i=1}^8 |\mathbf{f}_i|^2$$
+<strong>约束</strong>：</p>
+<ol>
+<li>力平衡：$\sum_{i=1}^8 \mathbf{f}_i = \mathbf{F}_{des}$</li>
+<li>力矩平衡：$\sum_{i=1}^8 \mathbf{p}_i \times \mathbf{f}_i = \mathbf{M}_{des}$</li>
+<li>摩擦锥：$\sqrt{f_{xi}^2 + f_{yi}^2} \leq \mu f_{zi}$，$f_{zi} \geq 0$</li>
+<li>ZMP约束：$\mathbf{p}_{ZMP} \in$ 支撑多边形</li>
+</ol>
+<p>线性化摩擦锥后成为QP问题，可用商业求解器（如qpOASES）实时求解。</p>
+</details>
+<p><strong>习题4.7</strong>（开放题）讨论软接触模型（如Hertz模型）与刚性接触模型在机器人控制中的优缺点。什么情况下必须使用软接触模型？</p>
+<p><em>提示：考虑计算效率、物理真实性、数值稳定性。</em></p>
+<details>
+<summary>答案</summary>
+<p><strong>刚性接触模型</strong>：</p>
+<ul>
+<li>优点：计算高效，适合实时控制；数学框架成熟（LCP/NCP）</li>
+<li>缺点：可能导致数值不稳定；忽略接触变形；碰撞时能量不守恒</li>
+</ul>
+<p><strong>软接触模型</strong>：</p>
+<ul>
+<li>优点：物理真实；数值稳定；自然处理碰撞</li>
+<li>缺点：引入高频动态；需要小时间步长；计算量大</li>
+</ul>
+<p><strong>必须使用软接触的情况</strong>：</p>
+<ol>
+<li>精密操作（如装配）</li>
+<li>软体机器人</li>
+<li>人机交互（安全性）</li>
+<li>振动分析</li>
+<li>碰撞仿真</li>
+</ol>
+<p>实践中常采用混合策略：规划层用刚性模型，控制层用软接触模型。</p>
+</details>
+<h2 id="_5">常见陷阱与错误</h2>
+<h3 id="1">1. 摩擦锥线性化误差</h3>
+<p><strong>陷阱</strong>：过度简化的摩擦锥（如4面体）可能导致不可行解。</p>
+<p><strong>示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 错误：4面体可能过于保守</span>
+<span class="n">friction_cone_4</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">μ</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="n">μ</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="n">μ</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">μ</span><span class="p">]]</span>
+
+<span class="c1"># 正确：使用8面体或更多</span>
+<span class="n">friction_cone_8</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+    <span class="n">angle</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="n">π</span><span class="o">*</span><span class="n">i</span><span class="o">/</span><span class="mi">8</span>
+    <span class="n">friction_cone_8</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">μ</span><span class="o">*</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">μ</span><span class="o">*</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="mi">1</span><span class="p">])</span>
+</code></pre></div>
+
+<p><strong>解决</strong>：根据精度需求选择合适的离散化程度。</p>
+<h3 id="2">2. 互补性条件的数值容差</h3>
+<p><strong>陷阱</strong>：严格的互补性 $f_n \cdot \delta_n = 0$ 在数值上难以满足。</p>
+<p><strong>正确做法</strong>：
+$$f_n \cdot \delta_n \leq \epsilon_{comp}$$</p>
+<p>其中 $\epsilon_{comp} \sim 10^{-6}$ 是容差。</p>
+<h3 id="3-lcp">3. LCP求解器不收敛</h3>
+<p><strong>常见原因</strong>：</p>
+<ul>
+<li>Delassus矩阵病态</li>
+<li>初始猜测太差</li>
+<li>时间步长太大</li>
+</ul>
+<p><strong>调试技巧</strong>：</p>
+<ol>
+<li>检查矩阵条件数</li>
+<li>使用上一时刻解作为初始值</li>
+<li>减小时间步长</li>
+<li>添加正则化项：$\mathbf{A}_{reg} = \mathbf{A} + \epsilon \mathbf{I}$</li>
+</ol>
+<h3 id="4_1">4. 接触检测遗漏</h3>
+<p><strong>陷阱</strong>：仅在离散时刻检测接触可能遗漏快速碰撞。</p>
+<p><strong>解决</strong>：连续碰撞检测（CCD）或自适应时间步长。</p>
+<h3 id="5">5. 接触力分配的冗余性</h3>
+<p><strong>问题</strong>：多接触时存在无穷多解。</p>
+<p><strong>错误做法</strong>：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 可能产生巨大内力</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">pinv</span><span class="p">(</span><span class="n">G</span><span class="p">)</span> <span class="o">@</span> <span class="n">w_des</span>  <span class="c1"># 伪逆解</span>
+</code></pre></div>
+
+<p><strong>正确做法</strong>：
+添加正则化或物理意义的目标函数（如最小化接触力）。</p>
+<h3 id="6">6. 忽略接触切换的瞬态</h3>
+<p><strong>陷阱</strong>：接触模式突变导致控制不连续。</p>
+<p><strong>解决</strong>：</p>
+<ul>
+<li>使用平滑过渡函数</li>
+<li>预测接触切换</li>
+<li>鲁棒控制设计</li>
+</ul>
+<h3 id="7">7. 实时性与精度的权衡</h3>
+<p><strong>误区</strong>：追求高精度物理仿真而牺牲实时性。</p>
+<p><strong>实践经验</strong>：</p>
+<ul>
+<li>1kHz控制：简化模型 + 快速近似解</li>
+<li>100Hz规划：完整模型 + 精确解</li>
+<li>离线优化：高保真模型</li>
+</ul>
+<p>记住：在机器人控制中，一个及时的近似解往往胜过延迟的精确解。</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter3.html" class="nav-link prev">← 第3章：机器人运动学与动力学</a><a href="chapter5.html" class="nav-link next">第5章：接触规划基础 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

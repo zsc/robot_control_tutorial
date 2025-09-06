@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>机器人传统控制教程：从接触规划到智能控制</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">机器人传统控制教程：从接触规划到智能控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：机器人控制导论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：机器人运动学与动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：接触力学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：接触规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：多接触规划</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：运动规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：轨迹优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：模型预测控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：机器人非线性MPC</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：全身控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：任务空间控制与优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：实时实现挑战</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：虚实迁移</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：基础模型在机器人控制中的应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：未来方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">机器人传统控制教程：从接触规划到智能控制</h1>
+<h2 id="_2">关于本教程</h2>
+<p>本教程深入探讨机器人控制的核心理论与实践，从基础的接触力学到前沿的基础模型应用。我们将系统性地构建从底层物理约束到高层智能决策的完整控制体系，帮助读者掌握现代机器人控制的精髓。</p>
+<p>本教程特别聚焦于四个核心领域：</p>
+<ul>
+<li><strong>接触规划</strong>：如何处理机器人与环境的物理交互</li>
+<li><strong>运动规划</strong>：如何生成可行且优化的运动轨迹</li>
+<li><strong>模型预测控制（MPC）</strong>：如何实现实时最优控制</li>
+<li><strong>全身控制（WBC）</strong>：如何协调复杂机器人系统的整体运动</li>
+</ul>
+<h2 id="_3">目标读者</h2>
+<p>本教程面向具有扎实数学基础的资深工程师和AI科学家，假定读者已掌握线性代数、动力学和优化理论的基本概念。</p>
+<h2 id="_4">教程结构</h2>
+<h3 id="1-3">第一部分：理论基础（第1-3章）</h3>
+<h4 id="1"><a href="chapter1.html">第1章：机器人控制导论</a></h4>
+<ul>
+<li>机器人控制的演进历程</li>
+<li>从经典控制到智能控制的范式转变</li>
+<li>本教程的学习路线图</li>
+<li>案例研究：波士顿动力Atlas的控制架构演进</li>
+</ul>
+<h4 id="2"><a href="chapter2.html">第2章：数学基础</a></h4>
+<ul>
+<li>李群与李代数在机器人学中的应用</li>
+<li>凸优化与非凸优化</li>
+<li>变分原理与最优控制</li>
+<li>案例研究：SE(3)上的轨迹优化</li>
+</ul>
+<h4 id="3"><a href="chapter3.html">第3章：机器人运动学与动力学</a></h4>
+<ul>
+<li>浮动基座动力学</li>
+<li>约束动力学与接触建模</li>
+<li>递归动力学算法</li>
+<li>案例研究：四足机器人ANYmal的动力学建模</li>
+</ul>
+<h3 id="4-6">第二部分：接触规划（第4-6章）</h3>
+<h4 id="4"><a href="chapter4.html">第4章：接触力学基础</a></h4>
+<ul>
+<li>库仑摩擦锥与接触约束</li>
+<li>互补性问题与接触求解</li>
+<li>接触稳定性分析</li>
+<li>案例研究：人形机器人脚掌接触建模</li>
+</ul>
+<h4 id="5"><a href="chapter5.html">第5章：接触规划基础</a></h4>
+<ul>
+<li>接触序列规划</li>
+<li>可行性与稳定性约束</li>
+<li>混合整数规划方法</li>
+<li>案例研究：攀岩机器人的接触点选择</li>
+</ul>
+<h4 id="6"><a href="chapter6.html">第6章：多接触规划</a></h4>
+<ul>
+<li>多接触运动生成</li>
+<li>接触切换与模式调度</li>
+<li>鲁棒性与不确定性处理</li>
+<li>案例研究：NASA Valkyrie的多接触操作</li>
+</ul>
+<h3 id="7-8">第三部分：运动规划（第7-8章）</h3>
+<h4 id="7"><a href="chapter7.html">第7章：运动规划基础</a></h4>
+<ul>
+<li>配置空间与工作空间</li>
+<li>采样基规划算法（RRT、PRM）</li>
+<li>优化基规划方法</li>
+<li>案例研究：机械臂在杂乱环境中的规划</li>
+</ul>
+<h4 id="8"><a href="chapter8.html">第8章：轨迹优化</a></h4>
+<ul>
+<li>直接配点法与直接射击法</li>
+<li>微分动态规划（DDP）</li>
+<li>时间最优轨迹生成</li>
+<li>案例研究：无人机穿越动态障碍</li>
+</ul>
+<h3 id="9-10">第四部分：模型预测控制（第9-10章）</h3>
+<h4 id="9"><a href="chapter9.html">第9章：模型预测控制基础</a></h4>
+<ul>
+<li>MPC问题表述与求解</li>
+<li>线性MPC与QP求解器</li>
+<li>稳定性与递归可行性</li>
+<li>案例研究：自动驾驶车辆的MPC实现</li>
+</ul>
+<h4 id="10mpc"><a href="chapter10.html">第10章：机器人非线性MPC</a></h4>
+<ul>
+<li>非线性MPC算法</li>
+<li>实时迭代方案</li>
+<li>接触隐式MPC</li>
+<li>案例研究：Spot四足机器人的运动控制</li>
+</ul>
+<h3 id="11-12">第五部分：全身控制（第11-12章）</h3>
+<h4 id="11"><a href="chapter11.html">第11章：全身控制基础</a></h4>
+<ul>
+<li>任务空间控制理论</li>
+<li>运动与力控制的统一框架</li>
+<li>优先级任务管理</li>
+<li>案例研究：HRP-2人形机器人的平衡控制</li>
+</ul>
+<h4 id="12"><a href="chapter12.html">第12章：任务空间控制与优化</a></h4>
+<ul>
+<li>操作空间控制</li>
+<li>二次规划基WBC</li>
+<li>接触一致性与动力学可行性</li>
+<li>案例研究：双臂协作机器人Baxter</li>
+</ul>
+<h3 id="13-16">第六部分：实现挑战与前沿（第13-16章）</h3>
+<h4 id="13"><a href="chapter13.html">第13章：实时实现挑战</a></h4>
+<ul>
+<li>计算复杂度与算法加速</li>
+<li>嵌入式系统优化</li>
+<li>并行化与硬件加速</li>
+<li>案例研究：1kHz全身控制器实现</li>
+</ul>
+<h4 id="14"><a href="chapter14.html">第14章：虚实迁移</a></h4>
+<ul>
+<li>仿真与现实的差距</li>
+<li>域随机化与域适应</li>
+<li>系统辨识与自适应控制</li>
+<li>案例研究：强化学习策略的sim-to-real转移</li>
+</ul>
+<h4 id="15"><a href="chapter15.html">第15章：基础模型在机器人控制中的应用</a></h4>
+<ul>
+<li>视觉-语言-动作模型</li>
+<li>扩散模型用于轨迹生成</li>
+<li>大规模预训练与微调策略</li>
+<li>案例研究：RT-2与机器人具身智能</li>
+</ul>
+<h4 id="16"><a href="chapter16.html">第16章：未来方向与开放问题</a></h4>
+<ul>
+<li>多接触规划的实时性突破</li>
+<li>学习与控制的深度融合</li>
+<li>基础模型的落地挑战</li>
+<li>通用机器人控制的愿景</li>
+</ul>
+<h2 id="_5">学习建议</h2>
+<ol>
+<li><strong>循序渐进</strong>：建议按章节顺序学习，每章的概念都建立在前面章节的基础上</li>
+<li><strong>理论与实践结合</strong>：每章的案例研究展示了理论在实际系统中的应用</li>
+<li><strong>深入思考</strong>：挑战题目设计用于激发对本质问题的思考</li>
+<li><strong>关注前沿</strong>：最后几章讨论了领域内最新的研究方向</li>
+</ol>
+<h2 id="_6">符号约定</h2>
+<ul>
+<li>$\mathbf{x}$：状态向量</li>
+<li>$\mathbf{u}$：控制输入</li>
+<li>$\mathbf{q}$：关节配置</li>
+<li>$\mathbf{f}$：接触力</li>
+<li>$\mathbf{J}$：雅可比矩阵</li>
+<li>$\mathbf{M}$：质量矩阵</li>
+<li>$\mathcal{C}$：配置空间</li>
+<li>$\mathcal{F}$：可行域</li>
+</ul>
+<p>祝您学习愉快！</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第1章：机器人控制导论 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

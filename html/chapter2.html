@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第2章：数学基础</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">机器人传统控制教程：从接触规划到智能控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：机器人控制导论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：数学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：机器人运动学与动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：接触力学基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：接触规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：多接触规划</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：运动规划基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：轨迹优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：模型预测控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：机器人非线性MPC</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：全身控制基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：任务空间控制与优化</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：实时实现挑战</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：虚实迁移</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：基础模型在机器人控制中的应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：未来方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="2">第2章：数学基础</h1>
+<h2 id="_1">章节概要</h2>
+<p>本章介绍机器人控制中的核心数学工具。我们将深入探讨李群与李代数如何优雅地描述刚体运动，理解凸优化与非凸优化在轨迹规划中的应用，以及变分原理如何为最优控制提供理论基础。通过SE(3)上的轨迹优化案例，您将看到这些数学工具如何在实际问题中发挥作用。</p>
+<p><strong>学习目标</strong>：</p>
+<ul>
+<li>掌握李群SE(3)、SO(3)及其李代数在机器人学中的应用</li>
+<li>理解凸优化与非凸优化的本质区别及求解策略</li>
+<li>掌握变分原理与庞特里亚金极大值原理</li>
+<li>能够构建并求解SE(3)上的轨迹优化问题</li>
+</ul>
+<hr />
+<h2 id="21">2.1 李群与李代数在机器人学中的应用</h2>
+<h3 id="211">2.1.1 为什么需要李群</h3>
+<p>在机器人学中，刚体的位姿（位置和姿态）是最基本的状态描述。传统的欧拉角表示存在奇异性问题（万向节锁），而四元数虽然避免了奇异性，但需要额外的归一化约束。李群理论提供了一个统一、优雅的框架来处理刚体运动，其优势包括：</p>
+<ol>
+<li><strong>无奇异性</strong>：李群表示在整个状态空间内都是良定的，不存在欧拉角的万向节锁问题</li>
+<li><strong>紧凑性</strong>：旋转矩阵自然满足正交性约束，无需额外的归一化步骤</li>
+<li><strong>几何直观</strong>：李群保持了运动的几何结构，物理意义明确</li>
+<li><strong>计算高效</strong>：指数映射和对数映射提供了高效的插值和优化工具</li>
+<li><strong>理论完备</strong>：李群的微分结构（李代数）为速度、加速度和控制提供了自然框架</li>
+</ol>
+<p><strong>历史背景</strong>：李群理论由挪威数学家Sophus Lie在19世纪末创立，最初用于研究微分方程的对称性。20世纪中叶，随着机器人学的发展，研究者发现李群是描述刚体运动的完美工具。Murray、Li和Sastry的专著《A Mathematical Introduction to Robotic Manipulation》(1994)系统地将李群理论引入机器人学，成为该领域的经典。</p>
+<h3 id="212-so3">2.1.2 特殊正交群 SO(3)</h3>
+<p>特殊正交群SO(3)描述了三维空间中的旋转，是一个3维紧致李群：</p>
+<p>$$SO(3) = \{R \in \mathbb{R}^{3\times3} | R^TR = I, \det(R) = 1\}$$
+<strong>几何解释</strong>：SO(3)是9维欧氏空间$\mathbb{R}^{3\times3}$中的一个3维流形。正交性约束$R^TR = I$提供6个独立约束（对称矩阵），行列式约束提供1个约束，但由于正交性已经保证$\det(R) = \pm 1$，所以实际维度为$9 - 6 = 3$。</p>
+<p><strong>拓扑性质</strong>：SO(3)拓扑上同构于三维实射影空间$\mathbb{RP}^3$，它是通过将三维球面$S^3$的对径点等同得到的。这意味着SO(3)是连通但非单连通的（基本群$\pi_1(SO(3)) = \mathbb{Z}_2$）。</p>
+<p>SO(3)的李代数so(3)是反对称矩阵的集合：
+$$\mathfrak{so}(3) = \{[\omega]_\times \in \mathbb{R}^{3\times3} | [\omega]_\times = -[\omega]_\times^T\}$$
+其中$[\omega]_\times$是向量$\omega \in \mathbb{R}^3$的反对称矩阵（也称为帽子算子）：
+$$[\omega]_\times = \begin{bmatrix} 0 &amp; -\omega_z &amp; \omega_y \\ \omega_z &amp; 0 &amp; -\omega_x \\ -\omega_y &amp; \omega_x &amp; 0 \end{bmatrix}$$
+<strong>关键性质</strong>：</p>
+<ul>
+<li>叉积表示：$[\omega]_\times v = \omega \times v$，对任意$v \in \mathbb{R}^3$</li>
+<li>李括号：$[[\omega_1]_\times, [\omega_2]_\times] = [[\omega_1]_\times, [\omega_2]_\times]_\times = [\omega_1 \times \omega_2]_\times$</li>
+<li>内积保持：$\langle[\omega]_\times v, w\rangle = \langle v, [\omega]_\times^T w\rangle = -\langle v, [\omega]_\times w\rangle$</li>
+</ul>
+<p>指数映射将李代数元素映射到李群（将角速度映射为旋转）：
+$$\exp([\omega]_\times) = I + \frac{\sin\theta}{\theta}[\omega]_\times + \frac{1-\cos\theta}{\theta^2}[\omega]_\times^2$$
+其中$\theta = ||\omega||$，这就是著名的<strong>Rodrigues公式</strong>（也称为轴角表示）。</p>
+<p><strong>推导要点</strong>：利用$[\omega]_\times^3 = -\theta^2[\omega]_\times$和泰勒展开：
+$$\exp([\omega]_\times) = \sum_{k=0}^{\infty} \frac{1}{k!}[\omega]_\times^k$$
+<strong>特殊情况</strong>：</p>
+<ul>
+<li>当$\theta \to 0$时：$\exp([\omega]_\times) \approx I + [\omega]_\times$（小角度近似）</li>
+<li>当$\theta = \pi$时：需要特殊处理以避免数值不稳定</li>
+</ul>
+<h3 id="213-se3">2.1.3 特殊欧几里得群 SE(3)</h3>
+<p>SE(3)描述了刚体的完整变换（旋转+平移），是6维李群：
+$$SE(3) = \left\{T = \begin{bmatrix} R &amp; p \\ 0 &amp; 1 \end{bmatrix} \bigg| R \in SO(3), p \in \mathbb{R}^3 \right\}$$
+<strong>群运算</strong>：</p>
+<ul>
+<li>乘法（复合变换）：$T_1 T_2 = \begin{bmatrix} R_1R_2 &amp; R_1p_2 + p_1 \\ 0 &amp; 1 \end{bmatrix}$</li>
+<li>逆元（逆变换）：$T^{-1} = \begin{bmatrix} R^T &amp; -R^Tp \\ 0 &amp; 1 \end{bmatrix}$</li>
+<li>单位元：$I_4 = \begin{bmatrix} I_3 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$</li>
+</ul>
+<p><strong>物理意义</strong>：变换矩阵$T$将点从物体坐标系映射到世界坐标系：
+$$p_{world} = Rp_{body} + p$$
+SE(3)的李代数se(3)为：
+$$\mathfrak{se}(3) = \left\{\xi^\wedge = \begin{bmatrix} [\omega]_\times &amp; v \\ 0 &amp; 0 \end{bmatrix} \bigg| \omega, v \in \mathbb{R}^3 \right\}$$
+其中$\xi = [v^T, \omega^T]^T \in \mathbb{R}^6$称为<strong>扭转(twist)</strong>，表示刚体的瞬时运动：</p>
+<ul>
+<li>$v \in \mathbb{R}^3$：线速度分量</li>
+<li>$\omega \in \mathbb{R}^3$：角速度分量</li>
+</ul>
+<p><strong>指数映射</strong>（从速度到位移）：
+$$\exp(\xi^\wedge) = \begin{bmatrix} \exp([\omega]_\times) &amp; J(\omega)v \\ 0 &amp; 1 \end{bmatrix}$$
+其中$J(\omega)$是左雅可比矩阵：
+$$J(\omega) = I + \frac{1-\cos\theta}{\theta^2}[\omega]_\times + \frac{\theta - \sin\theta}{\theta^3}[\omega]_\times^2$$
+<strong>特殊情况</strong>：</p>
+<ul>
+<li>纯平移（$\omega = 0$）：$\exp(\xi^\wedge) = \begin{bmatrix} I &amp; v \\ 0 &amp; 1 \end{bmatrix}$</li>
+<li>纯旋转（$v = 0$）：退化为SO(3)的指数映射</li>
+<li>螺旋运动：一般情况，绕螺旋轴的组合运动</li>
+</ul>
+<h3 id="214">2.1.4 伴随表示与雅可比</h3>
+<p>伴随表示(Adjoint representation)描述了李群元素对李代数元素的线性作用，是坐标变换的核心工具：
+$$\text{Ad}_T = \begin{bmatrix} R &amp; [p]_\times R \\ 0 &amp; R \end{bmatrix} \in \mathbb{R}^{6\times6}$$
+<strong>几何意义</strong>：伴随变换描述了扭转在不同参考系间的变换关系。对于变换$T \in SE(3)$和扭转$\xi \in se(3)$：
+$$T \exp(\xi^\wedge) T^{-1} = \exp((\text{Ad}_T \xi)^\wedge)$$
+这在计算空间速度和体速度之间的转换时至关重要：
+$$\xi^s = \text{Ad}_T \xi^b$$
+其中：</p>
+<ul>
+<li>$\xi^s$：空间速度（相对于固定的空间坐标系）</li>
+<li>$\xi^b$：体速度（相对于运动的物体坐标系）</li>
+</ul>
+<p><strong>伴随表示的性质</strong>：</p>
+<ol>
+<li><strong>群同态</strong>：$\text{Ad}_{T_1 T_2} = \text{Ad}_{T_1} \text{Ad}_{T_2}$</li>
+<li><strong>逆映射</strong>：$\text{Ad}_{T^{-1}} = \text{Ad}_T^{-1}$</li>
+<li><strong>单位元</strong>：$\text{Ad}_I = I_6$</li>
+<li><strong>行列式</strong>：$\det(\text{Ad}_T) = 1$（保体积变换）</li>
+</ol>
+<p><strong>小伴随表示</strong>(adjoint of Lie algebra)：
+$$\text{ad}_\xi = \begin{bmatrix} [\omega]_\times &amp; [v]_\times \\ 0 &amp; [\omega]_\times \end{bmatrix}$$
+满足李括号关系：$[\xi_1, \xi_2] = \text{ad}_{\xi_1} \xi_2$</p>
+<p><strong>微分关系</strong>：
+$$\frac{d}{dt}\text{Ad}_T = \text{Ad}_T \text{ad}_{\xi^b} = \text{ad}_{\xi^s} \text{Ad}_T$$</p>
+<h3 id="215">2.1.5 应用：机械臂运动学</h3>
+<p>对于n自由度串联机械臂，末端执行器的位姿可以用指数积(Product of Exponentials, PoE)公式表示：
+$$T_{0n}(\theta) = \prod_{i=1}^n \exp(\xi_i^\wedge \theta_i) T_{0n}(0)$$
+其中：</p>
+<ul>
+<li>$\xi_i \in \mathbb{R}^6$：第i个关节在零位形时的扭转坐标</li>
+<li>$\theta_i$：第i个关节角度</li>
+<li>$T_{0n}(0)$：零位形时的末端位姿</li>
+</ul>
+<p><strong>关节扭转的计算</strong>：</p>
+<ul>
+<li>旋转关节：$\xi_i = \begin{bmatrix} -\omega_i \times q_i \\ \omega_i \end{bmatrix}$，其中$\omega_i$是旋转轴，$q_i$是轴上任一点</li>
+<li>移动关节：$\xi_i = \begin{bmatrix} v_i \\ 0 \end{bmatrix}$，其中$v_i$是移动方向</li>
+</ul>
+<p><strong>空间雅可比矩阵</strong>：
+速度运动学关系$\dot{x} = J_s(\theta)\dot{\theta}$，其中空间雅可比为：
+$$J_s = [\xi_1', \xi_2', ..., \xi_n']$$
+其中第i列为：
+$$\xi_i' = \begin{cases}
+\xi_1 &amp; i = 1 \\
+\text{Ad}_{T_{01}...T_{0(i-1)}}\xi_i &amp; i &gt; 1
+\end{cases}$$
+<strong>体雅可比矩阵</strong>：
+相对于末端坐标系的雅可比：
+$$J_b = \text{Ad}_{T_{0n}^{-1}} J_s$$
+<strong>雅可比的应用</strong>：</p>
+<ol>
+<li><strong>速度映射</strong>：$V_{ee} = J(\theta)\dot{\theta}$</li>
+<li><strong>力/力矩传递</strong>：$\tau = J^T(\theta)F_{ee}$（虚功原理）</li>
+<li><strong>奇异性分析</strong>：$\det(J^TJ) = 0$处为奇异位形</li>
+<li><strong>可操作性椭球</strong>：$J(\theta)J^T(\theta)$的特征值描述末端执行器的运动能力</li>
+</ol>
+<p><strong>计算优化技巧</strong>：</p>
+<ul>
+<li>利用递推关系避免重复计算：$T_{0(i+1)} = T_{0i} \exp(\xi_{i+1}^\wedge \theta_{i+1})$</li>
+<li>使用空间向量代数减少矩阵运算</li>
+<li>缓存常用的变换矩阵和雅可比列</li>
+</ul>
+<hr />
+<h2 id="22">2.2 凸优化与非凸优化</h2>
+<h3 id="221">2.2.1 凸优化基础</h3>
+<p>凸优化是现代机器人控制的基石，其核心优势在于任何局部最优解都是全局最优解。这一性质保证了算法的收敛性和解的唯一性（对于严格凸问题）。</p>
+<p><strong>标准形式</strong>：
+$$\begin{align}
+\min_{x} \quad &amp; f(x) \\
+\text{s.t.} \quad &amp; g_i(x) \leq 0, \quad i = 1,...,m \\
+&amp; h_j(x) = 0, \quad j = 1,...,p
+\end{align}$$
+其中$f(x)$是凸函数，$g_i(x)$是凸函数，$h_j(x)$是仿射函数（$h_j(x) = a_j^Tx + b_j$）。</p>
+<p><strong>凸集的定义与性质</strong>：</p>
+<p>集合$\mathcal{C}$是凸的，当且仅当对于任意$x, y \in \mathcal{C}$和$\theta \in [0,1]$，有：
+$$\theta x + (1-\theta)y \in \mathcal{C}$$
+常见的凸集：</p>
+<ul>
+<li><strong>超平面</strong>：$\{x | a^Tx = b\}$</li>
+<li><strong>半空间</strong>：$\{x | a^Tx \leq b\}$</li>
+<li><strong>球</strong>：$\{x | ||x - x_c|| \leq r\}$</li>
+<li><strong>椭球</strong>：$\{x | (x-x_c)^TP^{-1}(x-x_c) \leq 1\}$，$P \succ 0$</li>
+<li><strong>多面体</strong>：$\{x | Ax \preceq b\}$（有限个半空间的交集）</li>
+<li><strong>锥</strong>：$\{x | x = \theta y, y \in \mathcal{C}, \theta \geq 0\}$</li>
+</ul>
+<p><strong>保凸运算</strong>：</p>
+<ol>
+<li><strong>交集</strong>：凸集的交集仍是凸集</li>
+<li><strong>仿射变换</strong>：$f(\mathcal{C}) = \{Ax + b | x \in \mathcal{C}\}$是凸集</li>
+<li><strong>透视变换</strong>：$P(\mathcal{C}) = \{x/t | (x,t) \in \mathcal{C}, t &gt; 0\}$</li>
+<li><strong>线性分式变换</strong>：结合仿射和透视</li>
+</ol>
+<p><strong>凸函数的判定</strong>：</p>
+<ol>
+<li><strong>一阶条件</strong>（充要）：$f$可微时，$f(y) \geq f(x) + \nabla f(x)^T(y-x)$</li>
+<li><strong>二阶条件</strong>（充要）：$f$二次可微时，$\nabla^2 f(x) \succeq 0$（Hessian半正定）</li>
+<li><strong>限制条件</strong>：$f$凸当且仅当对任意直线，其限制是凸的</li>
+</ol>
+<p><strong>常见凸函数</strong>：</p>
+<ul>
+<li>仿射：$a^Tx + b$</li>
+<li>二次型：$\frac{1}{2}x^TQx + c^Tx$，$Q \succeq 0$</li>
+<li>范数：$||x||_p$，$p \geq 1$</li>
+<li>负熵：$x\log x$</li>
+<li>对数和指数：$e^{ax}$，$-\log x$</li>
+</ul>
+<p><strong>保凸函数运算</strong>：</p>
+<ul>
+<li>非负加权和：$\sum_i \alpha_i f_i$，$\alpha_i \geq 0$</li>
+<li>复合：$f(Ax + b)$当$f$凸</li>
+<li>逐点最大：$\max_i f_i(x)$</li>
+<li>部分最小化：$g(x) = \inf_y f(x,y)$</li>
+</ul>
+<h3 id="222-qp">2.2.2 二次规划(QP)</h3>
+<p>二次规划是机器人控制中最常见的凸优化问题，广泛应用于MPC、WBC和逆运动学：
+$$\begin{align}
+\min_{x} \quad &amp; \frac{1}{2}x^TQx + c^Tx \\
+\text{s.t.} \quad &amp; Ax \leq b \\
+&amp; A_{eq}x = b_{eq} \\
+&amp; l \leq x \leq u
+\end{align}$$
+其中$Q \succeq 0$（半正定）保证问题的凸性，$Q \succ 0$（正定）保证唯一解。</p>
+<p><strong>KKT最优性条件</strong>：
+点$x^*$是最优解的充要条件是存在对偶变量$\lambda^*, \nu^*$使得：</p>
+<ol>
+<li>
+<p><strong>原始可行性</strong>：
+   - $Ax^* \leq b$
+   - $A_{eq}x^* = b_{eq}$
+   - $l \leq x^* \leq u$</p>
+</li>
+<li>
+<p><strong>对偶可行性</strong>：$\lambda^* \geq 0$</p>
+</li>
+<li>
+<p><strong>互补松弛性</strong>：
+   - $\lambda_i^*(a_i^Tx^* - b_i) = 0$，$\forall i$
+   - 活跃约束：$\lambda_i^* &gt; 0 \Rightarrow a_i^Tx^* = b_i$
+   - 非活跃约束：$a_i^Tx^* &lt; b_i \Rightarrow \lambda_i^* = 0$</p>
+</li>
+<li>
+<p><strong>稳定性</strong>（梯度为零）：
+$$Qx^* + c + A^T\lambda^* + A_{eq}^T\nu^* = 0$$
+<strong>求解算法</strong>：</p>
+</li>
+<li>
+<p><strong>活跃集方法(Active Set)</strong>：
+   - 适合小规模问题（n &lt; 1000）
+   - 热启动效率高
+   - 精确识别活跃约束
+   - 复杂度：最坏$O(2^m)$次迭代</p>
+</li>
+<li>
+<p><strong>内点法(Interior Point)</strong>：
+   - 适合大规模问题
+   - 多项式时间复杂度
+   - 不精确识别活跃约束
+   - 典型迭代次数：10-50</p>
+</li>
+<li>
+<p><strong>梯度投影法</strong>：
+   - 适合简单约束（如边界约束）
+   - 易于并行化
+   - 收敛速度依赖于条件数</p>
+</li>
+<li>
+<p><strong>ADMM(交替方向乘子法)</strong>：
+   - 适合分布式计算
+   - 处理大规模稀疏问题
+   - 收敛速度中等</p>
+</li>
+</ol>
+<p><strong>在机器人控制中的应用</strong>：</p>
+<ol>
+<li>
+<p><strong>逆运动学</strong>：
+$$\min_{\dot{q}} ||J\dot{q} - v_{des}||^2 + \alpha||\dot{q}||^2$$</p>
+</li>
+<li>
+<p><strong>力分配</strong>：
+$$\min_{f} ||f||^2 \quad \text{s.t.} \quad Gf = \tau_{des}, \quad f \in \mathcal{F}$$</p>
+</li>
+<li>
+<p><strong>轨迹跟踪</strong>：
+$$\min_{u} \sum_{k} ||x_k - x_{ref}||_Q^2 + ||u_k||_R^2$$</p>
+</li>
+</ol>
+<h3 id="223-sdp">2.2.3 半定规划(SDP)</h3>
+<p>半定规划扩展了线性规划到矩阵变量：
+$$\begin{align}
+\min_{X} \quad &amp; \text{tr}(CX) \\
+\text{s.t.} \quad &amp; \text{tr}(A_iX) = b_i, \quad i = 1,...,m \\
+&amp; X \succeq 0
+\end{align}$$
+SDP在接触力优化和稳定性分析中有重要应用。</p>
+<h3 id="224">2.2.4 非凸优化与局部方法</h3>
+<p>非凸优化问题普遍存在于机器人学中，如逆运动学、碰撞避免等。</p>
+<p><strong>序列二次规划(SQP)</strong>：将非线性问题在当前点线性化，求解QP子问题：
+$$\begin{align}
+\min_{\delta x} \quad &amp; \frac{1}{2}\delta x^T \nabla^2 L(x_k, \lambda_k) \delta x + \nabla f(x_k)^T \delta x \\
+\text{s.t.} \quad &amp; g(x_k) + \nabla g(x_k)^T \delta x \leq 0 \\
+&amp; h(x_k) + \nabla h(x_k)^T \delta x = 0
+\end{align}$$
+<strong>内点法</strong>：通过障碍函数将约束融入目标函数：
+$$\phi_\mu(x) = f(x) - \mu \sum_{i=1}^m \log(-g_i(x))$$
+随着$\mu \to 0$，解收敛到原问题的解。</p>
+<h3 id="225">2.2.5 凸松弛技术</h3>
+<p>对于非凸问题，凸松弛提供了可行解的下界：</p>
+<p><strong>凸包络</strong>：函数$f$的凸包络是最大的凸函数$g$满足$g(x) \leq f(x)$。</p>
+<p><strong>SOS(Sum-of-Squares)松弛</strong>：将非负多项式约束松弛为SOS约束：
+$$p(x) \geq 0 \quad \Rightarrow \quad p(x) = \sum_i q_i^2(x)$$
+这可以转换为SDP问题求解。</p>
+<h3 id="226">2.2.6 在机器人学中的应用</h3>
+<p><strong>轨迹优化中的障碍避免</strong>：
+非凸约束$||x - x_{obs}|| \geq r$可以通过引入二元变量转换为混合整数规划：
+$$\begin{align}
+x - x_{obs} &amp;\geq r - M(1-b) \\
+x_{obs} - x &amp;\geq r - Mb \\
+b &amp;\in \{0, 1\}
+\end{align}$$
+其中$M$是足够大的常数。</p>
+<hr />
+<h2 id="23">2.3 变分原理与最优控制</h2>
+<h3 id="231">2.3.1 变分法基础</h3>
+<p>变分法研究泛函的极值问题。对于泛函：
+$$J[x] = \int_{t_0}^{t_f} L(x(t), \dot{x}(t), t) dt$$
+其极值条件由Euler-Lagrange方程给出：
+$$\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{x}}\right) - \frac{\partial L}{\partial x} = 0$$
+<strong>第一变分</strong>：泛函$J$在$x$处沿方向$\delta x$的第一变分为：
+$$\delta J = \lim_{\epsilon \to 0} \frac{J[x + \epsilon \delta x] - J[x]}{\epsilon}$$
+极值的必要条件是$\delta J = 0$。</p>
+<h3 id="232-hamilton">2.3.2 Hamilton原理</h3>
+<p>Hamilton原理指出，系统在两个时刻之间的真实轨迹使作用量取驻值：
+$$\delta S = \delta \int_{t_0}^{t_f} L(q, \dot{q}, t) dt = 0$$
+其中$L = T - V$是Lagrangian，$T$是动能，$V$是势能。</p>
+<p>对于机器人系统：
+$$L = \frac{1}{2}\dot{q}^T M(q) \dot{q} - V(q)$$
+导出运动方程：
+$$M(q)\ddot{q} + C(q, \dot{q})\dot{q} + G(q) = \tau$$</p>
+<h3 id="233-pontryagin">2.3.3 Pontryagin极大值原理</h3>
+<p>对于控制系统：
+$$\dot{x} = f(x, u, t)$$
+优化目标：
+$$J = \phi(x(t_f)) + \int_{t_0}^{t_f} L(x, u, t) dt$$
+定义Hamiltonian：
+$$H(x, u, \lambda, t) = L(x, u, t) + \lambda^T f(x, u, t)$$
+极大值原理指出，最优控制$u^*$满足：</p>
+<ol>
+<li>状态方程：$\dot{x}^* = \frac{\partial H}{\partial \lambda}$</li>
+<li>协态方程：$\dot{\lambda}^* = -\frac{\partial H}{\partial x}$</li>
+<li>极值条件：$H(x^*, u^*, \lambda^*, t) = \max_u H(x^*, u, \lambda^*, t)$</li>
+<li>横截条件：$\lambda(t_f) = \frac{\partial \phi}{\partial x}(x(t_f))$</li>
+</ol>
+<h3 id="234-hjb">2.3.4 动态规划与HJB方程</h3>
+<p>定义值函数：
+$$V(x, t) = \min_{u[t,t_f]} \left\{\phi(x(t_f)) + \int_t^{t_f} L(x, u, s) ds\right\}$$
+Hamilton-Jacobi-Bellman方程：
+$$-\frac{\partial V}{\partial t} = \min_u \left\{L(x, u, t) + \frac{\partial V}{\partial x}^T f(x, u, t)\right\}$$
+最优控制律：
+$$u^*(x, t) = \arg\min_u \left\{L(x, u, t) + \frac{\partial V}{\partial x}^T f(x, u, t)\right\}$$</p>
+<h3 id="235-lqr">2.3.5 线性二次调节器(LQR)</h3>
+<p>对于线性系统：
+$$\dot{x} = Ax + Bu$$
+二次代价函数：
+$$J = \frac{1}{2}x(t_f)^T Q_f x(t_f) + \frac{1}{2}\int_{t_0}^{t_f} (x^T Q x + u^T R u) dt$$
+Riccati方程：
+$$-\dot{P} = PA + A^TP + Q - PBR^{-1}B^TP$$
+最优控制：
+$$u^* = -R^{-1}B^T P x = -K x$$</p>
+<h3 id="236-lqrilqr">2.3.6 迭代LQR(iLQR)</h3>
+<p>对于非线性系统，iLQR通过局部线性化求解：</p>
+<ol>
+<li>前向模拟：给定控制序列$u_k$，得到轨迹$x_k$</li>
+<li>反向传播：计算局部LQR增益</li>
+<li>前向更新：$u_{k+1} = u_k + \alpha \delta u$</li>
+</ol>
+<p>反向递推：
+$$V_x = Q_x + A^T V'_x$$
+$$V_{xx} = Q_{xx} + A^T V'_{xx} A + V'_x f_{xx}$$
+控制增益：
+$$K = -(Q_{uu} + B^T V'_{xx} B)^{-1}(Q_u + B^T V'_x)$$</p>
+<hr />
+<h2 id="24-se3">2.4 案例研究：SE(3)上的轨迹优化</h2>
+<h3 id="241">2.4.1 问题描述</h3>
+<p>考虑一个四旋翼无人机在三维空间中的轨迹优化问题。无人机的状态包括位置$p \in \mathbb{R}^3$和姿态$R \in SO(3)$，构成SE(3)的元素。</p>
+<p><strong>动力学模型</strong>：
+$$\begin{align}
+\dot{p} &amp;= v \\
+\dot{v} &amp;= \frac{1}{m}(R e_3 f - mg e_3) \\
+\dot{R} &amp;= R [\omega]_\times \\
+J\dot{\omega} &amp;= \tau - \omega \times J\omega
+\end{align}$$
+其中$f$是总推力，$\tau$是力矩，$m$是质量，$J$是惯性矩阵。</p>
+<h3 id="242-se3">2.4.2 SE(3)上的误差度量</h3>
+<p>定义位姿误差：
+$$e_p = p - p_d$$
+$$e_R = \frac{1}{2}\text{vex}(R_d^T R - R^T R_d)$$
+其中$\text{vex}$是反对称矩阵到向量的映射。</p>
+<p>对数映射提供了另一种误差表示：
+$$\xi_e = \log(T_d^{-1} T)$$</p>
+<h3 id="243">2.4.3 优化问题表述</h3>
+<p>最小化代价函数：
+$$J = \int_0^T \left(||e_p||^2_Q + ||e_R||^2_W + ||u||^2_R\right) dt$$
+约束条件：</p>
+<ul>
+<li>动力学约束（上述方程）</li>
+<li>推力限制：$0 \leq f \leq f_{max}$</li>
+<li>力矩限制：$||\tau|| \leq \tau_{max}$</li>
+<li>障碍避免：$||p - p_{obs}|| \geq r_{safe}$</li>
+</ul>
+<h3 id="244">2.4.4 基于微分平坦的方法</h3>
+<p>四旋翼系统是微分平坦的，平坦输出为$\sigma = [p^T, \psi]^T$，其中$\psi$是偏航角。</p>
+<p>从平坦输出可以恢复所有状态和控制：
+$$f = m||p^{(2)} + g e_3||$$</p>
+<p>$$R e_3 = \frac{p^{(2)} + g e_3}{||p^{(2)} + g e_3||}$$
+这将问题简化为轨迹空间的优化。</p>
+<h3 id="245">2.4.5 直接配点法求解</h3>
+<p>将时间离散化为$N$个节点，使用梯形积分：
+$$x_{k+1} = x_k + \frac{\Delta t}{2}(f(x_k, u_k) + f(x_{k+1}, u_{k+1}))$$
+对于SO(3)上的积分，使用指数映射：
+$$R_{k+1} = R_k \exp([\Delta t \cdot \omega_k]_\times)$$
+优化变量：$z = [x_0, u_0, ..., x_N, u_N]$</p>
+<p>构建NLP问题：
+$$\begin{align}
+\min_z \quad &amp; \sum_{k=0}^{N-1} L(x_k, u_k) \\
+\text{s.t.} \quad &amp; c(x_k, u_k, x_{k+1}, u_{k+1}) = 0 \\
+&amp; g(x_k, u_k) \leq 0
+\end{align}$$</p>
+<h3 id="246">2.4.6 数值实现要点</h3>
+<p><strong>李群上的优化</strong>：使用局部参数化避免过度参数化：
+$$R(\delta) = R_0 \exp([\delta]_\times)$$
+优化增量$\delta$而非$R$本身。</p>
+<p><strong>约束雅可比计算</strong>：
+$$\frac{\partial}{\partial R} f(R) = \frac{\partial}{\partial \delta} f(R_0 \exp([\delta]_\times))\bigg|_{\delta=0}$$
+<strong>初始猜测生成</strong>：使用多项式轨迹或RRT*生成初始轨迹。</p>
+<h3 id="247">2.4.7 结果分析</h3>
+<p>典型的SE(3)轨迹优化可以在100-200次迭代内收敛，计算时间约10-50ms（取决于时间节点数）。关键性能指标：</p>
+<ul>
+<li>位置精度：厘米级</li>
+<li>姿态精度：1-2度</li>
+<li>实时性：10-20Hz重规划频率</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>轨迹示意图（ASCII）：
+
+    z↑    ╱────╲ 目标
+     │   ╱      ╲
+     │  │   ↻    │ （旋转避障）
+     │  ╲   ⬡   ╱ 障碍物
+     │   ╲____╱
+     │     │
+     └─────┴────→ x
+         起点
+</code></pre></div>
+
+<hr />
+<h2 id="_2">本章小结</h2>
+<p>本章建立了机器人控制的数学基础：</p>
+<p><strong>核心概念</strong>：</p>
+<ol>
+<li><strong>李群与李代数</strong>：提供了描述刚体运动的统一框架，避免了欧拉角的奇异性和四元数的过参数化问题</li>
+<li><strong>凸优化</strong>：保证全局最优性，是实时控制的基础工具</li>
+<li><strong>非凸优化</strong>：处理实际约束，需要良好的初始化和局部搜索策略</li>
+<li><strong>变分原理</strong>：连接了物理直觉和数学优化，为轨迹优化提供理论基础</li>
+<li><strong>最优控制</strong>：Pontryagin原理和动态规划提供了两种互补的视角</li>
+</ol>
+<p><strong>关键公式汇总</strong>：</p>
+<ul>
+<li>Rodrigues公式：$\exp([\omega]_\times) = I + \frac{\sin\theta}{\theta}[\omega]_\times + \frac{1-\cos\theta}{\theta^2}[\omega]_\times^2$</li>
+<li>Euler-Lagrange方程：$\frac{d}{dt}(\frac{\partial L}{\partial \dot{x}}) - \frac{\partial L}{\partial x} = 0$</li>
+<li>HJB方程：$-\frac{\partial V}{\partial t} = \min_u \{L + \frac{\partial V}{\partial x}^T f\}$</li>
+<li>Riccati方程：$-\dot{P} = PA + A^TP + Q - PBR^{-1}B^TP$</li>
+</ul>
+<hr />
+<h2 id="_3">常见陷阱与错误</h2>
+<h3 id="1">1. 李群运算陷阱</h3>
+<p><strong>错误</strong>：直接对旋转矩阵做线性插值</p>
+<div class="codehilite"><pre><span></span><code>R_interp = (1-t)*R_0 + t*R_1  # 错误！
+</code></pre></div>
+
+<p><strong>正确</strong>：使用李群上的插值</p>
+<div class="codehilite"><pre><span></span><code>R_interp = R_0 <span class="gs">* exp(t *</span> log(R_0^T * R_1))
+</code></pre></div>
+
+<h3 id="2_1">2. 优化问题建模</h3>
+<p><strong>陷阱</strong>：忽略问题的凸性结构</p>
+<ul>
+<li>许多看似非凸的问题可以通过变量替换转为凸问题</li>
+<li>例：$||Ax||^2 \leq b^T x$看似非凸，但通过Schur补可以转为SDP</li>
+</ul>
+<p><strong>建议</strong>：先尝试凸松弛，再考虑非凸方法</p>
+<h3 id="3">3. 数值积分误差</h3>
+<p><strong>问题</strong>：在SO(3)上使用欧拉积分会破坏正交性</p>
+<div class="codehilite"><pre><span></span><code><span class="n">R_</span><span class="err">{</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="err">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R_k</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dt</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">R_k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">[</span><span class="n">w</span><span class="o">]</span><span class="n">_x</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">错误</span><span class="err">！</span>
+</code></pre></div>
+
+<p><strong>解决</strong>：使用指数映射保持流形结构</p>
+<div class="codehilite"><pre><span></span><code>R_{k+1} = R_k <span class="gs">* exp([dt *</span> w]_x)  # 正确
+</code></pre></div>
+
+<h3 id="4">4. 优化求解器选择</h3>
+<p><strong>常见错误</strong>：</p>
+<ul>
+<li>对小规模QP使用内点法（应该用active-set方法）</li>
+<li>对大规模稀疏问题使用密集求解器</li>
+<li>忽略问题的结构（如块对角、带状等）</li>
+</ul>
+<h3 id="5">5. 初始化策略</h3>
+<p><strong>陷阱</strong>：随机初始化非凸问题</p>
+<ul>
+<li>轨迹优化需要动力学可行的初始猜测</li>
+<li>使用简单控制器（如PD）生成初始轨迹</li>
+</ul>
+<h3 id="6">6. 约束违反处理</h3>
+<p><strong>问题</strong>：硬约束导致无可行解
+<strong>解决</strong>：</p>
+<ul>
+<li>使用软约束with惩罚项</li>
+<li>逐步收紧约束（homotopy方法）</li>
+<li>检查约束的相容性</li>
+</ul>
+<h3 id="7">7. 计算效率</h3>
+<p><strong>瓶颈识别</strong>：</p>
+<ul>
+<li>雅可比/Hessian计算占主要时间→使用自动微分</li>
+<li>矩阵运算密集→利用稀疏性和结构</li>
+<li>迭代次数过多→改进初始化或使用warm-start</li>
+</ul>
+<hr />
+<h2 id="_4">练习题</h2>
+<h3 id="_5">基础题</h3>
+<p><strong>题目2.1</strong>：证明SO(3)是一个李群
+<em>提示</em>：需要证明群的四个性质（封闭性、结合律、单位元、逆元）以及流形的光滑性。</p>
+<details>
+<summary>答案</summary>
+<p>证明：</p>
+<ol>
+<li><strong>封闭性</strong>：若$R_1, R_2 \in SO(3)$，则$(R_1R_2)^T(R_1R_2) = R_2^TR_1^TR_1R_2 = I$，且$\det(R_1R_2) = \det(R_1)\det(R_2) = 1$</li>
+<li><strong>结合律</strong>：矩阵乘法满足结合律</li>
+<li><strong>单位元</strong>：$I \in SO(3)$</li>
+<li><strong>逆元</strong>：$R^{-1} = R^T \in SO(3)$</li>
+<li><strong>光滑性</strong>：SO(3)是$\mathbb{R}^{3×3}$中由约束$R^TR = I$和$\det(R) = 1$定义的3维光滑流形</li>
+</ol>
+</details>
+<p><strong>题目2.2</strong>：给定$\omega = [1, 0, 0]^T$，计算$\exp([\omega]_\times)$
+<em>提示</em>：使用Rodrigues公式，注意$\theta = ||\omega|| = 1$。</p>
+<details>
+<summary>答案</summary>
+<p>$$[\omega]_\times = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}$$</p>
+<p>$$\exp([\omega]_\times) = I + \sin(1)[\omega]_\times + (1-\cos(1))[\omega]_\times^2$$</p>
+<p>$$= \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \cos(1) &amp; -\sin(1) \\ 0 &amp; \sin(1) &amp; \cos(1) \end{bmatrix}$$
+这是绕x轴旋转1弧度的旋转矩阵。</p>
+</details>
+<p><strong>题目2.3</strong>：判断以下优化问题是否为凸问题，并说明理由
+$$\min_{x,y} \quad x^2 + y^2 \quad \text{s.t.} \quad xy \geq 1$$
+<em>提示</em>：检查目标函数和约束集的凸性。</p>
+<details>
+<summary>答案</summary>
+<p>该问题<strong>不是</strong>凸优化问题。虽然目标函数$f(x,y) = x^2 + y^2$是凸函数（Hessian矩阵为$2I$，正定），但约束集$\{(x,y) | xy \geq 1\}$不是凸集。</p>
+<p>反例：取$(1,1)$和$(-1,-1)$，都满足$xy \geq 1$，但其中点$(0,0)$不满足约束，因此约束集非凸。</p>
+</details>
+<p><strong>题目2.4</strong>：推导简单钟摆的Euler-Lagrange方程
+<em>提示</em>：$L = T - V = \frac{1}{2}ml^2\dot{\theta}^2 + mgl\cos\theta$</p>
+<details>
+<summary>答案</summary>
+<p>Lagrangian：$L = \frac{1}{2}ml^2\dot{\theta}^2 + mgl\cos\theta$</p>
+<p>计算偏导数：</p>
+<ul>
+<li>$\frac{\partial L}{\partial \theta} = -mgl\sin\theta$</li>
+<li>$\frac{\partial L}{\partial \dot{\theta}} = ml^2\dot{\theta}$</li>
+<li>$\frac{d}{dt}(\frac{\partial L}{\partial \dot{\theta}}) = ml^2\ddot{\theta}$</li>
+</ul>
+<p>Euler-Lagrange方程：
+$$ml^2\ddot{\theta} + mgl\sin\theta = 0$$
+简化得：$\ddot{\theta} + \frac{g}{l}\sin\theta = 0$</p>
+</details>
+<h3 id="_6">挑战题</h3>
+<p><strong>题目2.5</strong>：设计一个QP问题来计算点到凸多面体的最短距离
+<em>提示</em>：凸多面体可表示为$\{x | Ax \leq b\}$，使用投影的思想。</p>
+<details>
+<summary>答案</summary>
+<p>给定点$p$和凸多面体$\mathcal{P} = \{x | Ax \leq b\}$，最短距离问题可以表述为：
+$$\begin{align}
+\min_{x} \quad &amp; \frac{1}{2}||x - p||^2 \\
+\text{s.t.} \quad &amp; Ax \leq b
+\end{align}$$
+展开目标函数：
+$$\frac{1}{2}x^Tx - p^Tx + \frac{1}{2}p^Tp$$
+这是一个标准QP，其中$Q = I$，$c = -p$。解$x^*$即为$p$在$\mathcal{P}$上的投影，最短距离为$||x^* - p||$。</p>
+</details>
+<p><strong>题目2.6</strong>：证明SE(3)的伴随表示满足$\text{Ad}_{T_1T_2} = \text{Ad}_{T_1}\text{Ad}_{T_2}$
+<em>提示</em>：使用伴随表示的定义和块矩阵乘法。</p>
+<details>
+<summary>答案</summary>
+<p>设$T_1 = \begin{bmatrix} R_1 &amp; p_1 \\ 0 &amp; 1 \end{bmatrix}$，$T_2 = \begin{bmatrix} R_2 &amp; p_2 \\ 0 &amp; 1 \end{bmatrix}$</p>
+<p>则$T_1T_2 = \begin{bmatrix} R_1R_2 &amp; R_1p_2 + p_1 \\ 0 &amp; 1 \end{bmatrix}$</p>
+<p>计算伴随表示：
+$$\text{Ad}_{T_1T_2} = \begin{bmatrix} R_1R_2 &amp; [R_1p_2 + p_1]_\times R_1R_2 \\ 0 &amp; R_1R_2 \end{bmatrix}$$
+另一方面：
+$$\text{Ad}_{T_1}\text{Ad}_{T_2} = \begin{bmatrix} R_1 &amp; [p_1]_\times R_1 \\ 0 &amp; R_1 \end{bmatrix} \begin{bmatrix} R_2 &amp; [p_2]_\times R_2 \\ 0 &amp; R_2 \end{bmatrix}$$</p>
+<p>$$= \begin{bmatrix} R_1R_2 &amp; R_1[p_2]_\times R_2 + [p_1]_\times R_1R_2 \\ 0 &amp; R_1R_2 \end{bmatrix}$$
+利用性质$R[p]_\times R^T = [Rp]_\times$和$[p_1]_\times + R_1[p_2]_\times R_1^T = [p_1 + R_1p_2]_\times$，可证两式相等。</p>
+</details>
+<p><strong>题目2.7</strong>（开放题）：比较直接配点法和直接射击法在轨迹优化中的优劣
+<em>提示</em>：考虑问题规模、稀疏性、初始猜测敏感性等因素。</p>
+<details>
+<summary>答案</summary>
+<p><strong>直接配点法</strong>：</p>
+<ul>
+<li>优势：</li>
+<li>稀疏性好，雅可比矩阵呈带状结构</li>
+<li>对初始猜测不敏感</li>
+<li>容易处理路径约束</li>
+<li>并行化潜力大</li>
+<li>劣势：</li>
+<li>问题规模大（状态和控制都是优化变量）</li>
+<li>动力学约束是等式约束，增加复杂度</li>
+</ul>
+<p><strong>直接射击法</strong>：</p>
+<ul>
+<li>优势：</li>
+<li>问题规模小（仅优化控制）</li>
+<li>自动满足动力学约束</li>
+<li>适合实时MPC</li>
+<li>劣势：</li>
+<li>对初始猜测敏感</li>
+<li>数值稳定性问题（长时间积分）</li>
+<li>难以处理路径约束</li>
+</ul>
+<p><strong>选择建议</strong>：</p>
+<ul>
+<li>离线轨迹生成：配点法</li>
+<li>实时控制：射击法</li>
+<li>长时域规划：配点法</li>
+<li>高度非线性系统：多重射击法（折中方案）</li>
+</ul>
+</details>
+<p><strong>题目2.8</strong>：如何在SE(3)轨迹优化中处理四旋翼的微分平坦性质来减少计算复杂度？
+<em>提示</em>：考虑将优化变量从完整状态空间投影到平坦输出空间。</p>
+<details>
+<summary>答案</summary>
+<p>利用微分平坦性，可以将优化问题从12维状态空间（位置、速度、姿态、角速度）降维到4维平坦输出空间（位置+偏航角）：</p>
+<ol>
+<li>
+<p><strong>参数化轨迹</strong>：使用多项式或B样条表示平坦输出轨迹
+$$\sigma(t) = \sum_{i} c_i B_i(t)$$</p>
+</li>
+<li>
+<p><strong>恢复状态和控制</strong>：通过微分平坦映射
+   - 推力：$f = m||p^{(2)} + ge_3||$
+   - 姿态：从加速度方向推导
+   - 角速度：从姿态导数计算</p>
+</li>
+<li>
+<p><strong>优化问题重构</strong>：
+$$\min_{c} J(c) \quad \text{s.t.} \quad g(c) \leq 0$$
+   其中$c$是B样条控制点</p>
+</li>
+<li>
+<p><strong>优势</strong>：
+   - 优化变量大幅减少
+   - 自动满足动力学约束
+   - 轨迹自然光滑</p>
+</li>
+<li>
+<p><strong>实现要点</strong>：
+   - 选择合适的基函数阶数（通常4阶以上）
+   - 处理微分平坦映射的奇异性（如零加速度）
+   - 约束转换到平坦输出空间</p>
+</li>
+</ol>
+</details>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link prev">← 第1章：机器人控制导论</a><a href="chapter3.html" class="nav-link next">第3章：机器人运动学与动力学 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
